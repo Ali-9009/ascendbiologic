@@ -9,7 +9,7 @@ import "@/styles/globals.css";
 import { Archivo, DM_Sans } from "next/font/google";
 
 export const metadata = {
-  metadataBase: new URL("https://ascendbiologic.com"),
+  metadataBase: new URL("https://ascendbiologic.vercel.app"),
 
   title: {
     default: "Ascend Biologic | Premium Research Peptides",
@@ -39,7 +39,7 @@ export const metadata = {
     title: "Ascend Biologic | Premium Research Peptides",
     description:
       "Precision that advances research. Explore our collection of research peptides and laboratory compounds.",
-    url: "https://ascendbiologic.com",
+    url: "https://ascendbiologic.vercel.app",
     siteName: "Ascend Biologic",
     locale: "en_US",
     type: "website",
@@ -60,6 +60,15 @@ export const metadata = {
       "Precision that advances research. Discover our research peptide collection.",
     images: ["/assets-a/og-image.png"],
   },
+  images: [
+    {
+      url: "/assets-a/og-image.png",
+      width: 1200,
+      height: 630,
+      type: "image/png",
+      alt: "Ascend Biologic — Premium Research Peptides",
+    },
+  ],
 };
 
 // Heading Font - Archivo
