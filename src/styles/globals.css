@@ -194,60 +194,7 @@
 
 /* Intersecting Geometric Refractions */
 
-.hero-glass::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
 
-  background:
-    repeating-linear-gradient(
-      65deg,
-      transparent 0px,
-      transparent 139px,
-      rgb(255 255 255 / 85%) 140px,
-      rgb(45 183 176 / 8%) 142px,
-      transparent 180px
-    ),
-    radial-gradient(
-      circle,
-      rgb(16 108 106 / 10%) 0.7px,
-      transparent 1px
-    );
-
-  background-size:
-    auto,
-    20px 20px;
-
-  mask-image: radial-gradient(
-    ellipse at 85% 100%,
-    #000 0%,
-    rgb(0 0 0 / 60%) 30%,
-    transparent 75%
-  );
-}
-
-.hero-glass::before {
-  background-size: 220% 100%;
-  animation: architecturalGlass 25s ease-in-out infinite alternate;
-}
-
-@keyframes architecturalGlass {
-  from {
-    background-position: 0% 50%;
-  }
-
-  to {
-    background-position: 35% 50%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-glass::before {
-    animation: none;
-  }
-}
 
 /* ==========================================
    HERO — FLOATING PRODUCTS
