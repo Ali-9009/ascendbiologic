@@ -20,6 +20,7 @@ import { useCart } from "@/context/CartContext";
 import CardSlider from "./CardSlider";
 import ProductResearchSection from "./ProductResearchSection";
 import BestSeller from "./BestSeller";
+import Link from "next/link";
 
 const money = (value) => formatMoney(Number(value) || 0);
 
@@ -176,7 +177,7 @@ function Packs({ product, price, selectedPack, setSelectedPack, stock }) {
         </span>
       </div>
 
-      <div className="grid grid-cols-3 gap-3 pt-4 sm:gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 pt-4 sm:gap-4">
         {PACK_OPTIONS.map((pack, index) => {
           const selected = selectedPack === pack.quantity;
           const unavailable = pack.quantity > stock;
@@ -207,20 +208,6 @@ function Packs({ product, price, selectedPack, setSelectedPack, stock }) {
                 }`}
               >
                 SAVE {pack.discountPercent}%
-              </span>
-
-              {/* Selection Indicator */}
-              <span
-                aria-hidden="true"
-                className={`absolute top-3 right-3 flex size-4 items-center justify-center rounded-full border transition-colors duration-300 ${
-                  selected
-                    ? "border-primary-dark bg-primary-dark"
-                    : "border-primary/25 bg-white"
-                }`}
-              >
-                {selected && (
-                  <span className="size-1.5 rounded-full bg-white" />
-                )}
               </span>
 
               {/* Product Vials */}
@@ -546,6 +533,36 @@ export default function ProductDetails({ product }) {
                 ))}
               </div>
 
+              <div className="mt-5 hero-reveal-badge">
+                <Link href="/coa" className="hero-testing-pill group">
+                  <span className="hero-testing-shine" aria-hidden="true" />
+
+                  <span className="hero-testing-count">
+                    <ShieldCheck
+                      size={18}
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+
+                    <span className="font-heading text-xl leading-none font-bold tracking-tighter sm:text-2xl">
+                      2X
+                    </span>
+                  </span>
+
+                  <span className="flex flex-col items-start gap-1.5 pr-4 pl-1">
+                    <span className="font-heading text-xs leading-none font-bold tracking-tight text-dark sm:text-sm">
+                      Quality Tested
+                    </span>
+
+                    <span className="flex items-center gap-2 text-[10px] font-medium text-primary-dark sm:text-[11px]">
+                      Purity
+                      <span className="size-1 rounded-full bg-primary" />
+                      Quantity
+                    </span>
+                  </span>
+                </Link>
+              </div>
+
               <div className="border-primary/10 pt-5">
                 <Strengths
                   variants={variants}
@@ -596,7 +613,7 @@ export default function ProductDetails({ product }) {
                     type="button"
                     disabled={!canAdd}
                     onClick={handleAddToCart}
-                    className="flex h-10 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-linear-to-r from-primary-dark to-primary px-3 text-[12px] font-semibold whitespace-nowrap text-white shadow-sm transition-all duration-300 enabled:hover:-translate-y-0.5 enabled:hover:shadow-md enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:h-[52px] sm:gap-3 sm:px-5 sm:text-[13px]"
+                    className="btn-primary h-10 min-w-0 flex-1 gap-2 px-3 text-[12px] sm:h-[52px] sm:gap-3 sm:px-5 sm:text-[13px]"
                   >
                     <ShoppingBag
                       size={17}
@@ -610,7 +627,7 @@ export default function ProductDetails({ product }) {
                       <>
                         <span
                           aria-hidden="true"
-                          className="h-4 w-px shrink-0 bg-white/30"
+                          className="h-4 w-px shrink-0 bg-secondary/20"
                         />
 
                         <span className="font-bold tabular-nums">
@@ -674,7 +691,7 @@ export default function ProductDetails({ product }) {
             type="button"
             disabled={!canAdd}
             onClick={handleAddToCart}
-            className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-linear-to-r from-primary-dark to-primary px-4 text-xs font-semibold whitespace-nowrap text-white shadow-sm transition-all duration-300 enabled:hover:-translate-y-0.5 enabled:hover:shadow-md enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:gap-3 sm:px-5"
+            className="btn-primary h-12 shrink-0 gap-2 px-4 text-xs sm:h-12 sm:gap-3 sm:px-5"
           >
             <ShoppingBag size={17} strokeWidth={1.8} className="shrink-0" />
 
@@ -684,7 +701,7 @@ export default function ProductDetails({ product }) {
               <>
                 <span
                   aria-hidden="true"
-                  className="h-4 w-px shrink-0 bg-white/30"
+                  className="h-4 w-px shrink-0 bg-secondary/20"
                 />
 
                 <span className="font-bold tabular-nums">

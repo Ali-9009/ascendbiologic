@@ -98,12 +98,6 @@ export default function ProductCard({ product, onQuickView }) {
           )}
         </Link>
 
-        {product.badge && (
-          <span className="absolute top-2 left-2 z-10 rounded-full border border-border/70 bg-background/95 px-2 py-1 text-[10px] leading-none font-semibold text-primary-dark shadow-sm sm:top-3 sm:left-3 sm:px-2.5 sm:py-1.5 sm:text-xs">
-            {product.badge}
-          </span>
-        )}
-
         <button
           type="button"
           onClick={() => onQuickView?.(product)}
@@ -201,7 +195,7 @@ export default function ProductCard({ product, onQuickView }) {
             onClick={handleAddToCart}
             disabled={!canAdd || adding}
             aria-label={`Add ${product.name} to cart`}
-            className="relative mt-4 flex h-10 w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(115deg,var(--color-primary-dark),var(--color-primary))] px-3 text-xs font-semibold text-white shadow-sm transition-[box-shadow,transform,filter] duration-200 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-sm motion-reduce:transform-none sm:h-11 sm:text-sm"
+            className="btn-primary w-full mt-3"
           >
             {adding ? (
               <span className="flex items-center gap-2">

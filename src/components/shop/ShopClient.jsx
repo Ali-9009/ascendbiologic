@@ -54,14 +54,14 @@ export default function ShopClient({ initialSearch = "" }) {
       case "price-low":
         return result.sort(
           (a, b) =>
-            (getProductPrice(a) ?? Infinity) - (getProductPrice(b) ?? Infinity),
+            (getProductPrice(a) ?? Infinity) - (getProductPrice(b) ?? Infinity)
         );
 
       case "price-high":
         return result.sort(
           (a, b) =>
             (getProductPrice(b) ?? -Infinity) -
-            (getProductPrice(a) ?? -Infinity),
+            (getProductPrice(a) ?? -Infinity)
         );
 
       default:
@@ -72,9 +72,10 @@ export default function ShopClient({ initialSearch = "" }) {
   return (
     <main className="min-h-screen">
       <PageHero
-        title="A Fresh Approach to"
-        highlight="Research."
-        description="Explore quality research compounds, thoughtfully presented with clear, accessible information."
+        variant="shop"
+        title="Explore Our"
+        highlight="Research Peptides."
+        description="Precision compounds for scientific discovery."
       />
 
       <section

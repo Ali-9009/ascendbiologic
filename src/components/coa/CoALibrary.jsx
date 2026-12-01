@@ -3,11 +3,14 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import {
-  ChevronDown,
+  ArrowRight,
+  Check,
   FileCheck2,
   FileSearch,
+  FlaskConical,
+  ShieldCheck,
   Search,
-  SunSnow,
+  X,
 } from "lucide-react";
 
 import { products } from "@/data/products";
@@ -26,144 +29,247 @@ function CoACard({ product }) {
     coaRecords[variant?.id] ||
     null;
 
-  const sampleNumber = Number(product.id) * 17 + variantIndex * 13;
+  const sampleNumber = (Number(product.id) || 1) * 17 + variantIndex * 13;
+
   const samplePurity = (98.5 + (sampleNumber % 140) / 100).toFixed(2);
 
   const record = realRecord || {
     demo: true,
-    purity: samplePurity,
-    lot: `DEMO-${String(product.id).padStart(3, "0")}-${variantIndex + 1}`,
-    accession: `SAMPLE-${String(sampleNumber).padStart(6, "0")}`,
-    testDate: "Sample record · 2026",
-    results: [
-      { name: "Identity (LC-MS)", value: product.name, status: "Example" },
-      {
-        name: "Purity (HPLC-UV)",
-        value: `${samplePurity}%`,
-        status: "Example",
-      },
-      { name: "Net content", value: variant?.label, status: "Example" },
-      { name: "Microbial (PCR)", value: "Not tested", status: "Sample only" },
-      { name: "Laboratory", value: "Demo laboratory", status: "Sample only" },
-    ],
+    purity: `${samplePurity}%`,
+    lot: `DEMO-${String(product.id).padStart(3, "0")}`,
+    testDate: "Sample · 2026",
+    laboratory: "Demo Laboratory",
+    methodology: "HPLC / Mass Spec",
   };
 
-  // Always keep the selected strength visible in the two-pill preview.
-  const selectedIndex = variants[variantIndex] ? variantIndex : 0;
+  const isDemo = !realRecord || Boolean(record.demo);
+  const pdfUrl = record.pdfUrl;
+  const hasCertificate = !isDemo && Boolean(pdfUrl);
 
-  // Keep the first strength and the selected strength visible.
-  const visibleIndexes =
-    variants.length <= 2
-      ? variants.map((_, index) => index)
-      : selectedIndex > 1
-        ? [0, selectedIndex]
-        : [0, 1];
-
-  const remainingOptions = variants.flatMap((item, index) =>
-    visibleIndexes.includes(index)
-      ? []
-      : [
-          {
-            value: String(index),
-            label: item.label,
-          },
-        ],
-  );
-
-  const pdfUrl = record?.pdfUrl || "/assets/certificate.pdf";
+  const details = [
+    {
+      label: "Batch / Lot",
+      value: record.lot || "Not provided",
+      accent: true,
+    },
+    {
+      label: "Test Date",
+      value: record.testDate || "Not provided",
+    },
+    {
+      label: "Laboratory",
+      value: record.laboratory || "Not provided",
+    },
+    {
+      label: "Methodology",
+      value: record.methodology || "Not provided",
+    },
+  ];
 
   return (
-    <article className="group hover:border-primary/20 relative flex h-full min-w-0 flex-col overflow-hidden rounded-[20px] border border-[#DCE8ED] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(7,85,143,0.10)] sm:rounded-[26px]">
-      <div className="relative aspect-square overflow-hidden bg-[#EAF4F7]">
-        {product.image ? (
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-          />
-        ) : (
-          <div className="text-primary/40 flex h-full items-center justify-center text-xs sm:text-sm">
-            Image unavailable
-          </div>
-        )}
+    <article className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-primary/15 bg-white p-4 shadow-[0_4px_20px_rgba(8,13,16,0.035)] transition-all duration-500 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_15px_40px_rgba(45,183,176,0.12)] sm:p-5">
+      {/* Top Gradient Accent */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-5 top-0 h-[3px] rounded-full bg-linear-to-r from-primary-dark via-primary-light to-transparent"
+      />
 
-        {record?.demo && (
-          <span className="text-primary absolute top-2 left-2 rounded-full bg-white/90 px-2 py-1 text-[8px] font-semibold tracking-wider uppercase shadow-sm sm:top-4 sm:left-4 sm:px-3 sm:text-[10px]">
-            Sample COA
-          </span>
-        )}
-      </div>
+      {/* =====================================
+          PRODUCT HEADER
+      ===================================== */}
 
-      <div className="flex min-w-0 flex-1 flex-col px-2.5 pt-3 pb-3 sm:px-5 sm:pt-5 sm:pb-5">
-        <h2 className="font-heading text-primary group-hover:text-secondary text-md leading-[1.3] font-semibold tracking-[-0.03em] transition-colors">
-          {product.name}
-        </h2>
+      <header className="flex min-w-0 items-center gap-3">
+        {/* Product Thumbnail */}
 
-        <p className="text-sm text-gray-500 font-sans mt-2">Certificate added August 2026</p>
-
-        {/* <div className="mt-3 min-h-[26px] min-w-0 sm:min-h-[32px]">
-          {variants.length > 1 && (
-            <div
-              role="group"
-              aria-label={`Select strength for ${product.name}`}
-              className="flex min-w-0 flex-nowrap items-center gap-1 sm:gap-2"
-            >
-              {visibleIndexes.map((index) => {
-                const item = variants[index];
-                const isSelected = selectedIndex === index;
-
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setVariantIndex(index)}
-                    aria-pressed={isSelected}
-                    title={item.label}
-                    className={`focus-visible:ring-primary/30 inline-flex h-6 shrink-0 items-center justify-center rounded-full border px-1.5 text-[8px] leading-none font-semibold whitespace-nowrap transition-all duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:h-[32px] sm:px-3 sm:text-[11px] ${
-                      isSelected
-                        ? "border-primary bg-primary text-white shadow-sm"
-                        : "hover:border-primary hover:text-primary border-[#DCE8ED] bg-[#F7FAFC] text-[#54717C] hover:bg-white"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
-
-              {remainingOptions.length > 0 && (
-                <div className="relative z-20 shrink-0">
-                  <CustomSelect
-                    compact
-                    openUp
-                    value=""
-                    placeholder={`+${remainingOptions.length}`}
-                    options={remainingOptions}
-                    onChange={(event) => {
-                      setVariantIndex(Number(event.target.value));
-                    }}
-                    className="shrink-0"
-                  />
-                </div>
-              )}
+        <figure className="relative size-[72px] shrink-0 overflow-hidden rounded-xl border border-primary/10 bg-linear-to-br from-white to-primary/5 sm:size-20">
+          {product.image ? (
+            <Image
+              src={product.image}
+              alt={product.name}
+              fill
+              sizes="80px"
+              className="object-contain transition-transform duration-500 group-hover:scale-110"
+            />
+          ) : (
+            <div className="flex size-full items-center justify-center">
+              <FlaskConical size={28} className="text-primary/40" />
             </div>
           )}
-        </div> */}
+        </figure>
 
-        <div className="mt-auto pt-4 sm:pt-5">
-          <a
-            href={pdfUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group/btn relative flex h-9 w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(110deg,var(--color-primary),var(--color-secondary))] px-2 text-sm font-semibold text-white shadow-md transition-all duration-500 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98] sm:h-11 sm:px-4"
-          >
-            <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,var(--color-primary-dark),var(--color-primary))] opacity-0 transition-opacity duration-500 ease-in-out group-hover/btn:opacity-100" />
+        {/* Product Information */}
 
-            <span className="relative z-10">View COA</span>
-          </a>
+        <div className="min-w-0 flex-1">
+          <p className="text-[10px] font-medium text-muted">
+            {product.category || "Research Peptides"}
+          </p>
+
+          <h2 className="font-heading mt-1 text-base leading-tight font-bold tracking-tight text-dark sm:text-lg">
+            {product.name}
+          </h2>
+
+          {variant?.label && (
+            <p className="mt-1 text-[11px] text-muted">{variant.label}</p>
+          )}
+        </div>
+
+        {/* Certificate Status */}
+
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2 py-1 text-[9px] font-semibold whitespace-nowrap text-primary-dark">
+          <span className="relative flex size-1.5">
+            <span className="absolute size-full animate-ping rounded-full bg-primary opacity-50 motion-reduce:animate-none" />
+
+            <span className="relative size-full rounded-full bg-primary" />
+          </span>
+
+          {hasCertificate
+            ? "COA Available"
+            : isDemo
+              ? "Sample COA"
+              : "COA Pending"}
+        </span>
+      </header>
+
+      {/* =====================================
+          VARIANT SELECTOR
+      ===================================== */}
+
+      {variants.length > 1 && (
+        <div
+          role="group"
+          aria-label={`Select strength for ${product.name}`}
+          className="mt-4 flex flex-wrap gap-1.5"
+        >
+          {variants.map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={variantIndex === index}
+              onClick={() => setVariantIndex(index)}
+              className={`rounded-full border px-3 py-1 text-[10px] font-semibold transition-all duration-300 ${
+                variantIndex === index
+                  ? "border-primary/40 bg-primary/15 text-primary-dark"
+                  : "border-primary/10 bg-white text-muted hover:border-primary/30"
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* =====================================
+          PURITY & PACKAGING PANELS
+      ===================================== */}
+
+      <div className="mt-4 grid grid-cols-2 gap-2.5">
+        {/* Purity */}
+
+        <div className="relative isolate overflow-hidden rounded-2xl border border-primary/30 bg-linear-to-br from-white to-primary/10 p-3">
+          <span
+            aria-hidden="true"
+            className="absolute -top-8 -right-8 -z-10 size-24 rounded-full border border-primary/15"
+          />
+
+          <div className="flex items-center justify-between gap-1">
+            <p className="text-[9px] font-bold tracking-wider text-primary-dark uppercase">
+              HPLC Purity
+            </p>
+
+            <Check
+              size={13}
+              strokeWidth={2}
+              className="shrink-0 text-primary"
+              aria-hidden="true"
+            />
+          </div>
+
+          <p className="font-heading mt-2 text-lg leading-none font-bold tracking-tight text-primary-dark">
+            {record.purity || "See Report"}
+          </p>
+
+          <p className="mt-1.5 text-[10px] text-muted">
+            {isDemo ? "Illustrative Value" : "Reported Purity"}
+          </p>
+        </div>
+
+        {/* Packaging */}
+
+        <div className="rounded-2xl border border-primary/10 bg-linear-to-br from-white to-surface p-3">
+          <div className="flex items-center justify-between gap-1">
+            <p className="text-[9px] font-bold tracking-wider text-muted uppercase">
+              Unit Packaging
+            </p>
+
+            <FlaskConical
+              size={13}
+              strokeWidth={1.7}
+              className="shrink-0 text-muted"
+            />
+          </div>
+
+          <p className="font-heading mt-2 text-lg leading-none font-bold tracking-tight text-dark">
+            Single Vial
+          </p>
+
+          <p className="mt-1.5 text-[10px] text-muted">
+            {variant?.label || "Research Compound"}
+          </p>
         </div>
       </div>
+
+      {/* =====================================
+          LABORATORY INFORMATION
+      ===================================== */}
+
+      <dl className="mt-3 grid grid-cols-2 overflow-hidden rounded-xl border border-primary/10 bg-white">
+        {details.map((detail, index) => (
+          <div
+            key={detail.label}
+            className={`min-w-0 px-3 py-3 ${
+              index % 2 === 0 ? "border-r border-primary/10" : ""
+            } ${index < 2 ? "border-b border-primary/10" : ""}`}
+          >
+            <dt className="text-[9px] font-bold tracking-wider text-muted uppercase">
+              {detail.label}
+            </dt>
+
+            <dd
+              className={`mt-1.5 text-[11px] leading-relaxed font-semibold wrap-break-word ${
+                detail.accent ? "text-primary-dark" : "text-dark"
+              }`}
+            >
+              {detail.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      {/* =====================================
+          CERTIFICATE STATUS NOTE
+      ===================================== */}
+
+      <div className="mt-3 flex items-start gap-2 rounded-xl border border-primary/10 bg-primary/5 px-3 py-2.5">
+        <ShieldCheck
+          size={16}
+          strokeWidth={1.7}
+          className="mt-0.5 shrink-0 text-primary-dark"
+        />
+
+        <p className="text-xs leading-relaxed font-medium text-dark/75">
+          {isDemo
+            ? "Sample laboratory data for demonstration only."
+            : hasCertificate
+              ? "Batch documentation available for review."
+              : "Batch documentation is not yet available."}
+        </p>
+      </div>
+
+      {/* =====================================
+          CERTIFICATE BUTTON
+      ===================================== */}
+
+     
     </article>
   );
 }
@@ -214,11 +320,10 @@ export default function CoALibrary() {
   return (
     <main className="min-h-screen bg-white">
       <PageHero
-        title="Certificates of"
-        highlight="Analysis."
-        description="Explore available product testing documentation and batch-specific analysis reports."
-        features={["Batch Information", "Research Documentation"]}
-        icon="sun"
+        variant="coa"
+        title="Quality Through"
+        highlight="Transparency."
+        description="Explore batch-specific certificates and analytical documentation."
       />
 
       <section
@@ -271,11 +376,11 @@ export default function CoALibrary() {
             />
           </div>
           {filtered.length ? (
-            <div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 xl:gap-6">
               {Array.from(
                 new Map(
-                  filtered.map((item) => [item.product.slug, item.product]),
-                ).values(),
+                  filtered.map((item) => [item.product.slug, item.product])
+                ).values()
               ).map((product) => (
                 <CoACard key={product.id} product={product} />
               ))}
@@ -296,18 +401,21 @@ export default function CoALibrary() {
                   setFilter("all");
                   setCategory("all");
                 }}
-                className="bg-primary mt-5 rounded-full px-5 py-3 text-xs font-semibold text-white"
+                className="btn-primary mt-5"
               >
-                Clear filters
+                Clear Filters
               </button>
             </div>
           )}
-          <p className="mt-12 flex items-start gap-2 border-t border-[#EEE6EF] pt-5 text-xs leading-6 text-[#817586]">
-            <FileCheck2 size={17} className="text-primary mt-0.5 shrink-0" />
-            Sample laboratory values are placeholders for UI testing only, not
-            product certificates or evidence of testing. Display verified
-            results and PDFs only after receiving actual batch documentation.
-            Research use only.
+          <p className="mt-10 flex items-start gap-2 rounded-2xl border border-primary/10 bg-primary/5 p-4 text-xs leading-relaxed text-muted sm:p-5">
+            <FileCheck2
+              size={18}
+              strokeWidth={1.7}
+              className="mt-0.5 shrink-0 text-primary-dark"
+            />
+            Sample laboratory values are for demonstration purposes only. Refer
+            to actual batch-specific certificates for analytical results. All
+            products are intended for research use only.
           </p>
         </div>
       </section>

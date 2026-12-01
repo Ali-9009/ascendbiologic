@@ -1,324 +1,294 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
- CloudSnow,
-  ArrowUpRight,
-  ChevronRight,
-  FlaskConical,
-  FileCheck2,
+  Target,
   Microscope,
+  ScanLine,
   ShieldCheck,
-  Check,
+  FlaskConical,
+  MessageCircle,
 } from "lucide-react";
-import { ScanLine, ArrowDownRight, Sparkles } from "lucide-react";
-import PageHero from "@/components/PageHero";
 
 export const metadata = {
-  title: "About Us | Spectrum Biosciences",
+  title: "About Us",
   description:
-    "Discover Spectrum Biosciences and our approach to research products, product information, and laboratory documentation.",
+    "Ascend Biologics supplies high-purity research peptides with a focus on scientific precision, verified quality, and dependable support for modern laboratories.",
 };
 
 const values = [
   {
-    number: "01",
     icon: FlaskConical,
-    title: "Research Focused",
-    description:
-      "A thoughtfully selected collection of peptides intended for scientific and laboratory research applications.",
+    title: "Precision in sourcing and handling",
   },
   {
-    number: "02",
-    icon: ShieldCheck,
-    title: "Quality Mindset",
-    description:
-      "An approach centered on product information, careful handling, and attention to detail.",
-  },
-  {
-    number: "03",
-    icon: Microscope,
-    title: "Scientific Exploration",
-    description:
-      "Supporting researchers with a variety of formulations and strengths for different laboratory requirements.",
-  },
-  {
-    number: "04",
     icon: ScanLine,
-    title: "Clarity & Precision",
-    description:
-      "Clear product details and a straightforward shopping experience designed to simplify product selection.",
+    title: "Transparency in product communication",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Consistency across every batch supplied",
   },
 ];
 
 export default function AboutUsPage() {
   return (
-    <main className="min-h-screen">
-      <PageHero
-        title="About Penguin"
-        highlight="Peptides."
-        description="At Penguin Peptides, we believe meaningful scientific progress begins with curiosity, precision, and access to reliable research materials."
-        icon="cloud"
-      />
+    <main className="min-h-screen overflow-hidden">
+      {/* ==========================================
+          ABOUT HERO
+      ========================================== */}
 
-      <section className="px-4 py-12 sm:px-6 md:py-16 lg:px-10">
-        <div className="mx-auto max-w-7xl text-center">
-          {/* HEADING */}
+      <section
+        aria-labelledby="about-heading"
+        className="hero-glass relative isolate overflow-hidden border-b border-primary/10 px-5 py-10 sm:px-8 md:py-14 lg:px-10"
+      >
+        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          {/* Content */}
 
-          <h2 className="section-heading mx-auto max-w-[850px]">
-            Inspired by <span className="text-secondary-dark">Discovery.</span>
-          </h2>
+          <div data-aos="fade-up" className="text-center lg:text-left">
+            <h1
+              id="about-heading"
+              className="font-heading text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[1.08] font-semibold tracking-[-0.055em] text-dark"
+            >
+              About Ascend
+              <span className="block text-primary">Biologics.</span>
+            </h1>
 
-          {/* CENTER DIVIDER */}
-
-          <div className="bg-secondary mx-auto mt-7 h-[3px] w-16 rounded-full" />
-
-          {/* HIGHLIGHT TEXT */}
-
-          <p className="font-heading text-primary mx-auto mt-8 max-w-230 text-[20px] leading-[1.45] font-semibold tracking-[-0.035em] sm:text-[26px] lg:text-[30px]">
-            Every breakthrough begins with curiosity, and every discovery
-            deserves a thoughtful approach.
-          </p>
-
-          {/* DESCRIPTION */}
-
-          <div className="text-md mx-auto mt-6 max-w-220 space-y-5 font-sans leading-[1.7] text-[#667F8B]">
-            <p>
-              At Penguin Peptides, we are dedicated to supporting scientific
-              exploration through a thoughtfully selected collection of research
-              peptides and specialized formulations.
+            <p className="mx-auto mt-5 max-w-lg text-sm leading-[1.9] text-muted sm:text-base lg:mx-0 lg:text-[17px]">
+              Ascend Biologics supplies high-purity research peptides with a
+              focus on scientific precision, verified quality, and dependable
+              support for modern laboratories.
             </p>
 
-            <p>
-              We believe the research experience should be clear, accessible,
-              and straightforward. From exploring available compounds to
-              comparing strengths and understanding product information, our
-              goal is to help researchers make informed selections for their
-              laboratory needs.
-            </p>
+            <span
+              aria-hidden="true"
+              className="mx-auto mt-7 block h-[3px] w-16 rounded-full bg-linear-to-r from-primary-dark to-primary-light lg:mx-0"
+            />
           </div>
+
+          {/* Laboratory Image */}
+
+          <figure
+            data-aos="fade-up"
+            data-aos-delay="100"
+            className="group relative min-w-0 rounded-[28px] border border-white/80 bg-white/40 p-2 shadow-[0_15px_50px_rgba(8,13,16,0.07)] backdrop-blur-md sm:rounded-[36px] sm:p-3"
+          >
+            <div className="relative aspect-[5/4] overflow-hidden rounded-[22px] sm:aspect-[16/11] sm:rounded-[28px]">
+              <Image
+                src="/assets-a/about.png"
+                alt="Research scientist working in a biotechnology laboratory"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 55vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+            </div>
+
+            {/* Decorative Corners */}
+
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-2 -left-2 size-16 rounded-tl-[30px] border-t-2 border-l-2 border-primary/40"
+            />
+
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-2 -bottom-2 size-16 rounded-br-[30px] border-r-2 border-b-2 border-primary/40"
+            />
+          </figure>
         </div>
       </section>
 
-      <section className="bg-[#F5FAFC] px-4 py-12 sm:px-6 md:py-16 lg:px-10">
-        <div className="mx-auto max-w-7xl">
-          {/* SECTION HEADING */}
+      {/* ==========================================
+          OUR MISSION & OUR STORY
+      ========================================== */}
 
-          <div className="mb-12 flex flex-col justify-between gap-6 lg:mb-16 lg:flex-row lg:items-end">
+      <section className="px-5 py-12 sm:px-8 md:py-16 lg:px-10">
+        <div className="mx-auto grid max-w-7xl gap-4 lg:grid-cols-2 lg:gap-6">
+          {/* Our Mission */}
+
+          <article
+            data-aos="fade-up"
+            className="hero-glass group relative isolate flex min-w-0 flex-col overflow-hidden rounded-3xl border border-primary/15 p-6 sm:p-9 lg:p-10"
+          >
+            <header className="flex items-center justify-between">
+              <span className="flex size-14 items-center justify-center rounded-2xl border border-primary/20 bg-white/90 text-primary-dark shadow-sm transition-transform duration-300 group-hover:-translate-y-1">
+                <Target size={28} strokeWidth={1.5} />
+              </span>
+            </header>
+
+            <h2 className="font-heading mt-8 text-[clamp(1.8rem,3vw,2.8rem)] font-semibold tracking-[-0.045em] text-dark">
+              Our Mission
+            </h2>
+
+            <p className="mt-4 text-sm leading-[1.9] text-muted sm:text-base">
+              Our mission is to deliver high-purity research peptides backed by
+              careful sourcing, analytical verification, and consistent handling
+              standards. Ascend Biologics is built to support laboratories and
+              researchers who require reliability at every stage of the ordering
+              process.
+            </p>
+
+            <div
+              aria-hidden="true"
+              className="mt-8 h-[2px] w-12 rounded-full bg-primary transition-all duration-500 group-hover:w-24"
+            />
+          </article>
+
+          {/* Our Story */}
+
+          <article
+            data-aos="fade-up"
+            data-aos-delay="100"
+            className="group relative isolate flex min-w-0 flex-col overflow-hidden rounded-3xl border border-primary/15 bg-white p-6 sm:p-9 lg:p-10"
+          >
+            {/* Decorative Rings */}
+
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-28 -right-28 -z-10 size-80 rounded-full border border-primary/10"
+            />
+
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-20 -right-20 -z-10 size-64 rounded-full border border-primary/10"
+            />
+
+            <header className="flex items-center justify-between">
+              <span className="flex size-14 items-center justify-center rounded-2xl border border-primary/15 bg-primary/5 text-primary-dark transition-transform duration-300 group-hover:-translate-y-1">
+                <Microscope size={28} strokeWidth={1.5} />
+              </span>
+            </header>
+
+            <h2 className="font-heading mt-8 text-[clamp(1.8rem,3vw,2.8rem)] font-semibold tracking-[-0.045em] text-dark">
+              Our Story
+            </h2>
+
+            <p className="mt-4 text-sm leading-[1.9] text-muted sm:text-base">
+              Ascend Biologics was created around a simple idea: researchers
+              should be able to access research compounds from a supplier that
+              values clarity, quality control, and professional consistency. We
+              focus on supplying compounds with the level of care expected by
+              scientific professionals working in demanding research
+              environments.
+            </p>
+
+            <div
+              aria-hidden="true"
+              className="mt-8 h-[2px] w-12 rounded-full bg-primary transition-all duration-500 group-hover:w-24"
+            />
+          </article>
+        </div>
+      </section>
+
+      {/* ==========================================
+          OUR VALUES
+      ========================================== */}
+
+      <section
+        aria-labelledby="values-heading"
+        className="border-y border-primary/10 bg-primary/5 px-5 py-12 sm:px-8 md:py-16 lg:px-10"
+      >
+        <div className="mx-auto max-w-7xl">
+          {/* Heading & Description */}
+
+          <header
+            data-aos="fade-up"
+            className="grid items-center gap-5 lg:grid-cols-[0.65fr_1.35fr] lg:gap-16"
+          >
             <div>
-              <h2 className="section-heading">
-                The Principles
-                <br />
-                <span className="text-secondary-dark">
-                  Behind Our Approach.
-                </span>
+              <h2
+                id="values-heading"
+                className="section-heading mt-3 text-dark"
+              >
+                Our <span className="text-primary">Values.</span>
               </h2>
             </div>
 
-            <p className="text-md max-w-[380px] leading-[1.9] text-[#667F8B]">
-              A research-focused approach built around clarity, thoughtful
-              service, and attention to detail.
+            <p className="max-w-2xl text-sm leading-[1.9] text-muted sm:text-base">
+              We operate with a clear commitment to scientific integrity,
+              transparent communication, and dependable product standards. These
+              principles shape how we evaluate quality, present product
+              information, and support the research community we serve.
             </p>
-          </div>
+          </header>
 
-          {/* VALUE CARDS */}
+          {/* Values Cards */}
 
-          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-            {values.map((value) => {
-              const Icon = value.icon;
-
-              return (
-                <article
-                  key={value.number}
-                  className="group hover:border-secondary/30 relative flex min-w-0 flex-col overflow-hidden rounded-3xl border border-[#E2EDF2] bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(7,85,143,0.07)] sm:p-7"
-                >
-                  {/* ICON */}
-
-                  <div className="text-primary group-hover:bg-primary flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#E6F9FB] transition-colors group-hover:text-white sm:h-14 sm:w-14 sm:rounded-[18px]">
-                    <Icon
-                      size={22}
-                      strokeWidth={1.7}
-                      className="sm:h-7 sm:w-7"
-                    />
-                  </div>
-
-                  {/* CONTENT */}
-
-                  <div className="mt-4">
-                    <h3 className="font-heading text-primary text-[15px] leading-[1.3] font-semibold tracking-[-0.03em] sm:text-[21px]">
-                      {value.title}
-                    </h3>
-
-                    <p className="mt-3 text-sm leading-[1.7] text-[#708692]">
-                      {value.description}
-                    </p>
-                  </div>
-
-                  {/* BOTTOM ACCENT */}
-
-                  <div className="mt-auto pt-7">
-                    <div className="bg-secondary h-[3px] w-8 rounded-full transition-all duration-300 group-hover:w-16" />
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="px-4 py-12 sm:px-6 md:py-16 lg:px-10">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-20">
-          {/* LEFT CONTENT */}
-
-          <div className="order-1 lg:order-2">
-            <h2 className="section-heading max-w-[570px]">
-              Built for{" "}
-              <span className="text-secondary-dark">Curious Minds.</span>
-            </h2>
-
-            <p className="mt-4 max-w-[540px] text-sm leading-[1.7] text-[#667F8B]">
-              Penguin Peptides is a research-focused peptide supplier dedicated
-              to serving the scientific and laboratory research community.
-            </p>
-
-            <p className="mt-3 max-w-[540px] text-sm leading-[1.7] text-[#667F8B]">
-              We understand that every research project has unique requirements.
-              Our collection brings together different peptide formulations and
-              strengths, supported by accessible product information and a
-              straightforward ordering experience.
-            </p>
-
-            <p className="mt-3 max-w-[540px] text-sm leading-[1.7] text-[#667F8B]">
-              Our goal is to make discovering and selecting research materials
-              simpler, clearer, and more convenient.
-            </p>
-
-            <Link
-              href="/shop"
-              className="group relative mt-8 inline-flex h-12 items-center justify-center gap-3 overflow-hidden rounded-full bg-[linear-gradient(110deg,var(--color-primary),var(--color-secondary))] px-7 text-sm font-semibold text-white shadow-md transition-all duration-500 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98]"
-            >
-              <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,var(--color-primary-dark),var(--color-primary))] opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100" />
-
-              <span className="relative z-10">Discover Our Products</span>
-
-              <ArrowUpRight
-                size={17}
-                className="relative z-10 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </Link>
-          </div>
-
-          {/* RIGHT VISUAL */}
-
-          <div className="relative order-2 lg:order-1">
-            <div className="relative min-h-[420px] overflow-hidden rounded-3xl bg-linear-to-br from-[#07558F] via-[#087BA5] to-[#04C1CA] p-6 sm:p-9">
-              {/* DECORATIVE CIRCLES */}
-
-              <div className="pointer-events-none absolute -top-20 -right-20 h-[330px] w-[330px] rounded-full border border-white/20" />
-
-              <div className="pointer-events-none absolute -right-10 -bottom-32 h-[400px] w-[400px] rounded-full border border-white/15" />
-
-              {/* TOP TEXT */}
-
-              <div className="relative z-10">
-                <p className="text-[10px] font-semibold tracking-[0.2em] text-white/70 uppercase">
-                  Our Philosophy
-                </p>
-
-                <h3 className="font-heading mt-5 max-w-[390px] text-[clamp(2rem,4vw,3.5rem)] leading-[1.1] font-semibold tracking-[-0.05em] text-white">
-                  Every discovery begins with a question.
-                </h3>
-              </div>
-
-              {/* DECORATIVE PRODUCT IMAGE */}
-
-              <div className="pointer-events-none absolute right-[-4%] bottom-[-9%] h-[300px] w-[230px] rotate-12 opacity-90 sm:right-[2%] sm:h-[380px] sm:w-[290px]">
-                <Image
-                  src="/assets/pp-1sm.png"
-                  alt=""
-                  fill
-                  sizes="(max-width: 640px) 230px, 290px"
-                  className="product-float object-contain drop-shadow-2xl"
+          <ul className="mt-8 grid gap-3 sm:mt-10 md:grid-cols-3 md:gap-5">
+            {values.map(({ icon: Icon, title }, index) => (
+              <li
+                key={title}
+                data-aos="fade-up"
+                data-aos-delay={index * 100}
+                className="group relative isolate flex min-w-0 items-center gap-4 overflow-hidden rounded-2xl border border-primary/15 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_10px_30px_rgba(45,183,176,0.10)] md:flex-col md:items-start md:rounded-3xl md:p-7 lg:p-8"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-10 -bottom-10 -z-10 size-40 rounded-full border border-primary/10 transition-transform duration-500 group-hover:scale-125"
                 />
-              </div>
 
-              {/* BOTTOM DETAIL */}
+                <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-primary/15 bg-linear-to-br from-white to-primary/15 text-primary-dark">
+                  <Icon size={27} strokeWidth={1.5} />
+                </span>
 
-              <div className="absolute bottom-8 left-6 z-10 max-w-[200px] sm:bottom-10 sm:left-9">
-                <div className="mb-4 h-px w-14 bg-white/60" />
+                <h3 className="font-heading max-w-[260px] text-base leading-snug font-semibold tracking-tight text-dark md:mt-3 md:text-xl lg:text-2xl">
+                  {title}
+                </h3>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-                <p className="font-heading text-[14px] leading-6 font-medium text-white/90 sm:text-[16px]">
-                  Supporting scientific curiosity through thoughtful product
-                  selection.
-                </p>
-              </div>
+      {/* ==========================================
+          CONTACT SUPPORT
+      ========================================== */}
+
+      <section className="px-5 py-12 sm:px-8 md:py-16 lg:px-10">
+        <div
+          data-aos="fade-up"
+          className="hero-glass relative isolate mx-auto max-w-7xl overflow-hidden rounded-[28px] border border-primary/15 px-6 py-9 sm:rounded-[36px] sm:p-10 lg:p-14"
+        >
+          {/* Decorative Circles */}
+
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-28 -right-28 -z-10 size-96 rounded-full border border-primary/15"
+          />
+
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 -right-20 -z-10 size-80 rounded-full border border-primary/15"
+          />
+
+          <div className="flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-center lg:gap-14">
+            <div className="max-w-3xl">
+              <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white/80 px-3.5 py-1.5 text-[11px] font-semibold text-primary-dark">
+                <MessageCircle size={15} strokeWidth={1.7} />
+                Need assistance?
+              </span>
+
+              <h2 className="font-heading mt-5 text-[clamp(1.7rem,3.5vw,2.8rem)] leading-[1.2] font-semibold tracking-[-0.04em] text-dark">
+                Contact the Ascend Biologics team for research or order-related
+                questions.
+              </h2>
+
+              <p className="mt-4 text-sm leading-[1.9] text-muted sm:text-base">
+                If you have questions about products, research-use policies, or
+                order support, contact us at{" "}
+                <a
+                  href="mailto:research@ascendbiologic.com"
+                  className="font-semibold wrap-break-word text-primary-dark underline-offset-4 hover:underline"
+                >
+                  research@ascendbiologic.com
+                </a>{" "}
+                or use the contact page and our team will assist you.
+              </p>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <section className="bg-white px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-2 lg:gap-14">
-          <div className="relative order-2 min-h-90 overflow-hidden rounded-[22px] bg-[linear-gradient(135deg,#FFFFFF_0%,#E8F7FA_100%)] sm:min-h-130 lg:order-2 lg:min-h-[480px]">
-            <Image
-              src="/assets/about-penguin.png"
-              alt="Penguin Peptides research products"
-              fill
-              sizes="(max-width: 1023px) 100vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-
-          <div className="order-1 min-w-0 lg:order-1">
-            <h2 className="font-heading text-primary text-[32px] leading-[1.15] font-bold tracking-[-0.04em] sm:text-[42px] lg:text-[48px]">
-              About Penguin Peptides
-            </h2>
-
-            <p className="mt-5 max-w-xl text-sm leading-8 text-[#617987] sm:text-[15px]">
-              At Penguin Peptides, our mission is to fuel scientific progress by
-              delivering top-tier peptides at prices that make research
-              accessible. We are committed to sourcing premium-grade peptides
-              from certified North American manufacturers who adhere to
-              stringent WHO/GMP and ISO 9001:2008 standards. By prioritizing
-              quality and affordability, we empower researchers to push the
-              boundaries of discovery without compromise.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white px-4 py-12 sm:px-6 md:py-16 lg:px-8">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-14">
-          <div className="order-1 min-w-0 lg:order-2">
-            <h2 className="font-heading text-primary text-[32px] leading-[1.15] font-bold tracking-[-0.04em] sm:text-[42px] lg:text-[48px]">
-              Trusted Peptides, Secure Ordering, Exceptional Service
-            </h2>
-
-            <p className="mt-5 max-w-xl text-sm leading-8 text-[#617987] sm:text-[15px]">
-              As a trusted U.S.-based supplier, we ensure every peptide
-              undergoes rigorous third-party testing for purity and reliability,
-              giving you confidence in your results. Our streamlined, secure
-              online platform makes ordering simple and discreet, with
-              cutting-edge SSL encryption safeguarding your data. At Penguin
-              Peptides, we blend exceptional customer service with competitive
-              pricing, offering a seamless experience for researchers seeking
-              high-purity peptides.
-            </p>
-
-            <p className="mt-5 max-w-xl text-sm leading-8 text-[#617987] sm:text-[15px]">
-              We’re proud to support the scientific community with dependable
-              products and unwavering dedication. Choose Penguin Peptides as
-              your partner in advancing knowledge, one breakthrough at a time.
-            </p>
-          </div>
-
-          <div className="relative order-2 min-h-90 overflow-hidden rounded-[22px] bg-[linear-gradient(135deg,#FFFFFF_0%,#E8F7FA_100%)] sm:min-h-130 lg:order-1 lg:min-h-[480px]">
-            <Image
-              src="/assets/about-penguin-1.png"
-              alt="Penguin Peptides research products"
-              fill
-              sizes="(max-width: 1023px) 100vw, 50vw"
-              className="object-cover"
-            />
+            <Link href="/contact" className="btn-primary w-full sm:w-auto">
+              Contact Us
+            </Link>
           </div>
         </div>
       </section>

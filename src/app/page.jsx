@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 
 import CardSlider from "@/components/CardSlider";
 import CTASection from "@/components/CTASection";
@@ -65,17 +65,8 @@ export default function HomePage() {
               </p>
             </div>
 
-            <Link
-              href="/shop"
-              className="group mt-7 inline-flex items-center gap-5 rounded-full bg-linear-to-r from-primary-dark to-primary py-2 pr-2 pl-6 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg active:scale-[0.98]"
-            >
+            <Link href="/shop" className="btn-primary mt-3">
               View Research Products
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/15 transition-colors duration-300 group-hover:bg-white group-hover:text-primary-dark">
-                <ArrowUpRight
-                  size={18}
-                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </span>
             </Link>
           </div>
 
@@ -86,7 +77,7 @@ export default function HomePage() {
           >
             <div className="relative aspect-[1.12/1] overflow-hidden rounded-[26px] border border-primary/10 bg-accent-light shadow-[0_20px_55px_-20px_rgba(45,183,176,0.25)] sm:rounded-[34px]">
               <Image
-                src="/assets-a/reseach-use.png"
+                src="/assets-a/reseach-use-1.png"
                 alt="Ascend Biologics laboratory research"
                 fill
                 sizes="(max-width: 1023px) 90vw, 540px"
@@ -95,14 +86,26 @@ export default function HomePage() {
             </div>
 
             {/* Research Use Badge */}
-            <div className="absolute -top-3 -left-3 z-10 flex size-[100px] flex-col items-center justify-center rounded-full border-[5px] border-white bg-linear-to-br from-primary-dark to-primary text-center text-white shadow-sm sm:size-[130px]">
+            <div className="research-badge absolute -top-3 -left-3 z-10 flex size-[100px] flex-col items-center justify-center rounded-full border-[4px] border-white bg-linear-to-br from-[#a1f2ed] via-[#65dcd5] to-primary text-center text-dark shadow-[0_8px_25px_rgba(45,183,176,0.25)] sm:size-[130px]">
+              {/* Rotating Outer Ring */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-2 rounded-full border-2 border-dashed border-primary/60 motion-safe:animate-[spin_18s_linear_infinite]"
+              />
+
+              {/* Inner Glass Ring */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-1.5 rounded-full border border-white/60"
+              />
+
               <ShieldCheck
                 strokeWidth={1.5}
-                className="size-6 sm:size-8"
+                className="size-7 text-primary-dark sm:size-9"
                 aria-hidden="true"
               />
 
-              <span className="mt-2 text-[10px] leading-tight font-bold tracking-wider uppercase sm:text-xs">
+              <span className="mt-1.5 text-[10px] leading-tight font-bold tracking-wider uppercase sm:text-xs">
                 Research
                 <br />
                 Use Only

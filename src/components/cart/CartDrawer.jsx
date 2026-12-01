@@ -182,12 +182,9 @@ export default function CartDrawer() {
                   <button
                     type="button"
                     onClick={closeCart}
-                    className="group mt-6 inline-flex items-center gap-4 rounded-full bg-linear-to-r from-primary-dark to-primary py-1.5 pr-1.5 pl-5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+                    className="btn-primary mt-6"
                   >
                     Continue Shopping
-                    <span className="flex size-8 items-center justify-center rounded-full border border-white/25 bg-white/15 transition-colors duration-300 group-hover:bg-white group-hover:text-primary-dark">
-                      <ArrowUpRight size={16} />
-                    </span>
                   </button>
                 </div>
               ) : (
@@ -236,9 +233,9 @@ export default function CartDrawer() {
 
                 {items.length > 0 ? (
                   <Link
-                    href="/checkout"
+                    href="/cart"
                     onClick={closeCart}
-                    className="flex min-h-11 items-center justify-center rounded-full bg-linear-to-r from-primary-dark to-primary px-3 text-center text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98] sm:text-sm"
+                    className="btn-primary h-11 min-w-0 px-3 text-xs sm:h-11 sm:px-4 sm:text-sm"
                   >
                     Proceed to Checkout
                   </Link>
@@ -246,7 +243,7 @@ export default function CartDrawer() {
                   <button
                     type="button"
                     disabled
-                    className="flex min-h-11 cursor-not-allowed items-center justify-center rounded-full bg-primary/10 px-3 text-center text-xs font-semibold text-muted sm:text-sm"
+                    className="btn-primary h-11 min-w-0 px-3 text-xs sm:h-11 sm:px-4 sm:text-sm"
                   >
                     Proceed to Checkout
                   </button>

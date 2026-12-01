@@ -14,17 +14,17 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
 
   const product = products.find(
-    (item) => item.slug === slug && item.active !== false,
+    (item) => item.slug === slug && item.active !== false
   );
 
   if (!product) {
     return {
-      title: "Product Not Found | Spectrum Biosciences",
+      title: "Product Not Found | Ascend Biologic",
     };
   }
 
   return {
-    title: `${product.name} | Spectrum Biosciences`,
+    title: `${product.name} | Ascend Biologic`,
     description:
       product.description ||
       `${product.name} — For laboratory research use only.`,
@@ -35,7 +35,7 @@ export default async function ProductPage({ params }) {
   const { slug } = await params;
 
   const product = products.find(
-    (item) => item.slug === slug && item.active !== false,
+    (item) => item.slug === slug && item.active !== false
   );
 
   if (!product) notFound();

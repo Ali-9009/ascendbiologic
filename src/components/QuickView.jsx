@@ -144,7 +144,7 @@ export default function QuickView({ product, onClose }) {
             </div>
 
             <div className="absolute bottom-4 left-4 z-10">
-              <span className="text-primary inline-flex items-center gap-2 rounded-full border border-[#E8DEEA] bg-white px-3 py-2 font-sans text-[10px] font-semibold tracking-wider uppercase">
+              <span className="text-secondary inline-flex items-center gap-2 rounded-full border border-[#E8DEEA] bg-primary px-3 py-2 font-sans text-[10px] font-semibold tracking-wider uppercase">
                 <FlaskConical size={14} />
                 Research Use Only
               </span>
@@ -317,7 +317,7 @@ export default function QuickView({ product, onClose }) {
                   type="button"
                   onClick={handleAddToCart}
                   disabled={!canAdd}
-                  className="flex h-11 min-w-0 flex-1 items-center justify-center rounded-full bg-linear-to-r from-primary-dark to-primary px-4 text-center font-sans text-sm font-semibold whitespace-nowrap text-white shadow-sm transition-all duration-300 enabled:hover:-translate-y-0.5 enabled:hover:shadow-md enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="btn-primary h-11 min-w-0 flex-1 px-4 sm:h-11 sm:px-4"
                 >
                   {!inStock
                     ? "Out of Stock"

@@ -1,111 +1,74 @@
 import LegalPage from "@/components/LegalPage";
 
 export const metadata = {
-  title: "Privacy Policy | Spectrum Biosciences",
-  description: "Privacy information for Spectrum Biosciences.",
+  title: "Privacy Policy",
+  description:
+    "Learn how Ascend Biologics collects, uses, protects, and manages your personal information, including your privacy rights and choices.",
 };
 
 const sections = [
   {
-    title: "1. Introduction",
+    title: "Introduction",
     paragraphs: [
-      "We value your privacy and are committed to protecting the personal information you share with us. This Privacy Policy explains how information is collected, used, stored, and protected when you visit our website, browse research products, or place an order.",
+      "Ascend Biologics respects your privacy and is committed to protecting the information you provide when visiting our website, contacting our team, or placing an order for research products.",
+      "This Privacy Policy explains what information we collect, how it is used, how it may be shared, and the choices available to you regarding your personal data.",
     ],
   },
   {
-    title: "2. Information We Collect",
+    title: "01. Information We Collect",
     paragraphs: [
-      "We may collect certain information when you interact with our website, create an account, make a purchase, or contact our support team.",
+      "We may collect information you provide directly to us, including your name, email address, billing and shipping details, payment-related information submitted through checkout, and any information you include when contacting our support team.",
+      "We may also collect technical information automatically when you use our website, such as your IP address, browser type, device information, referring pages, and on-site activity.",
+    ],
+  },
+  {
+    title: "02. How We Use Information",
+    paragraphs: [
+      "Information collected through our website may be used to process orders, verify transactions, communicate about purchases, respond to inquiries, improve website performance, detect misuse, and maintain compliance with internal policies relating to research-use product sales.",
     ],
     items: [
-      "Personal information such as your name, email address, and phone number.",
-      "Billing addresses, shipping addresses, and order details.",
-      "Payment-related information processed through secure third-party payment providers.",
-      "Account information, preferences, and purchase history.",
-      "Messages, inquiries, and communications submitted through our website.",
-      "Technical information, including IP address, browser type, device information, and website usage data.",
+      "Process and fulfill research product orders.",
+      "Provide customer and laboratory support.",
+      "Maintain site security and fraud prevention.",
+      "Improve website performance and usability.",
     ],
   },
   {
-    title: "3. How We Use Your Information",
+    title: "03. Cookies and Website Analytics",
     paragraphs: [
-      "The information collected may be used to process and fulfill orders, provide customer support, respond to inquiries, manage customer accounts, improve website functionality, prevent unauthorized transactions, and comply with applicable legal requirements.",
-      "Where permitted by law and based on your preferences, we may also use contact information to share updates about research products, new arrivals, and promotional offers.",
+      "Our website may use cookies and similar technologies to support site functionality, understand visitor activity, remember preferences, and improve user experience. Browser settings can typically be adjusted to refuse cookies, though some parts of the website may not function properly if cookies are disabled.",
     ],
   },
   {
-    title: "4. Information Sharing",
+    title: "04. Information Sharing",
     paragraphs: [
-      "We do not sell personal information to third parties. Information may be shared with trusted service providers when necessary to operate our website and deliver services.",
-    ],
-    items: [
-      "Payment processing providers for secure transactions.",
-      "Shipping and logistics providers for order fulfillment.",
-      "Website hosting and technical service providers.",
-      "Customer support and communication platforms.",
-      "Government or regulatory authorities when required by applicable law.",
+      "We do not sell personal information. Information may be shared only when reasonably necessary to operate our business, including with payment processors, shipping providers, technical service providers, or when disclosure is required by law, regulation, legal process, or to protect the rights and safety of Ascend Biologics.",
     ],
   },
   {
-    title: "5. Cookies and Website Analytics",
+    title: "05. Data Security",
     paragraphs: [
-      "Our website may use cookies and similar technologies to maintain essential website functionality, remember preferences, support shopping cart features, and understand how visitors interact with our website.",
-      "You can manage or disable cookies through your browser settings. Certain website features may not function correctly when essential cookies are disabled.",
+      "We use reasonable administrative, technical, and organizational safeguards designed to protect personal information from unauthorized access, misuse, or disclosure.",
     ],
   },
   {
-    title: "6. Data Security",
+    title: "06. Data Retention",
     paragraphs: [
-      "We take reasonable technical and organizational measures to help protect personal information against unauthorized access, loss, misuse, or disclosure.",
-      "Although we work to maintain a secure online environment, no method of electronic transmission or storage can be guaranteed to be completely secure.",
+      "We retain information for as long as reasonably necessary to fulfill orders, support legitimate business operations, meet legal obligations, and resolve disputes.",
     ],
   },
   {
-    title: "7. Data Retention",
+    title: "07. Your Rights and Choices",
     paragraphs: [
-      "Personal information is retained only for as long as reasonably necessary to fulfill the purposes described in this policy, maintain business records, resolve disputes, and comply with applicable legal obligations.",
-      "When information is no longer required, reasonable steps may be taken to securely delete or anonymize it.",
+      "Depending on your location, you may have rights relating to access, correction, deletion, or restriction of certain personal information. You may also request that we update or remove contact information held in our records, subject to legal and operational requirements.",
+      "To make a privacy-related request, contact us using the details below and we will review your request in accordance with applicable requirements.",
     ],
   },
   {
-    title: "8. Third-Party Services",
+    title: "Contact Information",
     paragraphs: [
-      "Our website may contain links to external websites or integrate third-party services, including payment processors, shipping providers, and analytics platforms.",
-      "These third parties may operate under their own privacy policies. We encourage visitors to review those policies before sharing personal information.",
-    ],
-  },
-  {
-    title: "9. Your Privacy Rights",
-    paragraphs: [
-      "Depending on your location and applicable privacy laws, you may have certain rights regarding your personal information, including requesting access, correction, deletion, or restrictions on its processing.",
-      "To submit a privacy-related request or ask questions about your information, please contact us through the contact page on our website.",
-    ],
-  },
-  {
-    title: "10. Research Product Information",
-    paragraphs: [
-      "Our website provides information about products intended for laboratory research and scientific applications. Information submitted in connection with product inquiries, purchases, or research-related communications may be processed for customer service, order management, and compliance purposes.",
-      "Research-related inquiries are handled in accordance with this Privacy Policy and applicable legal requirements.",
-    ],
-  },
-  {
-    title: "11. Children's Privacy",
-    paragraphs: [
-      "Our website and research products are not intended for children. We do not knowingly collect personal information from individuals under the age of 18.",
-      "If we become aware that personal information has been collected from a child, we will take appropriate steps to address the situation in accordance with applicable law.",
-    ],
-  },
-  {
-    title: "12. Changes to This Privacy Policy",
-    paragraphs: [
-      "We may update this Privacy Policy periodically to reflect changes in our services, website operations, legal requirements, or privacy practices.",
-      "Any updates will be published on this page. We encourage visitors to review this policy occasionally to stay informed about how their information is handled.",
-    ],
-  },
-  {
-    title: "13. Contact Us",
-    paragraphs: [
-      "If you have questions, concerns, or requests regarding this Privacy Policy or the handling of your personal information, please contact our support team through the contact page available on our website.",
+      "For privacy-related inquiries, please contact our team.",
+      "Email: research@ascendbiologic.com",
     ],
   },
 ];
@@ -114,8 +77,8 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      description="Learn how personal information may be collected, used, and protected when interacting with Spectrum Biosciences."
       sections={sections}
+      lastUpdated="March 14, 2026"
     />
   );
 }

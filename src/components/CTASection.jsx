@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, FileCheck2 } from "lucide-react";
 
 export default function ResearchCTA() {
   return (
     <section
       aria-labelledby="research-cta-heading"
-      className="research-cta-pattern relative isolate w-full overflow-hidden px-5 py-16 sm:px-8 sm:py-20 lg:py-24"
+      className="research-cta-pattern relative isolate w-full overflow-hidden px-5 py-12 sm:px-8 md:py-16"
     >
       <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center text-center">
         {/* Heading */}
@@ -18,7 +17,7 @@ export default function ResearchCTA() {
           className="font-heading max-w-5xl text-[clamp(2.4rem,5vw,4.8rem)] leading-[1.06] font-semibold tracking-[-0.055em] text-dark"
         >
           Great Research Begins
-          <span className="block text-primary-dark">
+          <span className="block text-primary">
             With the Right Compounds.
           </span>
         </h2>
@@ -37,33 +36,17 @@ export default function ResearchCTA() {
         <div
           data-aos="fade-up"
           data-aos-delay="300"
-          className="mt-8 flex flex-nowrap items-center justify-center gap-2 sm:mt-10 sm:gap-3"
+          className="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:mt-10 sm:gap-4"
         >
-          {/* Primary Button */}
-          <Link
-            href="/shop"
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-linear-to-r from-primary-dark to-primary py-1.5 pr-1.5 pl-3 text-sm font-semibold whitespace-nowrap text-white shadow-[0_8px_25px_-8px_var(--color-primary)] transition-all duration-500 hover:-translate-y-1 hover:shadow-lg sm:gap-5 sm:py-2 sm:pr-2 sm:pl-6"
-          >
+          <Link href="/shop" className="btn-primary px-5 sm:px-9">
             Explore Collection
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/15 transition-colors duration-300 group-hover:bg-white group-hover:text-primary-dark sm:size-10">
-              <ArrowUpRight
-                size={19}
-                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </span>
           </Link>
 
-          {/* Secondary Button */}
           <Link
             href="/coa"
-            className="group inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-white bg-white/60 px-3 py-2.5 text-sm font-semibold whitespace-nowrap text-dark shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:bg-white sm:gap-2.5 sm:px-6 sm:py-3.5"
+            className="inline-flex h-12 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-white/80 px-5 text-sm font-semibold whitespace-nowrap text-dark shadow-[0_3px_12px_rgba(45,183,176,0.06)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-white hover:shadow-[0_0_20px_rgba(45,183,176,0.15)] active:scale-[0.98] sm:h-13 sm:px-9"
           >
-            <FileCheck2 size={18} className="shrink-0 text-primary-dark" />
             View COAs
-            <ArrowUpRight
-              size={15}
-              className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
           </Link>
         </div>
       </div>

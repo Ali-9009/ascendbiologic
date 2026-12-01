@@ -59,13 +59,9 @@ export default function CartSuggestions() {
               type="button"
               disabled={!available}
               onClick={() => addItem(product, variant, 1)}
-              className="group relative mt-2 flex h-9 w-full items-center justify-center overflow-hidden rounded-full bg-[linear-gradient(110deg,var(--color-primary),var(--color-secondary))] px-4 text-[12px] font-semibold text-white shadow-md transition-all duration-500 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 sm:h-10"
+              className="btn-primary mt-2 h-9 w-full px-4 text-[12px] sm:h-10 sm:px-4"
             >
-              <span className="absolute inset-0 bg-[linear-gradient(110deg,var(--color-primary-dark),var(--color-primary))] opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100 group-disabled:opacity-0" />
-
-              <span className="relative z-10">
-                {available ? "Add to Cart" : "Unavailable"}
-              </span>
+              {available ? "Add to Cart" : "Unavailable"}
             </button>
           </article>
         );

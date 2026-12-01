@@ -27,7 +27,7 @@ import FreeShippingProgress from "@/components/cart/FreeShippingProgress";
 
 function EmptyCart() {
   return (
-    <div className="relative flex min-h-[430px] flex-col items-center justify-center overflow-hidden rounded-[24px] bg-[linear-gradient(135deg,#FFFFFF_0%,#F0FAFC_50%,#E4F6FA_100%)] px-5 py-14 text-center sm:min-h-[480px]">
+    <div className="hero-glass relative isolate flex min-h-[430px] flex-col items-center justify-center overflow-hidden rounded-3xl border border-primary/10 px-5 py-14 text-center sm:min-h-[480px]">
       <div className="relative z-10 flex flex-col items-center">
         {/* ICON */}
 
@@ -58,20 +58,8 @@ function EmptyCart() {
 
         {/* CTA */}
 
-        <Link
-          href="/shop"
-          className="group relative mt-8 inline-flex items-center gap-6 overflow-hidden rounded-full bg-[linear-gradient(110deg,var(--color-primary),var(--color-secondary))] p-2 pl-7 font-sans text-[12px] font-bold text-white shadow-[0_12px_30px_rgba(7,85,143,0.15)] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(7,85,143,0.20)] active:scale-[0.98] sm:text-[13px]"
-        >
-          <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,var(--color-primary-dark),var(--color-primary))] opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100" />
-
-          <span className="relative z-10">Explore Collection</span>
-
-          <span className="text-primary relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white">
-            <ArrowUpRight
-              size={20}
-              className="transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </span>
+        <Link href="/shop" className="btn-primary mt-8">
+          Explore Collection
         </Link>
       </div>
     </div>
@@ -124,8 +112,8 @@ export default function CartPageClient() {
 
           <div className="flex flex-col justify-between gap-6 border-b border-[#EEE6EF] pb-8 sm:flex-row sm:items-end">
             <div>
-              <span className="text-secondary mb-3 block font-sans text-[11px] font-semibold tracking-[0.14em] uppercase">
-                Spectrum Biosciences
+              <span className="mb-3 block font-sans text-[11px] font-semibold tracking-[0.14em] text-primary-dark uppercase">
+                Ascend Biologic
               </span>
               <h1 className="section-heading">
                 Shopping Cart<span className="text-secondary">.</span>
@@ -304,18 +292,11 @@ export default function CartPageClient() {
 
                   <Link
                     href={hasItems ? "/checkout" : "/shop"}
-                    className="group relative flex w-full items-center justify-between overflow-hidden rounded-full bg-[linear-gradient(110deg,var(--color-primary),var(--color-secondary))] p-2 pl-6 font-sans text-sm font-semibold text-white shadow-[0_8px_24px_rgba(0,0,0,0.12)] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(0,0,0,0.2)] active:scale-[0.98]"
+                    className="btn-primary w-full gap-2 px-5 sm:px-5"
                   >
-                    <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,var(--color-primary-dark),var(--color-primary))] opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100" />
+                    <LockKeyhole size={16} strokeWidth={1.8} />
 
-                    <span className="relative z-10 flex items-center gap-2">
-                      <LockKeyhole size={16} />
-                      {hasItems ? "Proceed to Checkout" : "Explore Products"}
-                    </span>
-
-                    <span className="text-primary relative z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white transition-transform duration-500 ease-out group-hover:rotate-45">
-                      <ArrowUpRight size={19} />
-                    </span>
+                    {hasItems ? "Proceed to Checkout" : "Explore Products"}
                   </Link>
 
                   {/* SECURE NOTE */}

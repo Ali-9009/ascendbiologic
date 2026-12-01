@@ -3,17 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+
 import {
-  ArrowRight,
-  ArrowUpRight,
   Check,
-  CheckCircle2,
-  Clock3,
   LockKeyhole,
   Mail,
   MapPin,
   Package,
   PackageCheck,
+  PackageSearch,
   Search,
   ShieldCheck,
   Truck,
@@ -87,311 +85,394 @@ const statusLabels = {
   delivered: "Delivered",
 };
 
-function TrackingPhone({ phase, order, currentStep, progress }) {
+function PhoneFrame({ children }) {
   return (
-    <aside
-      aria-label="Order tracking preview"
-      className="mx-auto w-full max-w-[390px] min-w-0 lg:max-w-none"
-    >
-      <div className="relative rounded-[42px] border-[2px] border-[#07558F] bg-[#EAF3F7] p-[8px] shadow-[0_25px_65px_rgba(7,59,104,0.12)] sm:rounded-[48px]">
-        <div className="flex min-h-[630px] flex-col overflow-hidden rounded-[34px] border border-[#E0EAF0] bg-white sm:rounded-[40px] lg:min-h-[650px]">
-          <div className="bg-[linear-gradient(145deg,#FFFFFF_0%,#F2FAFC_100%)] px-5 pt-3 pb-5 sm:px-6">
-            <div className="mx-auto h-[18px] w-[90px] rounded-full border border-[#DFE6EA] bg-[#F5F7F8]" />
+    <div className="relative mx-auto w-full max-w-[365px]">
+      {/* Silent Button */}
+      <span className="absolute top-[85px] -left-[3px] h-7 w-1 rounded-l-md bg-[#454b4d]" />
 
-            <div className="mt-7">
-              <Link
-                href="/"
-                aria-label="Penguin Peptides homepage"
-                className="inline-block"
-              >
-                <Image
-                  src="/assets/penguin-logo.png"
-                  alt="Penguin Peptides"
-                  width={190}
-                  height={90}
-                  priority
-                  className="h-auto w-[155px] object-contain object-left sm:w-[180px]"
-                />
-              </Link>
+      {/* Volume Buttons */}
+      <span className="absolute top-[130px] -left-[3px] h-12 w-1 rounded-l-md bg-[#454b4d]" />
+      <span className="absolute top-[190px] -left-[3px] h-12 w-1 rounded-l-md bg-[#454b4d]" />
+
+      {/* Power Button */}
+      <span className="absolute top-[155px] -right-[3px] h-16 w-1 rounded-r-md bg-[#454b4d]" />
+
+      {/* Metallic Frame */}
+      <div className="relative rounded-[48px] border-2 border-[#737b7d] bg-linear-to-br from-[#555d60] via-[#181d20] to-[#40484b] p-[5px] shadow-[0_30px_65px_rgba(8,13,16,0.18),0_5px_12px_rgba(8,13,16,0.12)]">
+        {/* Black Bezel */}
+        <div className="rounded-[43px] bg-[#080d10] p-[7px]">
+          {/* Phone Screen */}
+          <div className="relative flex h-[680px] flex-col overflow-hidden rounded-[36px] bg-white">
+            {/* Status Bar */}
+            <div className="relative z-30 flex h-12 shrink-0 items-center justify-between bg-white px-5">
+              <span className="text-xs font-bold text-dark">9:41</span>
+
+              {/* Dynamic Island */}
+              <div className="absolute top-2.5 left-1/2 flex h-[25px] w-[90px] -translate-x-1/2 items-center justify-end rounded-full bg-black px-2">
+                <span className="size-2.5 rounded-full border border-[#252d3a] bg-[#101725]" />
+              </div>
+
+              {/* Signal, Wi-Fi & Battery */}
+              <div className="flex items-center gap-1">
+                <svg
+                  width="15"
+                  height="12"
+                  viewBox="0 0 15 12"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <rect x="0" y="8" width="2.5" height="4" rx="0.7" />
+                  <rect x="4" y="5" width="2.5" height="7" rx="0.7" />
+                  <rect x="8" y="2.5" width="2.5" height="9.5" rx="0.7" />
+                  <rect x="12" y="0" width="2.5" height="12" rx="0.7" />
+                </svg>
+
+                <svg
+                  width="14"
+                  height="12"
+                  viewBox="0 0 14 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 3.5C4.5 0 9.5 0 13 3.5" />
+                  <path d="M3.5 6C5.5 4 8.5 4 10.5 6" />
+                  <path d="M6 8.5C6.5 8 7.5 8 8 8.5" />
+                  <circle cx="7" cy="10.5" r=".5" />
+                </svg>
+
+                <div className="relative h-[10px] w-[20px] rounded-[3px] border border-dark/70 p-px">
+                  <div className="h-full w-[85%] rounded-[1px] bg-dark" />
+                  <span className="absolute top-[2px] -right-[3px] h-1 w-[2px] rounded-r bg-dark/60" />
+                </div>
+              </div>
             </div>
 
-            <div className="mt-5 flex items-center justify-between gap-3">
-              <p className="text-[11px] font-semibold text-[#173B4A]">
-                Your order, connected.
-              </p>
-
-              <LockKeyhole
-                size={16}
-                strokeWidth={1.8}
-                className="text-primary shrink-0"
-              />
+            {/* Screen Content */}
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {children}
             </div>
-          </div>
 
-          <div className="h-[2px] w-full bg-[linear-gradient(90deg,var(--color-primary),var(--color-secondary))]" />
-
-          <div className="flex min-h-0 flex-1 flex-col">
-            {phase === "idle" && (
-              <div className="flex min-h-[410px] flex-1 flex-col items-center justify-center px-5 py-10 text-center">
-                <span className="bg-primary flex size-[62px] items-center justify-center rounded-full text-white shadow-[0_10px_24px_rgba(7,85,143,0.18)]">
-                  <Search size={27} strokeWidth={1.9} />
-                </span>
-
-                <p className="text-secondary mt-7 text-[10px] font-bold tracking-[0.18em] uppercase">
-                  Order Tracking
-                </p>
-
-                <h3 className="font-heading text-primary mt-4 text-[25px] leading-tight font-bold tracking-[-0.04em]">
-                  Ready to track
-                </h3>
-
-                <p className="mt-4 max-w-[280px] text-[12px] leading-7 text-[#718A96]">
-                  Enter the two details used at checkout. Your order appears
-                  here when both match.
-                </p>
-
-                <div className="mt-8 w-full max-w-[290px]">
-                  <div className="flex items-center gap-3 border-t border-[#E4EBEF] py-3">
-                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-[#D7E4EA] text-[10px] font-medium text-[#718A96]">
-                      1
-                    </span>
-
-                    <p className="text-left text-[11px] font-medium text-[#617987]">
-                      Order number needed
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-3 border-t border-[#E4EBEF] py-3">
-                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-[#D7E4EA] text-[10px] font-medium text-[#718A96]">
-                      2
-                    </span>
-
-                    <p className="text-left text-[11px] font-medium text-[#617987]">
-                      Billing email needed
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {phase === "loading" && (
-              <div className="flex min-h-[410px] flex-1 flex-col items-center justify-center px-5 py-10 text-center">
-                <div className="flex size-[68px] items-center justify-center rounded-full bg-[#EDF7FA]">
-                  <div className="border-t-primary h-9 w-9 animate-spin rounded-full border-[3px] border-[#D6EAF0]" />
-                </div>
-
-                <p className="text-secondary mt-7 text-[10px] font-bold tracking-[0.16em] uppercase">
-                  Order Tracking
-                </p>
-
-                <h3 className="font-heading text-primary mt-4 text-[23px] font-bold">
-                  Finding your order
-                </h3>
-
-                <p className="mt-3 max-w-[260px] text-[12px] leading-7 text-[#718A96]">
-                  Checking your order details.
-                </p>
-              </div>
-            )}
-
-            {phase === "missing" && (
-              <div className="flex min-h-[410px] flex-1 flex-col items-center justify-center px-5 py-10 text-center">
-                <span className="text-primary flex size-[64px] items-center justify-center rounded-full bg-[#EDF7FA]">
-                  <Search size={27} strokeWidth={1.8} />
-                </span>
-
-                <p className="text-secondary mt-7 text-[10px] font-bold tracking-[0.16em] uppercase">
-                  Order Tracking
-                </p>
-
-                <h3 className="font-heading text-primary mt-4 text-[24px] font-bold">
-                  Order not found
-                </h3>
-
-                <p className="mt-3 max-w-[260px] text-[12px] leading-7 text-[#718A96]">
-                  Please check your order number and billing email, then try
-                  again.
-                </p>
-              </div>
-            )}
-
-            {phase === "found" && order && (
-              <div className="max-h-[570px] min-h-0 flex-1 [scrollbar-width:thin] overflow-y-auto px-4 py-6 sm:px-5">
-                <div className="text-center">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[#D7EBF0] bg-[#F1F9FB] px-3 py-1.5">
-                    <span className="bg-secondary size-1.5 rounded-full" />
-
-                    <span className="text-primary text-[9px] font-bold tracking-[0.12em] uppercase">
-                      Order Tracking
-                    </span>
-                  </span>
-
-                  <h3 className="font-heading text-primary mt-4 text-[23px] font-bold tracking-[-0.04em]">
-                    {statusLabels[order.status]}
-                  </h3>
-
-                  <p className="mt-2 text-[11px] text-[#718A96]">
-                    Order #{order.id}
-                  </p>
-                </div>
-
-                <div className="mt-6 rounded-[16px] border border-[#DCE8ED] bg-[#F5FAFC] p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-semibold text-[#718A96]">
-                      Delivery Progress
-                    </span>
-
-                    <span className="text-primary text-[11px] font-bold">
-                      {Math.round(progress)}%
-                    </span>
-                  </div>
-
-                  <div
-                    role="progressbar"
-                    aria-label="Order delivery progress"
-                    aria-valuenow={progress}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#DCE8ED]"
-                  >
-                    <div
-                      className="h-full rounded-full bg-[linear-gradient(90deg,var(--color-primary),var(--color-secondary))] transition-[width] duration-700"
-                      style={{ width: `${progress}%` }}
-                    />
-                  </div>
-
-                  <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#DFEAF0] pt-3">
-                    <div>
-                      <p className="text-[9px] text-[#8BA0AA]">Carrier</p>
-
-                      <p className="text-primary mt-1 text-[11px] font-semibold">
-                        {order.carrier}
-                      </p>
-                    </div>
-
-                    <div className="text-right">
-                      <p className="text-[9px] text-[#8BA0AA]">Delivery</p>
-
-                      <p className="text-primary mt-1 text-[11px] font-semibold">
-                        {order.eta}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-7">
-                  <div className="mb-5 flex items-center justify-between">
-                    <h4 className="font-heading text-primary text-[14px] font-bold">
-                      Shipment Journey
-                    </h4>
-
-                    <span className="text-[10px] text-[#8BA0AA]">
-                      {currentStep + 1}/{STEPS.length}
-                    </span>
-                  </div>
-
-                  <ol>
-                    {STEPS.map((step, index) => {
-                      const Icon = step.icon;
-                      const completed = index < currentStep;
-                      const current = index === currentStep;
-                      const reached = index <= currentStep;
-                      const last = index === STEPS.length - 1;
-
-                      return (
-                        <li key={step.key} className="flex gap-3">
-                          <div className="flex flex-col items-center">
-                            <span
-                              className={`relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full border ${
-                                reached
-                                  ? "border-primary bg-primary text-white"
-                                  : "border-[#DCE8ED] bg-[#F7FAFC] text-[#A1B3BB]"
-                              }`}
-                            >
-                              <Icon size={15} strokeWidth={1.8} />
-                            </span>
-
-                            {!last && (
-                              <div
-                                className={`h-11 w-[2px] ${
-                                  completed ? "bg-primary" : "bg-[#E2EBEF]"
-                                }`}
-                              />
-                            )}
-                          </div>
-
-                          <div className="min-w-0 flex-1 pt-1.5">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <p
-                                className={`text-[11px] font-semibold ${
-                                  reached ? "text-primary" : "text-[#98ABB5]"
-                                }`}
-                              >
-                                {step.label}
-                              </p>
-
-                              {current && (
-                                <span className="text-secondary rounded-full bg-[#E7F5F8] px-2 py-0.5 text-[8px] font-bold">
-                                  {last ? "Completed" : "Current"}
-                                </span>
-                              )}
-                            </div>
-
-                            <p className="mt-1 text-[10px] leading-[1.6] text-[#8299A4]">
-                              {step.description}
-                            </p>
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                </div>
-
-                <div className="mt-6 rounded-[15px] border border-[#DCE8ED] bg-[#F8FBFC] p-4">
-                  <div className="mb-3 flex items-center gap-2">
-                    <Package size={16} className="text-secondary" />
-
-                    <h4 className="text-primary text-[12px] font-bold">
-                      Order Items
-                    </h4>
-                  </div>
-
-                  <div className="space-y-2">
-                    {order.items.map((item) => (
-                      <div
-                        key={item.name}
-                        className="flex items-center justify-between gap-3"
-                      >
-                        <span className="text-[11px] text-[#617987]">
-                          {item.name}
-                        </span>
-
-                        <span className="text-primary text-[10px] font-semibold">
-                          ×{item.qty}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <p className="mt-5 text-center text-[10px] leading-5 text-[#8299A4]">
-                  Demonstration tracking only. Not live carrier information.
-                </p>
-              </div>
-            )}
-          </div>
-
-          <div className="mt-auto flex items-center justify-center border-t border-[#E8F0F3] bg-[#F8FBFC] py-4">
-            <div className="flex items-center gap-2">
-              <LockKeyhole size={13} className="text-secondary" />
-
-              <span className="text-[9px] font-bold tracking-[0.1em] text-[#617987] uppercase">
-                Secure Order Record
-              </span>
+            {/* Home Indicator */}
+            <div className="flex h-6 shrink-0 items-center justify-center border-t border-primary/5 bg-white">
+              <span className="h-[4px] w-[105px] rounded-full bg-dark" />
             </div>
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function TrackingPhone({ phase, order, currentStep, progress }) {
+  return (
+    <aside
+      aria-label="Order tracking preview"
+      className="relative mx-auto w-full min-w-0"
+    >
+      <PhoneFrame>
+        {/* =====================================
+            APP HEADER
+        ===================================== */}
+
+        <header className="hero-glass relative isolate border-b border-primary/15 px-5 pt-2 pb-5">
+          <div className="flex items-center justify-between gap-3">
+            <Link href="/" aria-label="Ascend Biologic homepage">
+              <Image
+                src="/assets-a/ascendbiologic.webp"
+                alt="Ascend Biologic"
+                width={130}
+                height={80}
+                className="h-auto w-[105px] object-contain"
+              />
+            </Link>
+
+            <span className="flex size-9 items-center justify-center rounded-full border border-primary/15 bg-white/80 text-primary-dark">
+              <Package size={18} strokeWidth={1.6} />
+            </span>
+          </div>
+
+          <p className="mt-4 text-[10px] font-semibold tracking-widest text-primary-dark uppercase">
+            Ascend Order Tracking
+          </p>
+        </header>
+
+        <div aria-live="polite" aria-busy={phase === "loading"}>
+          {/* =====================================
+              IDLE STATE
+          ===================================== */}
+
+          {phase === "idle" && (
+            <div className="flex min-h-[410px] flex-col items-center justify-center px-5 py-7 text-center">
+              <div className="relative flex size-24 items-center justify-center rounded-full border border-primary/15 bg-linear-to-br from-white to-primary/15">
+                <span
+                  aria-hidden="true"
+                  className="absolute -inset-2 rounded-full border border-dashed border-primary/30 motion-safe:animate-[spin_20s_linear_infinite]"
+                />
+
+                <PackageSearch
+                  size={40}
+                  strokeWidth={1.3}
+                  className="text-primary-dark"
+                />
+              </div>
+
+              <h3 className="font-heading mt-7 text-2xl font-semibold tracking-tight text-dark">
+                Ready to Track.
+              </h3>
+
+              <p className="mt-3 max-w-[230px] text-xs leading-6 text-muted">
+                Enter your order details to view shipment progress.
+              </p>
+
+              <div className="mt-7 w-full space-y-2">
+                <div className="flex items-center gap-3 rounded-xl border border-primary/10 bg-primary/5 p-3">
+                  <Package size={17} className="text-primary-dark" />
+
+                  <span className="text-[11px] font-medium text-dark">
+                    Order number
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-3 rounded-xl border border-primary/10 bg-primary/5 p-3">
+                  <Mail size={17} className="text-primary-dark" />
+
+                  <span className="text-[11px] font-medium text-dark">
+                    Billing email
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* =====================================
+              LOADING STATE
+          ===================================== */}
+
+          {phase === "loading" && (
+            <div className="flex min-h-[410px] flex-col items-center justify-center px-5 text-center">
+              <div className="flex size-20 items-center justify-center rounded-full border border-primary/15 bg-primary/5">
+                <span className="size-10 animate-spin rounded-full border-[3px] border-primary/15 border-t-primary-dark motion-reduce:animate-none" />
+              </div>
+
+              <h3 className="font-heading mt-6 text-xl font-semibold text-dark">
+                Finding Your Order.
+              </h3>
+
+              <p className="mt-3 text-xs text-muted">
+                Checking your order details...
+              </p>
+            </div>
+          )}
+
+          {/* =====================================
+              NOT FOUND STATE
+          ===================================== */}
+
+          {phase === "missing" && (
+            <div className="flex min-h-[410px] flex-col items-center justify-center px-5 text-center">
+              <span className="flex size-20 items-center justify-center rounded-full border border-primary/15 bg-primary/5 text-primary-dark">
+                <Search size={34} strokeWidth={1.5} />
+              </span>
+
+              <h3 className="font-heading mt-6 text-xl font-semibold text-dark">
+                Order Not Found.
+              </h3>
+
+              <p className="mt-3 max-w-[240px] text-xs leading-6 text-muted">
+                Check your order number and billing email, then try again.
+              </p>
+            </div>
+          )}
+
+          {/* =====================================
+              ORDER FOUND
+          ===================================== */}
+
+          {phase === "found" && order && (
+            <div className="px-4 py-5">
+              {/* Current Status */}
+
+              <div className="text-center">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-[9px] font-bold tracking-wider text-primary-dark uppercase">
+                  <span className="size-1.5 rounded-full bg-primary motion-safe:animate-pulse" />
+                  Demo Shipment
+                </span>
+
+                <h3 className="font-heading mt-3 text-[25px] leading-tight font-bold tracking-tight text-dark">
+                  {statusLabels[order.status]}
+                </h3>
+
+                <p className="mt-1.5 text-xs text-muted">{order.id}</p>
+              </div>
+
+              {/* Delivery Progress */}
+
+              <div className="mt-5 rounded-2xl border border-primary/15 bg-linear-to-br from-white to-primary/10 p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-semibold text-dark">
+                    Shipment Progress
+                  </span>
+
+                  <span className="text-xs font-bold text-primary-dark">
+                    {Math.round(progress)}%
+                  </span>
+                </div>
+
+                <div
+                  role="progressbar"
+                  aria-label="Shipment progress"
+                  aria-valuenow={progress}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  className="mt-3 h-2 overflow-hidden rounded-full bg-primary/15"
+                >
+                  <div
+                    className="h-full rounded-full bg-linear-to-r from-primary-dark to-primary-light transition-[width] duration-700"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
+
+                <div className="mt-3 grid grid-cols-2 divide-x divide-primary/15 border-t border-primary/10 pt-3">
+                  <div>
+                    <p className="text-[10px] text-muted">Carrier</p>
+
+                    <p className="mt-1 text-xs font-semibold text-dark">
+                      {order.carrier}
+                    </p>
+                  </div>
+
+                  <div className="pl-3">
+                    <p className="text-[10px] text-muted">Delivery</p>
+
+                    <p className="mt-1 text-xs font-semibold text-dark">
+                      {order.eta}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Shipment Timeline */}
+
+              <section className="mt-6">
+                <div className="mb-4 flex items-center justify-between">
+                  <h4 className="font-heading text-sm font-bold text-dark">
+                    Shipment Journey
+                  </h4>
+
+                  <span className="text-[10px] font-semibold text-primary-dark">
+                    {currentStep + 1}/{STEPS.length}
+                  </span>
+                </div>
+
+                <ol>
+                  {STEPS.map((step, index) => {
+                    const Icon = step.icon;
+                    const completed = index < currentStep;
+                    const current = index === currentStep;
+                    const reached = index <= currentStep;
+                    const last = index === STEPS.length - 1;
+
+                    return (
+                      <li
+                        key={step.key}
+                        aria-current={current ? "step" : undefined}
+                        className="flex gap-3"
+                      >
+                        {/* Timeline Icons */}
+
+                        <div className="flex flex-col items-center">
+                          <span
+                            className={`relative flex size-9 shrink-0 items-center justify-center rounded-full border ${
+                              reached
+                                ? "border-primary/30 bg-primary/15 text-primary-dark"
+                                : "border-border bg-surface text-muted"
+                            }`}
+                          >
+                            {current && !last && (
+                              <span className="absolute -inset-1 rounded-full border border-primary/40 motion-safe:animate-pulse" />
+                            )}
+
+                            {completed ? (
+                              <Check size={16} strokeWidth={2} />
+                            ) : (
+                              <Icon size={16} strokeWidth={1.7} />
+                            )}
+                          </span>
+
+                          {!last && (
+                            <span
+                              className={`h-9 w-[2px] ${
+                                completed ? "bg-primary" : "bg-primary/10"
+                              }`}
+                            />
+                          )}
+                        </div>
+
+                        {/* Timeline Text */}
+
+                        <div className="min-w-0 flex-1 pt-1">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <p
+                              className={`text-xs font-semibold ${
+                                reached ? "text-dark" : "text-muted"
+                              }`}
+                            >
+                              {step.label}
+                            </p>
+
+                            {current && (
+                              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[8px] font-bold text-primary-dark">
+                                {last ? "Completed" : "Current"}
+                              </span>
+                            )}
+                          </div>
+
+                          <p className="mt-1 text-[10px] leading-relaxed text-muted">
+                            {step.description}
+                          </p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
+
+              {/* Order Items */}
+
+              <section className="mt-5 rounded-xl border border-primary/10 bg-primary/5 p-3.5">
+                <div className="mb-3 flex items-center gap-2">
+                  <Package size={16} className="text-primary-dark" />
+
+                  <h4 className="text-xs font-bold text-dark">Order Items</h4>
+                </div>
+
+                <ul className="space-y-2">
+                  {order.items.map((item) => (
+                    <li
+                      key={item.name}
+                      className="flex items-center justify-between gap-3"
+                    >
+                      <span className="text-[11px] text-dark">{item.name}</span>
+
+                      <span className="text-[11px] font-semibold text-primary-dark">
+                        ×{item.qty}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <p className="mt-4 text-center text-[10px] leading-relaxed text-muted">
+                Sample tracking record. Not live carrier information.
+              </p>
+            </div>
+          )}
+        </div>
+      </PhoneFrame>
     </aside>
   );
 }
@@ -420,7 +501,7 @@ export default function OrderTracker() {
       (item) =>
         (item.id.toLowerCase() === number ||
           item.id.toLowerCase().replace("ord-", "") === number) &&
-        item.email.toLowerCase() === billingEmail,
+        item.email.toLowerCase() === billingEmail
     );
 
     setOrder(found || null);
@@ -435,187 +516,189 @@ export default function OrderTracker() {
     currentStep >= 0 ? (currentStep / (STEPS.length - 1)) * 100 : 0;
 
   return (
-    <main className="min-h-screen bg-[#F8FBFC]">
-      <section className="px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:gap-8 xl:gap-12">
-          <div className="min-w-0 lg:pt-12 xl:pt-16">
-            <div className="max-w-[700px]">
-              <p className="text-primary mb-4 inline-flex items-center gap-2 rounded-full border border-[#DCE8ED] bg-white px-4 py-2 text-[11px] font-bold tracking-[0.12em] uppercase">
-                <span className="bg-secondary size-1.5 rounded-full" />
-                Order Tracking
-              </p>
+    <main className="hero-glass relative isolate min-h-screen overflow-hidden">
+      <section className="px-4 py-10 sm:px-6 sm:py-14 lg:px-10 lg:py-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
+          {/* =====================================
+            LEFT — TRACKING FORM
+        ===================================== */}
 
+          <div className="min-w-0">
+            <div className="text-center lg:text-left">
               <h1 className="section-heading">
-                Track your order,{" "}
-                <span className="text-secondary">live.</span>
+                Follow Your
+                <span className="block text-primary">Research Journey.</span>
               </h1>
 
-              <p className="mt-6 max-w-[590px] text-md leading-8 text-[#617987]">
-                Enter the order number from your confirmation and the billing
-                email used at checkout. Your verified order status appears in
-                the phone.
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted sm:text-base">
+                Enter your order number and billing email to look up your
+                shipment.
               </p>
             </div>
 
-            <div className="mt-10 max-w-[700px] overflow-hidden rounded-[22px] border border-[#DCE8ED] bg-white shadow-[0_15px_45px_rgba(7,59,104,0.06)] sm:mt-12 sm:rounded-[26px]">
-              <div className="flex items-center gap-3 px-5 pt-6 sm:px-7 sm:pt-7">
-                <span className="text-primary flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF7FA]">
-                  <Package size={21} strokeWidth={1.8} />
+            {/* Tracking Form */}
+
+            <div className="mt-7 rounded-3xl border border-primary/15 bg-white/85 p-5 shadow-sm backdrop-blur-md sm:p-7">
+              <div className="mb-5 flex items-center gap-3">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-primary/15 bg-primary/10 text-primary-dark">
+                  <Package size={22} strokeWidth={1.6} />
                 </span>
 
                 <div>
-                  <h2 className="font-heading text-primary text-[18px] font-bold tracking-[-0.025em] sm:text-[20px]">
-                    Find your order
+                  <h2 className="font-heading text-lg font-semibold text-dark">
+                    Find Your Order
                   </h2>
 
-                  <p className="mt-1 text-[12px] text-[#718A96]">
-                    Both details must match the same record.
+                  <p className="mt-1 text-xs text-muted">
+                    Enter your checkout details.
                   </p>
                 </div>
               </div>
 
-              <form onSubmit={handleSubmit} className="p-5 sm:p-7">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="order-number"
-                      className="mb-2 block text-[11px] font-bold tracking-[0.08em] text-[#173B4A] uppercase"
-                    >
-                      Order Number
-                    </label>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label
+                    htmlFor="order-number"
+                    className="mb-2 block text-xs font-semibold text-dark"
+                  >
+                    Order Number
+                  </label>
 
-                    <div className="relative">
-                      <Search
-                        size={17}
-                        className="text-secondary pointer-events-none absolute top-1/2 left-4 -translate-y-1/2"
-                      />
+                  <div className="relative">
+                    <Package
+                      size={18}
+                      className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-primary-dark"
+                    />
 
-                      <input
-                        id="order-number"
-                        type="text"
-                        required
-                        value={orderNumber}
-                        onChange={(event) => setOrderNumber(event.target.value)}
-                        placeholder="e.g. ORD-1042"
-                        autoComplete="off"
-                        className="text-primary focus:border-primary focus:ring-primary/10 h-12 w-full rounded-xl border border-[#DCE8ED] bg-[#F8FBFC] pr-4 pl-11 text-[13px] transition-all duration-200 outline-none placeholder:text-[#9AADB7] focus:bg-white focus:ring-2"
-                      />
-                    </div>
+                    <input
+                      id="order-number"
+                      type="text"
+                      required
+                      autoComplete="off"
+                      value={orderNumber}
+                      onChange={(event) => setOrderNumber(event.target.value)}
+                      placeholder="e.g. ORD-1042"
+                      className="h-12 w-full rounded-xl border border-primary/15 bg-primary/5 pr-4 pl-11 text-sm text-dark outline-none transition-all duration-300 placeholder:text-muted/60 focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/10"
+                    />
                   </div>
+                </div>
 
-                  <div>
-                    <label
-                      htmlFor="billing-email"
-                      className="mb-2 block text-[11px] font-bold tracking-[0.08em] text-[#173B4A] uppercase"
-                    >
-                      Billing Email
-                    </label>
+                <div>
+                  <label
+                    htmlFor="billing-email"
+                    className="mb-2 block text-xs font-semibold text-dark"
+                  >
+                    Billing Email
+                  </label>
 
-                    <div className="relative">
-                      <Mail
-                        size={17}
-                        className="text-secondary pointer-events-none absolute top-1/2 left-4 -translate-y-1/2"
-                      />
+                  <div className="relative">
+                    <Mail
+                      size={18}
+                      className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-primary-dark"
+                    />
 
-                      <input
-                        id="billing-email"
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(event) => setEmail(event.target.value)}
-                        placeholder="you@example.com"
-                        autoComplete="email"
-                        className="text-primary focus:border-primary focus:ring-primary/10 h-12 w-full rounded-xl border border-[#DCE8ED] bg-[#F8FBFC] pr-4 pl-11 text-[13px] transition-all duration-200 outline-none placeholder:text-[#9AADB7] focus:bg-white focus:ring-2"
-                      />
-                    </div>
+                    <input
+                      id="billing-email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      value={email}
+                      onChange={(event) => setEmail(event.target.value)}
+                      placeholder="you@example.com"
+                      className="h-12 w-full rounded-xl border border-primary/15 bg-primary/5 pr-4 pl-11 text-sm text-dark outline-none transition-all duration-300 placeholder:text-muted/60 focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/10"
+                    />
                   </div>
                 </div>
 
                 <button
                   type="submit"
                   disabled={phase === "loading"}
-                  className="group relative mt-5 flex h-12 w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-[linear-gradient(110deg,var(--color-primary),var(--color-secondary))] px-6 text-[13px] font-semibold text-white shadow-md transition-all duration-500 hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+                  className="btn-primary mt-2 w-full"
                 >
-                  <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,var(--color-primary-dark),var(--color-primary))] opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-disabled:opacity-0" />
-
                   {phase === "loading" ? (
-                    <span className="relative z-10 flex items-center gap-2">
-                      <span className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-                      Finding your order...
-                    </span>
-                  ) : (
                     <>
-                      <span className="relative z-10">Track my order</span>
-
-                      <ArrowRight
-                        size={17}
-                        className="relative z-10 transition-transform duration-300 group-hover:translate-x-1"
-                      />
+                      <span className="size-4 animate-spin rounded-full border-2 border-dark/20 border-t-dark" />
+                      Finding Your Order...
                     </>
+                  ) : (
+                    "Track My Order"
                   )}
                 </button>
 
                 {phase === "missing" && (
                   <p
                     role="alert"
-                    className="mt-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-[12px] leading-6 text-red-600"
+                    className="rounded-xl border border-red-100 bg-red-50 p-3 text-xs leading-relaxed text-red-600"
                   >
-                    No matching demo order was found. Please check your order
-                    number and email address.
+                    No matching demo order was found. Please check your details.
                   </p>
                 )}
 
-                <div className="mt-5 flex items-start gap-2">
-                  <LockKeyhole
-                    size={14}
-                    className="text-secondary mt-0.5 shrink-0"
-                  />
-
-                  <p className="text-[11px] leading-5 text-[#718A96]">
-                    Your details are used for this lookup and are not saved on
-                    this page.
-                  </p>
-                </div>
+                <p className="flex items-center justify-center gap-2 text-[11px] text-muted">
+                  <LockKeyhole size={13} />
+                  Order details are not saved by this demo.
+                </p>
               </form>
             </div>
 
-            <div className="mt-5 max-w-[700px] rounded-[18px] border border-[#DCE8ED] bg-[#EDF7FA] p-5 sm:p-6">
-              <div className="flex items-start gap-3">
-                <ShieldCheck
-                  size={20}
-                  className="text-primary mt-0.5 shrink-0"
-                  strokeWidth={1.8}
-                />
+            {/* Demo Information */}
 
-                <div>
-                  <h3 className="font-heading text-primary text-[14px] font-bold">
-                    Need Help With Your Order?
-                  </h3>
+            <div className="relative mt-5 overflow-hidden rounded-2xl border border-primary/15 bg-linear-to-br from-white to-primary/5 p-4 sm:p-5">
+              {/* Header */}
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="font-heading text-sm font-semibold text-dark">
+                  Try Demo Tracking
+                </h3>
 
-                  <p className="mt-2 text-[12px] leading-6 text-[#617987]">
-                    If you have questions about your shipment, our support team
-                    can help.
-                  </p>
-
-                  <Link
-                    href="/contact"
-                    className="text-primary hover:text-secondary mt-3 inline-flex items-center gap-2 text-[12px] font-semibold transition-colors"
-                  >
-                    Contact Support
-                    <ArrowUpRight size={15} />
-                  </Link>
-                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[9px] font-bold tracking-wider text-primary-dark uppercase">
+                  <span className="size-1.5 rounded-full bg-primary motion-safe:animate-pulse" />
+                  Demo Mode
+                </span>
               </div>
-            </div>
 
-            <p className="mt-5 px-1 text-[11px] leading-6 text-[#8299A4]">
-              Demo tracking: Try{" "}
-              <strong className="text-primary">ORD-1042</strong> with{" "}
-              <strong className="text-primary">demo@yourshop.com</strong>.
-            </p>
+              {/* Demo Credentials */}
+              <dl className="mt-4 grid grid-cols-[0.8fr_1.2fr] divide-x divide-primary/15 rounded-xl border border-primary/10 bg-white/70">
+                <div className="min-w-0 p-3">
+                  <dt className="text-[10px] font-medium text-muted">
+                    Order Number
+                  </dt>
+
+                  <dd className="mt-1 text-xs font-semibold text-dark">
+                    ORD-1042
+                  </dd>
+                </div>
+
+                <div className="min-w-0 p-3">
+                  <dt className="text-[10px] font-medium text-muted">
+                    Billing Email
+                  </dt>
+
+                  <dd className="mt-1 text-xs font-semibold break-all text-dark">
+                    demo@yourshop.com
+                  </dd>
+                </div>
+              </dl>
+
+              {/* Auto-fill Button */}
+              <button
+                type="button"
+                disabled={phase === "loading"}
+                onClick={() => {
+                  setOrderNumber("ORD-1042");
+                  setEmail("demo@yourshop.com");
+                }}
+                className="btn-primary mt-3 h-9 w-full px-4 text-xs sm:h-10 sm:px-4"
+              >
+                Auto-fill Demo Details
+              </button>
+            </div>
           </div>
 
-          <div className="min-w-0 lg:sticky lg:top-24">
+          {/* =====================================
+            RIGHT — REALISTIC PHONE
+        ===================================== */}
+
+          <div className="relative flex min-w-0 justify-center py-3">
             <TrackingPhone
               phase={phase}
               order={order}

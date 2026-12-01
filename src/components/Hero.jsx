@@ -1,240 +1,333 @@
 "use client";
 
-import { useEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import AOS from "aos";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowUpRight,
-  ArrowRight,
-  ShoppingBag,
-  Sparkles,
-  Tag,
+  ShieldCheck,
+  FlaskConical,
+  FileCheck2,
+  Truck,
+  Check,
 } from "lucide-react";
 
-import "aos/dist/aos.css";
+gsap.registerPlugin(ScrollTrigger);
 
-const deals = [
-  { quantity: "Buy 2", discount: "5%" },
-  { quantity: "Buy 3–4", discount: "10%" },
-  { quantity: "Buy 5–9", discount: "15%" },
-  { quantity: "Buy 10+", discount: "20%" },
+const highlights = [
+  {
+    icon: FlaskConical,
+    title: "Research Grade",
+    description: "Laboratory Use Only",
+  },
+  {
+    icon: FileCheck2,
+    title: "Batch COAs",
+    description: "Documentation",
+  },
+  {
+    icon: Truck,
+    title: "US Shipping",
+    description: "Nationwide Delivery",
+  },
 ];
 
 export default function Hero() {
-  useEffect(() => {
-    AOS.init({
-      duration: 900,
-      easing: "ease-out-cubic",
-      once: true,
-      offset: 30,
-    });
+  const heroRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        const timeline = gsap.timeline({
+          defaults: {
+            ease: "power3.out",
+            duration: 1,
+          },
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: "top 85%",
+            once: true,
+          },
+        });
+
+        // Research Badge
+        timeline.from(".hero-reveal-badge", {
+          autoAlpha: 0,
+          y: 25,
+          scale: 0.95,
+          duration: 0.7,
+        });
+
+        // Heading Lines
+        timeline.from(
+          ".hero-heading-line",
+          {
+            yPercent: 110,
+            autoAlpha: 0,
+            stagger: 0.14,
+            duration: 1.15,
+            ease: "power4.out",
+          },
+          "-=0.4"
+        );
+
+        // Description
+        timeline.from(
+          ".hero-reveal-description",
+          {
+            autoAlpha: 0,
+            y: 30,
+            duration: 0.8,
+          },
+          "-=0.75"
+        );
+
+        // CTA Buttons
+        timeline.from(
+          ".hero-reveal-button",
+          {
+            autoAlpha: 0,
+            y: 22,
+            stagger: 0.12,
+            duration: 0.8,
+          },
+          "-=0.55"
+        );
+
+        // Center Product
+        timeline.from(
+          ".hero-product-center",
+          {
+            autoAlpha: 0,
+            y: 100,
+            scale: 0.8,
+            duration: 1.4,
+            ease: "power3.out",
+          },
+          0.3
+        );
+
+        // Left Product
+        timeline.from(
+          ".hero-product-left",
+          {
+            autoAlpha: 0,
+            x: 100,
+            y: 65,
+            rotation: 12,
+            scale: 0.85,
+            duration: 1.3,
+            ease: "power3.out",
+          },
+          0.6
+        );
+
+        // Right Product
+        timeline.from(
+          ".hero-product-right",
+          {
+            autoAlpha: 0,
+            x: -100,
+            y: 65,
+            rotation: -12,
+            scale: 0.85,
+            duration: 1.3,
+            ease: "power3.out",
+          },
+          0.75
+        );
+
+        // Research Highlights
+        timeline.from(
+          ".hero-reveal-highlight",
+          {
+            autoAlpha: 0,
+            y: 20,
+            stagger: 0.12,
+            duration: 0.7,
+          },
+          "-=0.65"
+        );
+      },
+      heroRef.current
+    );
+
+    return () => mm.revert();
   }, []);
 
   return (
     <section
+      ref={heroRef}
       aria-labelledby="hero-heading"
-      className="hero-glass relative isolate flex min-h-[calc(100dvh-72px)] flex-col overflow-hidden lg:min-h-[calc(100dvh-128px)]"
+      className="hero-glass relative isolate flex min-h-[calc(100svh-120px)] overflow-hidden lg:min-h-[calc(100svh-128px)]"
     >
-      <div className="relative z-10 mx-auto flex w-full max-w-360 flex-1 flex-col px-4 pt-14 pb-0 sm:px-8 sm:pt-16 lg:px-10 lg:pt-[clamp(1.5rem,4vh,3.5rem)] xl:px-12">
-        {/* Hero Content */}
-        <header className="relative z-30 mx-auto w-full max-w-6xl shrink-0 text-center">
-          <h1
-            id="hero-heading"
-            data-aos="fade-up"
-            data-aos-delay="100"
-            className="font-heading text-[clamp(2rem,4.2vw,4.5rem)] leading-[1.08] font-semibold tracking-[-0.045em] text-dark"
-          >
-            Precision That{" "}
-            <span className="text-primary">Advances Research.</span>
-          </h1>
+      <div className="relative z-10 mx-auto grid w-full max-w-350 flex-1 grid-cols-1 items-center gap-5 px-5 pt-10 pb-0 sm:px-8 sm:pt-12 lg:grid-cols-[1fr_1.05fr] lg:gap-6 lg:px-10 lg:py-8 xl:px-12">
+        {/* LEFT — HERO CONTENT */}
+        <header className="relative z-30 mx-auto w-full max-w-[680px] text-center lg:mx-0 lg:text-left">
+          {/* Premium Testing Pill */}
 
-          <p
-            data-aos="fade-up"
-            data-aos-delay="200"
-            className="mx-auto mt-3 max-w-4xl text-sm leading-relaxed text-dark/65 sm:mt-4 sm:text-base lg:text-lg"
-          >
-            Research peptides with a focus on purity, precision, and scientific
-            discovery.
-          </p>
+          <div className="hero-reveal-badge">
+            <Link href="/coa" className="hero-testing-pill group">
+              <span className="hero-testing-shine" aria-hidden="true" />
 
-          <div
-            data-aos="fade-up"
-            data-aos-delay="300"
-            className="mt-5 flex justify-center sm:mt-6"
-          >
-            <Link
-              href="/shop"
-              className="group inline-flex items-center gap-5 rounded-full bg-dark px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-primary sm:px-7 sm:py-3.5"
-            >
-              Explore Peptides
-              <ArrowUpRight
-                size={18}
-                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
+              <span className="hero-testing-count">
+                <ShieldCheck size={18} strokeWidth={1.8} aria-hidden="true" />
+
+                <span className="font-heading text-xl leading-none font-bold tracking-tighter sm:text-2xl">
+                  2X
+                </span>
+              </span>
+
+              <span className="flex flex-col items-start gap-1.5 pr-4 pl-1">
+                <span className="font-heading text-xs leading-none font-bold tracking-tight text-dark sm:text-sm">
+                  Quality Tested
+                </span>
+
+                <span className="flex items-center gap-2 text-[10px] font-medium text-primary-dark sm:text-[11px]">
+                  Purity
+                  <span className="size-1 rounded-full bg-primary" />
+                  Quantity
+                </span>
+              </span>
             </Link>
           </div>
-        </header>
 
-        {/* Bottom Showcase */}
-        <div className="mt-4 grid flex-1 grid-cols-1 content-center items-center gap-4 sm:mt-6 lg:mt-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.15fr)_minmax(0,1fr)] lg:content-end lg:items-end lg:gap-4 xl:gap-6">
-          {/* Left — Volume Deals */}
-          <aside
-            data-aos="fade-right"
-            data-aos-delay="400"
-            className="hidden min-w-0 rounded-3xl border border-white/80 bg-linear-to-br from-white/65 to-white/25 p-4 shadow-[0_8px_32px_rgba(255,255,255,0.15)] backdrop-blur-lg transition-colors duration-300 hover:border-white hover:from-white/80 hover:to-white/40 lg:mb-6 lg:block xl:mb-8 xl:p-5"
+          {/* Animated Heading */}
+
+          <h1
+            id="hero-heading"
+            className="font-heading mt-5 text-[clamp(2.25rem,5.2vw,5rem)] leading-[1.04] font-bold tracking-[-0.055em] text-dark sm:mt-6"
           >
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/80 bg-white/50 text-primary-dark xl:size-10">
-                <Tag size={18} strokeWidth={1.8} />
-              </span>
+            <span className="block overflow-hidden pb-[0.08em]">
+              <span className="hero-heading-line block">Beyond Precision.</span>
+            </span>
 
-              <span className="rounded-full border border-white/70 bg-white/40 px-2.5 py-1 text-[9px] font-bold tracking-wider text-primary-dark uppercase xl:text-[10px]">
-                Volume Deals
+            <span className="block overflow-hidden pb-[0.08em]">
+              <span className="hero-heading-line block text-primary">
+                Built for Discovery.
               </span>
+            </span>
+          </h1>
+
+          {/* Description */}
+
+          <p className="hero-reveal-description mx-auto mt-4 max-w-[490px] text-sm leading-[1.8] text-dark/70 sm:text-base lg:mx-0 lg:mt-6 lg:text-lg">
+            Explore research peptides with a focus on quality, transparency, and
+            the pursuit of scientific discovery.
+          </p>
+
+          {/* CTA Buttons */}
+
+          <div className="mt-6 flex flex-nowrap items-center justify-center gap-2.5 sm:gap-4 lg:mt-8 lg:justify-start">
+            <div className="hero-reveal-button">
+              <Link href="/shop" className="btn-primary">
+                Explore Peptides
+              </Link>
             </div>
 
-            <h2 className="text-base font-semibold text-dark xl:text-xl">
-              Buy More. <span className="text-primary">Save More.</span>
-            </h2>
+            <div className="hero-reveal-button">
+              <Link
+                href="/coa"
+                className="group inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full border border-primary-dark/30 bg-white/50 px-4 text-sm font-semibold whitespace-nowrap text-dark backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-primary-dark hover:bg-white sm:h-13 sm:gap-3 sm:px-6"
+              >
+                View COAs
+                <ArrowUpRight
+                  size={17}
+                  strokeWidth={1.8}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </Link>
+            </div>
+          </div>
 
-            <ul className="mt-3 divide-y divide-white/60">
-              {deals.map((deal) => (
-                <li
-                  key={deal.quantity}
-                  className="flex items-center justify-between gap-2 py-2"
-                >
-                  <span className="text-xs font-medium text-dark/75 xl:text-sm">
-                    {deal.quantity}
-                  </span>
+          {/* Research Highlights */}
 
-                  <span className="shrink-0 rounded-md border border-white/60 bg-white/45 px-2.5 py-1 text-xs font-bold text-primary-dark">
-                    {deal.discount} OFF
-                  </span>
-                </li>
-              ))}
-            </ul>
+          <ul className="mx-auto mt-8 hidden max-w-[650px] grid-cols-3 gap-5 lg:mx-0 lg:mt-10 lg:grid xl:gap-7">
+            {highlights.map(({ icon: Icon, title, description }) => (
+              <li
+                key={title}
+                className="hero-reveal-highlight group flex min-w-0 items-center gap-3"
+              >
+                {/* Premium Glass Icon */}
+                <span className="relative flex size-12 shrink-0 items-center justify-center rounded-2xl border border-primary/20 bg-linear-to-br from-white via-accent-light to-primary/15 text-primary-dark shadow-[inset_0_2px_3px_rgba(255,255,255,0.9),0_5px_15px_rgba(45,183,176,0.08)] transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:rotate-[-6deg] group-hover:border-primary/40 group-hover:shadow-[0_8px_25px_rgba(45,183,176,0.2)] xl:size-13">
+                  <Icon
+                    size={23}
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                    className="transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6"
+                  />
+                </span>
 
-            <Link
-              href="/shop"
-              className="group mt-3 inline-flex items-center gap-2 text-xs font-bold text-primary-dark"
-            >
-              Explore Deals
-              <ArrowRight
-                size={14}
-                className="transition-transform group-hover:translate-x-1"
-              />
-            </Link>
-          </aside>
+                {/* Highlight Content */}
+                <div className="min-w-0">
+                  <p className="font-heading text-[13px] leading-tight font-semibold tracking-tight text-dark transition-colors duration-300 group-hover:text-primary-dark xl:text-[15px]">
+                    {title}
+                  </p>
 
-          {/* Center — Floating Product Showcase */}
-          <figure
-            data-aos="zoom-in-up"
-            data-aos-delay="200"
-            className="relative mx-auto h-[clamp(240px,85vw,360px)] w-full min-w-0 max-w-175 sm:h-[clamp(300px,45svh,440px)] lg:h-[clamp(340px,50svh,580px)] lg:max-w-none"
-          >
-            {/* Left Vial */}
-            <div className="absolute bottom-[5%] left-[3%] z-10 h-[80%] w-[38%] lg:-bottom-[2%] lg:left-[8%] lg:h-[90%] lg:w-[44%]">
+                  <p className="mt-1.5 text-[11px] leading-relaxed text-muted xl:text-xs">
+                    {description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </header>
+
+        {/* RIGHT — PRODUCT SHOWCASE */}
+
+        <figure className="relative mx-auto w-full min-w-0 max-w-[640px] self-end lg:max-w-none lg:self-center">
+          <div className="relative h-[clamp(280px,85vw,400px)] w-full sm:h-[440px] lg:h-[clamp(380px,65svh,650px)]">
+            {/* Left Product */}
+
+            <div className="hero-product-left absolute bottom-[7%] left-[1%] z-10 h-[85%] w-[46%] sm:left-[2%] lg:left-0">
               <div className="hero-vial-left relative size-full">
                 <Image
                   src="/prod-pngs/tb-trans.png"
                   alt="TB-500 research peptide vial"
                   fill
                   priority
-                  sizes="(max-width: 640px) 40vw, (max-width: 1023px) 240px, 22vw"
-                  className="object-contain object-bottom drop-shadow-[0_15px_18px_rgba(0,0,0,0.15)]"
+                  sizes="(max-width: 640px) 46vw, (max-width: 1023px) 290px, 23vw"
+                  className="object-contain object-bottom drop-shadow-[0_18px_20px_rgba(0,0,0,0.15)]"
                 />
               </div>
             </div>
 
-            {/* Right Vial */}
-            <div className="absolute right-[3%] bottom-[5%] z-10 h-[80%] w-[38%] lg:right-[8%] lg:-bottom-[2%] lg:h-[90%] lg:w-[44%]">
+            {/* Right Product */}
+
+            <div className="hero-product-right absolute right-[1%] bottom-[7%] z-10 h-[85%] w-[46%] sm:right-[2%] lg:right-0">
               <div className="hero-vial-right relative size-full">
                 <Image
                   src="/prod-pngs/tir-trans.png"
                   alt="Tirzepatide research peptide vial"
                   fill
                   priority
-                  sizes="(max-width: 640px) 40vw, (max-width: 1023px) 240px, 22vw"
-                  className="object-contain object-bottom drop-shadow-[0_15px_18px_rgba(0,0,0,0.15)]"
+                  sizes="(max-width: 640px) 46vw, (max-width: 1023px) 290px, 23vw"
+                  className="object-contain object-bottom drop-shadow-[0_18px_20px_rgba(0,0,0,0.15)]"
                 />
               </div>
             </div>
 
-            {/* Center Vial */}
-            <div className="absolute bottom-[2%] left-[30%] z-20 h-[92%] w-[40%] lg:-bottom-[2%] lg:left-[25%] lg:h-full lg:w-[50%]">
+            {/* Center Product */}
+
+            <div className="hero-product-center absolute bottom-[2%] left-[23%] z-20 h-[96%] w-[54%]">
               <div className="hero-vial-center relative size-full">
                 <Image
                   src="/prod-pngs/tes-trans.png"
                   alt="Tesamorelin research peptide vial"
                   fill
                   priority
-                  sizes="(max-width: 640px) 42vw, (max-width: 1023px) 280px, 25vw"
-                  className="object-contain object-bottom drop-shadow-[0_20px_22px_rgba(0,0,0,0.18)]"
+                  sizes="(max-width: 640px) 54vw, (max-width: 1023px) 340px, 27vw"
+                  className="object-contain object-bottom drop-shadow-[0_22px_25px_rgba(0,0,0,0.18)]"
                 />
               </div>
             </div>
-          </figure>
-
-          {/* Right — Featured Product */}
-          <article
-            data-aos="fade-left"
-            data-aos-delay="400"
-            className="group hidden min-w-0 rounded-3xl border border-white/80 bg-linear-to-br from-white/65 to-white/25 p-2.5 backdrop-blur-lg lg:mb-6 lg:block xl:mb-8 xl:p-3"
-          >
-            {/* Product Image */}
-            <Link
-              href="/products/bpc-157"
-              aria-label="View BPC-157 product details"
-              className="group/image block rounded-2xl"
-            >
-              <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white/60">
-                <Image
-                  src="/products/bpc-157.webp"
-                  alt="BPC-157 research peptide"
-                  fill
-                  sizes="(min-width: 1280px) 300px, 240px"
-                  className="object-cover transition-transform duration-700 group-hover/image:scale-105"
-                />
-
-                {/* Featured Badge */}
-                <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/85 px-3 py-1.5 text-[10px] font-bold tracking-wide text-primary-dark uppercase backdrop-blur-md">
-                  <span className="relative flex size-1.5">
-                    <span className="absolute size-full animate-ping rounded-full bg-primary opacity-60" />
-                    <span className="relative size-full rounded-full bg-primary" />
-                  </span>
-                  Featured
-                </span>
-
-                {/* Arrow Icon */}
-                <span
-                  aria-hidden="true"
-                  className="absolute top-3 right-3 z-10 flex size-9 items-center justify-center rounded-full border border-white/80 bg-white/85 text-dark backdrop-blur-md transition-all duration-300 group-hover/image:border-dark group-hover/image:bg-dark group-hover/image:text-white"
-                >
-                  <ArrowUpRight
-                    size={17}
-                    className="transition-transform duration-300 group-hover/image:translate-x-0.5 group-hover/image:-translate-y-0.5"
-                  />
-                </span>
-              </figure>
-            </Link>
-
-            {/* Product Details */}
-            <div className="px-2 pt-2 pb-2">
-              <div className="mt-1 flex items-center justify-between gap-3">
-                <h2 className="text-xl font-bold tracking-tight text-dark">
-                  BPC-157
-                </h2>
-
-                <span className="font-heading text-lg font-semibold text-dark">
-                  $59.00
-                </span>
-              </div>
-
-              <p className="mt-1 text-xs text-dark/60">10mg · Research Use</p>
-            </div>
-          </article>
-        </div>
+          </div>
+        </figure>
       </div>
     </section>
   );

@@ -210,7 +210,7 @@ function MobileSidebar({ open, onClose, pathname }) {
           <Link href="/" onClick={onClose} aria-label="Spectrum home">
             <Image
               src="/assets-a/ascendbiologic.webp"
-              alt="Spectrum Biosciences"
+              alt="Ascend Biologic"
               width={160}
               height={55}
               className="h-10 w-auto object-contain"
@@ -335,12 +335,12 @@ export default function Header() {
         >
           <Link
             href="/"
-            aria-label="Spectrum Biosciences home"
+            aria-label="Ascend Biologic home"
             className="flex shrink-0 items-center"
           >
             <Image
               src="/assets-a/ascendbiologic.webp"
-              alt="Spectrum Biosciences"
+              alt="Ascend Biologic"
               width={200}
               height={65}
               priority

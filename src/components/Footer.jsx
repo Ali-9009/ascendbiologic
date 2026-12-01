@@ -25,8 +25,8 @@ const footerLinks = [
     links: [
       { label: "Privacy Policy", href: "/privacy-policy" },
       { label: "Terms & Conditions", href: "/terms-and-conditions" },
-      { label: "Refund Policy", href: "/refund-policy" },
-      { label: "Research Disclaimer", href: "/research-disclaimer" },
+      { label: "Shipping Policy", href: "/shipping-policy" },
+      { label: "Refund and Returns", href: "/refund-returns" },
     ],
   },
 ];

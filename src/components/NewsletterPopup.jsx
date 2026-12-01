@@ -311,7 +311,7 @@ I agree to receive research updates, restock alerts, and offers from Ascend Biol
                 className="font-heading text-[26px] leading-[1.08] font-bold tracking-[-0.045em] text-dark sm:text-[32px] md:text-[36px]"
               >
                 Be Part of the{" "}
-                <span className="text-primary-dark">Next Discovery.</span>
+                <span className="text-primary">Next Discovery.</span>
               </h2>
 
               <p
@@ -406,18 +406,9 @@ I agree to receive research updates, restock alerts, and offers from Ascend Biol
                 <button
                   type="submit"
                   disabled={!agreed || !email.trim()}
-                  className="group mt-5 flex h-12 w-full items-center justify-between gap-3 rounded-full bg-linear-to-r from-primary-dark to-primary py-1.5 pr-1.5 pl-5 text-sm font-semibold text-white shadow-sm transition-all duration-300 enabled:hover:-translate-y-0.5 enabled:hover:shadow-md enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 md:h-13"
+                  className="btn-primary mt-5 h-12 w-full px-5 sm:h-12 sm:px-5 md:h-13"
                 >
-                  <span className="flex-1 text-center">
-                    Subscribe to Updates
-                  </span>
-
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/15 transition-colors duration-300 group-enabled:group-hover:bg-white group-enabled:group-hover:text-primary-dark md:size-10">
-                    <ArrowUpRight
-                      size={18}
-                      className="transition-transform duration-300 group-enabled:group-hover:translate-x-0.5 group-enabled:group-hover:-translate-y-0.5"
-                    />
-                  </span>
+                  Subscribe to Updates
                 </button>
 
                 {/* Subscription Notice */}

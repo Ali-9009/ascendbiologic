@@ -1,9 +1,11 @@
 @import "tailwindcss";
 
+/* ==========================================
+   THEME
+========================================== */
+
 @theme inline {
-  /* =========================
-     BRAND COLORS
-  ========================= */
+  /* Brand Colors */
 
   --color-primary: #2db7b0;
   --color-primary-dark: #106c6a;
@@ -16,38 +18,30 @@
   --color-accent: #e5f6f5;
   --color-accent-light: #f2faf9;
 
-  /* =========================
-     NEUTRAL COLORS
-  ========================= */
+  /* Neutral Colors */
 
   --color-background: #ffffff;
   --color-surface: #f4f8f9;
-
   --color-text: #111c21;
   --color-muted: #65747c;
   --color-silver: #a1abb3;
-
   --color-border: #dce5e8;
 
-  /* =========================
-     DARK THEME COLORS
-  ========================= */
+  /* Dark Colors */
 
   --color-dark: #080d10;
   --color-dark-surface: #111c21;
   --color-dark-border: #24343b;
 
-  /* =========================
-     TYPOGRAPHY
-  ========================= */
+  /* Typography */
 
   --font-heading: var(--font-archivo);
   --font-sans: var(--font-dm-sans);
 }
 
-/* =========================
+/* ==========================================
    BASE STYLES
-========================= */
+========================================== */
 
 @layer base {
   html {
@@ -72,7 +66,7 @@
     @apply transition-colors duration-300;
   }
 
-  button {
+  button:not(:disabled) {
     cursor: pointer;
   }
 
@@ -82,128 +76,35 @@
   }
 }
 
-/* =========================
-   COMPONENTS
-========================= */
+/* ==========================================
+   REUSABLE COMPONENTS
+========================================== */
 
 @layer components {
   .section-heading {
     @apply font-heading text-text font-bold;
 
-    font-size: clamp(32px, 4.5vw, 58px);
+    font-size: clamp(2rem, 4.5vw, 3.625rem);
     line-height: 1.08;
     letter-spacing: -0.045em;
   }
 }
 
-/* =========================
-   ANNOUNCEMENT BAR
-========================= */
-
-@keyframes announcementWaterfall {
-  0% {
-    transform: translate3d(0, -15px, 0) scaleY(0.7);
-    opacity: 0;
-  }
-
-  15% {
-    opacity: 0.8;
-  }
-
-  65% {
-    opacity: 0.6;
-  }
-
-  100% {
-    transform: translate3d(4px, 75px, 0) scaleY(1.4);
-    opacity: 0;
-  }
-}
-
-.announcement-particle {
-  animation-name: announcementWaterfall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    #45c8c5,
-    #b8fffc
-  );
-
-  box-shadow: 0 0 6px rgb(69 200 197 / 50%);
-  will-change: transform, opacity;
-}
-
-/* =========================
-   ANNOUNCEMENT MARQUEE
-========================= */
-
-@keyframes announcementMarquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.announcement-marquee {
-  animation: announcementMarquee 26s linear infinite;
-  will-change: transform;
-}
-
-/* Pause while interacting */
-
-.announcement-mobile:hover .announcement-marquee,
-.announcement-mobile:focus-within .announcement-marquee {
-  animation-play-state: paused;
-}
-
-/* =========================
-   ACCESSIBILITY
-========================= */
-
-@media (prefers-reduced-motion: reduce) {
-  .announcement-particle {
-    animation: none;
-    display: none;
-  }
-
-  .announcement-marquee {
-    animation: none;
-    will-change: auto;
-  }
-
-  .announcement-mobile {
-    overflow-x: auto;
-    scrollbar-width: thin;
-  }
-
-  .announcement-edge,
-  .announcement-marquee > [aria-hidden="true"] {
-    display: none;
-  }
-
-  .announcement-mobile .animate-ping {
-    animation: none;
-  }
-}
-
 /* ==========================================
-   HERO — FLUTED GLASS BACKGROUND
+   FLUTED GLASS BACKGROUND
 ========================================== */
 
-.hero-glass {
+/* .hero-glass {
+  position: relative;
+  isolation: isolate;
+
   background: linear-gradient(
     to top,
-    #b0e5e2 0%,
-    #c4ecea 20%,
-    #daf2f0 40%,
-    #edf8f7 60%,
-    #f8fcfc 80%,
+    #dff5f3 0%,
+    #e9f8f7 20%,
+    #f0faf9 40%,
+    #f6fcfb 60%,
+    #fcfefe 80%,
     #ffffff 100%
   );
 }
@@ -217,26 +118,139 @@
 
   background: repeating-linear-gradient(
     90deg,
-    rgba(45, 183, 176, 0.22) 0px,
-    rgba(45, 183, 176, 0.12) 4px,
-    rgba(45, 183, 176, 0.03) 13px,
-    rgba(255, 255, 255, 0.06) 23px,
-    rgba(255, 255, 255, 0.16) 38px,
-    rgba(255, 255, 255, 0.22) 42px
+    rgb(45 183 176 / 16%) 0px,
+    rgb(45 183 176 / 8%) 4px,
+    rgb(45 183 176 / 2%) 13px,
+    rgb(255 255 255 / 8%) 23px,
+    rgb(255 255 255 / 18%) 38px,
+    rgb(255 255 255 / 24%) 42px
   );
 
   mask-image: linear-gradient(
     to top,
     #000 0%,
-    rgba(0, 0, 0, 0.65) 25%,
-    rgba(0, 0, 0, 0.25) 50%,
-    rgba(0, 0, 0, 0.04) 75%,
+    rgb(0 0 0 / 65%) 25%,
+    rgb(0 0 0 / 25%) 50%,
+    rgb(0 0 0 / 4%) 75%,
     transparent 90%
+  );
+} */
+
+
+.hero-glass {
+  position: relative;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      ellipse at 90% 90%,
+      rgb(45 183 176 / 15%),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 0% 100%,
+      rgb(45 183 176 / 8%),
+      transparent 45%
+    ),
+    linear-gradient(
+      165deg,
+      #ffffff 0%,
+      #ffffff 30%,
+      #f3faf9 65%,
+      #dff3f0 100%
+    );
+}
+
+/* Architectural Glass Panels */
+
+.hero-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0px,
+    rgb(255 255 255 / 65%) 1px,
+    rgb(255 255 255 / 35%) 2px,
+    rgb(45 183 176 / 10%) 3px,
+    rgb(45 183 176 / 4%) 20px,
+    transparent 55px,
+    rgb(255 255 255 / 45%) 85px,
+    rgb(255 255 255 / 70%) 110px,
+    transparent 112px
+  );
+
+  mask-image: linear-gradient(
+    to top,
+    #000 0%,
+    rgb(0 0 0 / 85%) 25%,
+    rgb(0 0 0 / 40%) 55%,
+    transparent 95%
   );
 }
 
+/* Intersecting Geometric Refractions */
+
+.hero-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    repeating-linear-gradient(
+      65deg,
+      transparent 0px,
+      transparent 139px,
+      rgb(255 255 255 / 85%) 140px,
+      rgb(45 183 176 / 8%) 142px,
+      transparent 180px
+    ),
+    radial-gradient(
+      circle,
+      rgb(16 108 106 / 10%) 0.7px,
+      transparent 1px
+    );
+
+  background-size:
+    auto,
+    20px 20px;
+
+  mask-image: radial-gradient(
+    ellipse at 85% 100%,
+    #000 0%,
+    rgb(0 0 0 / 60%) 30%,
+    transparent 75%
+  );
+}
+
+.hero-glass::before {
+  background-size: 220% 100%;
+  animation: architecturalGlass 25s ease-in-out infinite alternate;
+}
+
+@keyframes architecturalGlass {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 35% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-glass::before {
+    animation: none;
+  }
+}
+
 /* ==========================================
-   FLOATING PRODUCT ANIMATIONS
+   HERO — FLOATING PRODUCTS
 ========================================== */
 
 .hero-vial-left {
@@ -285,45 +299,73 @@
 }
 
 /* ==========================================
-   ACCESSIBILITY
+   ANNOUNCEMENT — WATERFALL PARTICLES
 ========================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-vial-left,
-  .hero-vial-center,
-  .hero-vial-right,
-  .hero-glass .animate-ping,
-  .hero-glass .animate-pulse {
-    animation: none;
+.announcement-particle {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--color-primary-light),
+    #b8fffc
+  );
+
+  box-shadow: 0 0 6px rgb(69 200 197 / 40%);
+
+  animation-name: announcementWaterfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+
+  will-change: transform, opacity;
+}
+
+@keyframes announcementWaterfall {
+  0% {
+    transform: translate3d(0, -15px, 0) scaleY(0.7);
+    opacity: 0;
   }
 
-  .hero-vial-left {
-    transform: rotate(-13deg);
+  15% {
+    opacity: 0.8;
   }
 
-  .hero-vial-right {
-    transform: rotate(13deg);
+  65% {
+    opacity: 0.6;
   }
 
-  .hero-glass [data-aos] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  100% {
+    transform: translate3d(4px, 75px, 0) scaleY(1.4);
+    opacity: 0;
   }
 }
 
-/* why choose  */
-@media (prefers-reduced-motion: reduce) {
-  #why lord-icon {
-    display: none;
+/* ==========================================
+   ANNOUNCEMENT — MOBILE MARQUEE
+========================================== */
+
+.announcement-marquee {
+  animation: announcementMarquee 26s linear infinite;
+  will-change: transform;
+}
+
+.announcement-mobile:hover .announcement-marquee,
+.announcement-mobile:focus-within .announcement-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes announcementMarquee {
+  from {
+    transform: translateX(0);
   }
 
-  #why [data-aos] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  to {
+    transform: translateX(-50%);
   }
 }
+
+/* ==========================================
+   ANIMATED SNAKE BORDER
+========================================== */
 
 @property --snake-angle {
   syntax: "<angle>";
@@ -333,6 +375,7 @@
 
 .feature-snake-border {
   padding: 2px;
+  pointer-events: none;
 
   background: conic-gradient(
     from var(--snake-angle),
@@ -369,20 +412,17 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .feature-snake-border {
-    animation: none;
-  }
-}
+/* ==========================================
+   CONTINUOUS PRODUCT CAROUSEL
+========================================== */
 
-/* Continuous Product Carousel */
 .continuous-product-slider .swiper-wrapper {
   transition-timing-function: linear !important;
 }
 
-/* =====================================
+/* ==========================================
    LAB VERIFICATION — ROTATING ORBITS
-===================================== */
+========================================== */
 
 .verification-orbit {
   animation: verificationOrbit 22s linear infinite;
@@ -393,33 +433,25 @@
 }
 
 @keyframes verificationOrbit {
-  from {
-    transform: rotate(0deg);
-  }
-
   to {
     transform: rotate(360deg);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .verification-orbit,
-  .verification-orbit-reverse {
-    animation: none;
-  }
-}
-
 /* ==========================================
-   RESEARCH CTA — DIAGONAL REFRACTED GLASS
+   RESEARCH CTA — DIAGONAL GLASS
 ========================================== */
 
 .research-cta-pattern {
+  position: relative;
+  isolation: isolate;
   background: linear-gradient(
     to bottom,
     #ffffff 0%,
-    color-mix(in srgb, var(--color-primary) 5%, white) 25%,
-    color-mix(in srgb, var(--color-primary) 12%, white) 60%,
-    color-mix(in srgb, var(--color-primary) 32%, white) 100%
+    #fdfefe 25%,
+    #f8fcfc 50%,
+    #f1faf9 75%,
+    #eaf7f6 100%
   );
 }
 
@@ -432,28 +464,929 @@
 
   background: repeating-linear-gradient(
     125deg,
-    color-mix(in srgb, var(--color-primary) 22%, transparent) 0px,
-    color-mix(in srgb, var(--color-primary) 10%, transparent) 6px,
-    transparent 24px,
-    rgb(255 255 255 / 10%) 48px,
-    rgb(255 255 255 / 30%) 78px,
-    rgb(255 255 255 / 40%) 84px
+    rgb(45 183 176 / 5%) 0px,
+    rgb(45 183 176 / 2%) 8px,
+    rgb(255 255 255 / 10%) 24px,
+    rgb(255 255 255 / 25%) 65px,
+    rgb(255 255 255 / 35%) 84px
   );
 
   mask-image: linear-gradient(
-    to top,
-    #000 0%,
-    rgb(0 0 0 / 65%) 35%,
-    rgb(0 0 0 / 20%) 70%,
-    transparent 100%
+    to bottom,
+    transparent 0%,
+    rgb(0 0 0 / 10%) 30%,
+    rgb(0 0 0 / 40%) 65%,
+    #000 100%
   );
 }
+/* ==========================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .research-cta-pattern [data-aos] {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Disable Decorative Animations */
+
+  .announcement-particle,
+  .announcement-marquee,
+  .hero-vial-left,
+  .hero-vial-center,
+  .hero-vial-right,
+  .feature-snake-border,
+  .verification-orbit,
+  .verification-orbit-reverse,
+  .hero-glass .animate-ping,
+  .hero-glass .animate-pulse,
+  .announcement-mobile .animate-ping {
+    animation: none;
+    will-change: auto;
+  }
+
+  /* Announcement Fallback */
+
+  .announcement-particle,
+  .announcement-edge,
+  .announcement-marquee > [aria-hidden="true"] {
+    display: none;
+  }
+
+  .announcement-mobile {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  /* Static Product Positions */
+
+  .hero-vial-left {
+    transform: rotate(-13deg);
+  }
+
+  .hero-vial-center {
+    transform: none;
+  }
+
+  .hero-vial-right {
+    transform: rotate(13deg);
+  }
+
+  /* Disable AOS Animations */
+
+  [data-aos] {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
+
+  #why lord-icon {
+    display: none;
+  }
 }
 
+/* primary btn */
+@layer components {
+  .btn-primary {
+    @apply inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold whitespace-nowrap text-white sm:h-13 sm:px-9;
+
+    border: 1px solid #79dfd9;
+
+    background: linear-gradient(
+      to bottom,
+      #82e5df 0%,
+      #49cbc4 50%,
+      #2db7b0 100%
+    );
+
+    box-shadow:
+      inset 0 2px 3px rgb(255 255 255 / 55%),
+      0 4px 15px rgb(45 183 176 / 20%);
+
+    transition: all 0.3s ease-out;
+  }
+
+  .btn-primary:not(:disabled):hover {
+    transform: translateY(-2px);
+
+    background: linear-gradient(
+      to bottom,
+      #a1f2ed 0%,
+      #65dcd5 50%,
+      #45c8c5 100%
+    );
+
+    box-shadow:
+      inset 0 2px 3px rgb(255 255 255 / 65%),
+      0 0 25px rgb(45 183 176 / 45%),
+      0 0 50px rgb(45 183 176 / 15%);
+  }
+
+  .btn-primary:not(:disabled):active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--color-primary-dark);
+    outline-offset: 3px;
+  }
+
+  .btn-primary:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary {
+    transition: none;
+  }
+
+  .btn-primary:not(:disabled):hover,
+  .btn-primary:not(:disabled):active {
+    transform: none;
+  }
+}
+
+/* research-badge */
+.research-badge {
+  animation: researchBadgeFloat 4s ease-in-out infinite;
+}
+
+@keyframes researchBadgeFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-9px) rotate(5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .research-badge {
+    animation: none;
+  }
+}
+
+
+/* ==========================================
+   PAGE HERO — PREMIUM GLASS CARDS
+========================================== */
+
+.page-hero-glass-card {
+  border: 1px solid rgb(255 255 255 / 95%);
+
+  background: linear-gradient(
+    145deg,
+    rgb(255 255 255 / 95%) 0%,
+    rgb(255 255 255 / 75%) 50%,
+    rgb(223 245 243 / 75%) 100%
+  );
+
+  box-shadow:
+    inset 0 1px 3px rgb(255 255 255 / 90%),
+    0 8px 25px rgb(8 13 16 / 5%),
+    0 20px 45px rgb(45 183 176 / 10%);
+
+  backdrop-filter: blur(14px);
+}
+
+/* ==========================================
+   FLOATING ELEMENTS
+========================================== */
+
+.page-hero-float {
+  animation: pageHeroFloat 5s ease-in-out infinite;
+}
+
+.page-hero-float-reverse {
+  animation: pageHeroFloatReverse 6s ease-in-out infinite;
+}
+
+.page-hero-product {
+  animation: pageHeroProduct 5.5s ease-in-out infinite;
+}
+
+@keyframes pageHeroFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes pageHeroFloatReverse {
+  0%,
+  100% {
+    translate: 0 -5px;
+  }
+
+  50% {
+    translate: 0 4px;
+  }
+}
+
+@keyframes pageHeroProduct {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -2deg;
+  }
+
+  50% {
+    translate: 0 -14px;
+    rotate: 2deg;
+  }
+}
+
+/* ==========================================
+   SHOP — ANIMATED CHART
+========================================== */
+
+.page-chart-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pageChartDraw 6s ease-in-out infinite;
+}
+
+.page-chart-area {
+  animation: pageChartArea 6s ease-in-out infinite;
+}
+
+.page-chart-point {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pageChartPoint 6s ease-in-out infinite;
+}
+
+@keyframes pageChartDraw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+
+  45%,
+  85% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes pageChartArea {
+  0% {
+    opacity: 0;
+  }
+
+  45%,
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pageChartPoint {
+  0%,
+  40%,
+  100% {
+    opacity: 0;
+    scale: 0.6;
+  }
+
+  55%,
+  85% {
+    opacity: 1;
+    scale: 1.2;
+  }
+}
+
+/* ==========================================
+   COA — ANIMATED REPORT CHECKS
+========================================== */
+
+.page-report-check {
+  animation: pageReportCheck 5s ease-in-out infinite;
+}
+
+@keyframes pageReportCheck {
+  0%,
+  100% {
+    opacity: 0.45;
+    scale: 0.85;
+  }
+
+  20% {
+    opacity: 1;
+    scale: 1.15;
+  }
+
+  35%,
+  85% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* ==========================================
+   FAQ — TYPING INDICATOR
+========================================== */
+
+.page-typing-dot {
+  animation: pageTypingDot 1.4s ease-in-out infinite;
+}
+
+@keyframes pageTypingDot {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+    opacity: 0.4;
+  }
+
+  30% {
+    translate: 0 -4px;
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   ABOUT — MOVING NETWORK CONNECTIONS
+========================================== */
+
+.page-network-line {
+  animation: pageNetworkFlow 3s linear infinite;
+}
+
+@keyframes pageNetworkFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .page-hero-float,
+  .page-hero-float-reverse,
+  .page-hero-product,
+  .page-chart-line,
+  .page-chart-area,
+  .page-chart-point,
+  .page-report-check,
+  .page-typing-dot,
+  .page-network-line {
+    animation: none;
+  }
+
+  .page-chart-line {
+    stroke-dashoffset: 0;
+  }
+}
+
+
+
+/* Premium Partner Calculator Slider */
+
+.partner-range {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 7px;
+  border-radius: 999px;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    #106c6a 0%,
+    #2db7b0 var(--range-progress),
+    #e5f6f5 var(--range-progress),
+    #e5f6f5 100%
+  );
+}
+
+.partner-range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 23px;
+  height: 23px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #2db7b0;
+  box-shadow:
+    0 0 0 1px rgb(45 183 176 / 30%),
+    0 3px 10px rgb(45 183 176 / 25%);
+  transition: box-shadow 0.3s ease;
+}
+
+.partner-range::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #2db7b0;
+  box-shadow:
+    0 0 0 1px rgb(45 183 176 / 30%),
+    0 3px 10px rgb(45 183 176 / 25%);
+}
+
+.partner-range:hover::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 5px rgb(45 183 176 / 12%),
+    0 3px 12px rgb(45 183 176 / 30%);
+}
+
+.partner-range:focus-visible {
+  outline: 2px solid #106c6a;
+  outline-offset: 6px;
+}
+
+/* ==========================================
+   PREMIUM PARTNER BENEFIT CARDS
+========================================== */
+
+@property --benefit-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.ascend-benefit-card {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+
+  background: rgb(45 183 176 / 16%);
+
+  box-shadow: 0 4px 20px rgb(8 13 16 / 3%);
+
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.55s ease,
+    background 0.4s ease;
+}
+
+/* ==========================================
+   TRAVELING BORDER
+========================================== */
+
+.ascend-benefit-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: conic-gradient(
+    from var(--benefit-angle),
+    transparent 0%,
+    transparent 65%,
+    rgb(45 183 176 / 20%) 75%,
+    #106c6a 88%,
+    #45c8c5 96%,
+    transparent 100%
+  );
+
+  animation: ascendBenefitBorder 5s linear infinite;
+  animation-play-state: paused;
+
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+@keyframes ascendBenefitBorder {
+  to {
+    --benefit-angle: 360deg;
+  }
+}
+
+/* ==========================================
+   CARD SURFACE
+========================================== */
+
+.ascend-benefit-surface {
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #fcfefe 50%,
+    #f1faf9 100%
+  );
+
+  transition: background 0.5s ease;
+}
+
+/* ==========================================
+   CURSOR-FOLLOWING SPOTLIGHT
+========================================== */
+
+.ascend-benefit-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background: radial-gradient(
+    280px circle at var(--mouse-x) var(--mouse-y),
+    rgb(45 183 176 / 15%),
+    rgb(45 183 176 / 4%) 45%,
+    transparent 75%
+  );
+
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+/* ==========================================
+   GLASS REFLECTION
+========================================== */
+
+.ascend-benefit-reflection {
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 55%;
+  height: 200%;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 65%),
+    transparent
+  );
+
+  transform: rotate(25deg);
+  opacity: 0;
+}
+
+/* ==========================================
+   PREMIUM ICON
+========================================== */
+
+.ascend-benefit-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+
+  border: 1px solid rgb(45 183 176 / 20%);
+  border-radius: 20px;
+
+  color: #106c6a;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #e5f6f5 55%,
+    #c9eeeb 100%
+  );
+
+  box-shadow:
+    inset 0 2px 2px rgb(255 255 255 / 90%),
+    0 6px 15px rgb(45 183 176 / 8%);
+
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease,
+    color 0.4s ease;
+}
+
+.ascend-benefit-icon svg {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================
+   EXPANDING ORBIT RINGS
+========================================== */
+
+.ascend-benefit-rings {
+  position: absolute;
+  top: -90px;
+  right: -90px;
+
+  width: 270px;
+  height: 270px;
+
+  z-index: -1;
+  pointer-events: none;
+
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ascend-benefit-rings span {
+  position: absolute;
+  border: 1px solid rgb(45 183 176 / 12%);
+  border-radius: 50%;
+
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s ease;
+}
+
+.ascend-benefit-rings span:nth-child(1) {
+  inset: 0;
+}
+
+.ascend-benefit-rings span:nth-child(2) {
+  inset: 23px;
+}
+
+.ascend-benefit-rings span:nth-child(3) {
+  inset: 46px;
+}
+
+/* ==========================================
+   ANIMATED BOTTOM LINE
+========================================== */
+
+.ascend-benefit-line {
+  width: 100%;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgb(45 183 176 / 10%);
+}
+
+.ascend-benefit-line span {
+  display: block;
+  width: 32px;
+  height: 100%;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    #106c6a,
+    #2db7b0,
+    #80ddd7
+  );
+
+  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================
+   HOVER INTERACTIONS
+========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .ascend-benefit-card:hover {
+    transform: translateY(-8px);
+
+    background: rgb(45 183 176 / 30%);
+
+    box-shadow:
+      0 24px 50px rgb(16 108 106 / 10%),
+      0 8px 15px rgb(8 13 16 / 3%);
+  }
+
+  .ascend-benefit-card:hover .ascend-benefit-border {
+    opacity: 1;
+    animation-play-state: running;
+  }
+
+  .ascend-benefit-card:hover .ascend-benefit-spotlight {
+    opacity: 1;
+  }
+
+  .ascend-benefit-card:hover .ascend-benefit-reflection {
+    animation: ascendBenefitShine 1.2s ease-out forwards;
+  }
+
+  .ascend-benefit-card:hover .ascend-benefit-icon {
+    transform: translateY(-5px) rotate(-6deg);
+
+    box-shadow:
+      inset 0 2px 2px rgb(255 255 255 / 95%),
+      0 12px 25px rgb(45 183 176 / 20%);
+  }
+
+  .ascend-benefit-card:hover .ascend-benefit-icon svg {
+    transform: rotate(6deg) scale(1.12);
+  }
+
+  .ascend-benefit-card:hover .ascend-benefit-rings {
+    transform: translate(-12px, 12px);
+  }
+
+  .ascend-benefit-card:hover .ascend-benefit-rings span {
+    border-color: rgb(45 183 176 / 25%);
+  }
+
+  .ascend-benefit-card:hover .ascend-benefit-rings span:nth-child(1) {
+    transform: scale(1.18);
+  }
+
+  .ascend-benefit-card:hover .ascend-benefit-rings span:nth-child(2) {
+    transform: scale(1.12);
+  }
+
+  .ascend-benefit-card:hover .ascend-benefit-rings span:nth-child(3) {
+    transform: scale(1.06);
+  }
+
+  .ascend-benefit-card:hover .ascend-benefit-line span {
+    width: 100%;
+  }
+}
+
+@keyframes ascendBenefitShine {
+  0% {
+    left: -100%;
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 0.7;
+  }
+
+  100% {
+    left: 150%;
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   MOBILE OPTIMIZATION
+========================================== */
+
+@media (max-width: 640px) {
+  .ascend-benefit-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+  }
+
+  .ascend-benefit-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .ascend-benefit-card {
+    min-height: 220px;
+  }
+
+  .ascend-benefit-rings {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ascend-benefit-card,
+  .ascend-benefit-card *,
+  .ascend-benefit-card:hover,
+  .ascend-benefit-card:hover * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================
+   HERO LABORATORY TESTING PILL
+========================================== */
+
+.hero-testing-pill {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px 5px 5px;
+  overflow: hidden;
+
+  border: 1px solid rgb(45 183 176 / 25%);
+  border-radius: 999px;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f5fcfb 50%,
+    #e2f6f3 100%
+  );
+
+  box-shadow:
+    inset 0 2px 3px rgb(255 255 255 / 95%),
+    0 5px 18px rgb(45 183 176 / 8%);
+
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* Glossy 2X Badge */
+
+.hero-testing-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 6px;
+  padding: 11px 15px;
+
+  border: 1px solid #79dfd9;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    160deg,
+    #b4f2ec 0%,
+    #68d7d0 45%,
+    #2db7b0 100%
+  );
+
+  color: #084c4a;
+
+  box-shadow:
+    inset 0 2px 3px rgb(255 255 255 / 65%),
+    0 3px 8px rgb(45 183 176 / 15%);
+
+  transition: transform 0.4s ease;
+}
+
+/* Moving Reflection */
+
+.hero-testing-shine {
+  position: absolute;
+  top: -100%;
+  left: -60%;
+  width: 40%;
+  height: 300%;
+  z-index: 2;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 75%),
+    transparent
+  );
+
+  transform: rotate(25deg);
+  animation: heroTestingShine 6s ease-in-out infinite;
+}
+
+@keyframes heroTestingShine {
+  0%,
+  65% {
+    left: -60%;
+  }
+
+  90%,
+  100% {
+    left: 150%;
+  }
+}
+
+/* Hover */
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-testing-pill:hover {
+    transform: translateY(-3px);
+    border-color: rgb(45 183 176 / 55%);
+
+    box-shadow:
+      inset 0 2px 3px rgb(255 255 255 / 95%),
+      0 8px 25px rgb(45 183 176 / 18%);
+  }
+
+  .hero-testing-pill:hover .hero-testing-count {
+    transform: scale(1.035);
+  }
+}
+
+.hero-testing-pill:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-testing-pill,
+  .hero-testing-count {
+    transition: none;
+  }
+
+  .hero-testing-shine {
+    animation: none;
+    display: none;
+  }
+
+  .hero-testing-pill:hover,
+  .hero-testing-pill:hover .hero-testing-count {
+    transform: none;
+  }
+}

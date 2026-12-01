@@ -142,7 +142,7 @@ export default function ResearcherGate() {
               className="font-heading text-[32px] leading-[1.08] font-bold tracking-[-0.045em] text-dark sm:text-[40px] xl:text-[44px]"
             >
               Researcher{" "}
-              <span className="text-primary-dark">Verification.</span>
+              <span className="text-primary">Verification.</span>
             </h1>
 
             <p
@@ -248,19 +248,9 @@ export default function ResearcherGate() {
               type="button"
               onClick={handleContinue}
               disabled={!canContinue}
-              className="group mt-6 flex h-13 w-full items-center justify-between gap-3 rounded-full bg-linear-to-r from-primary-dark to-primary py-1.5 pr-1.5 pl-6 text-sm font-semibold text-white shadow-sm transition-all duration-300 enabled:hover:-translate-y-0.5 enabled:hover:shadow-lg enabled:active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-none disabled:bg-primary/10 disabled:text-muted disabled:shadow-none"
+              className="btn-primary mt-6 h-13 w-full"
             >
-              <span className="flex-1 text-center">Enter Ascend Biologics</span>
-
-              <span
-                aria-hidden="true"
-                className="flex size-10 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/15 transition-colors duration-300 group-enabled:group-hover:bg-white group-enabled:group-hover:text-primary-dark group-disabled:border-primary/10 group-disabled:bg-primary/10"
-              >
-                <ArrowUpRight
-                  size={19}
-                  className="transition-transform duration-300 group-enabled:group-hover:translate-x-0.5 group-enabled:group-hover:-translate-y-0.5"
-                />
-              </span>
+              Enter Ascend Biologics
             </button>
 
             {/* =====================================

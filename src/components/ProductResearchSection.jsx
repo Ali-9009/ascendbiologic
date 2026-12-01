@@ -323,13 +323,10 @@ function CertificateArchive({ product, certificatePdf }) {
                           href={certificate.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary-dark px-4 py-2 font-sans text-[11px] font-semibold whitespace-nowrap text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+                          className="btn-primary h-8 gap-1.5 px-4 text-[11px] sm:h-8 sm:px-4"
                         >
                           View
-                          <ArrowUpRight
-                            size={14}
-                            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          />
+                          <ArrowUpRight size={14} />
                         </a>
                       </td>
                     </tr>
@@ -383,7 +380,7 @@ function CertificateArchive({ product, certificatePdf }) {
           className="text-secondary-dark mt-0.5 shrink-0"
         />
 
-        <p className="text-muted font-sans text-[11px] leading-6">
+        <p className="text-muted font-sans text-xs leading-6">
           Review each certificate for its specific analytical information.
           Missing values are not presented as verified results.
         </p>
@@ -422,10 +419,10 @@ export default function ProductResearchSection({
                 aria-selected={selected}
                 aria-controls={`research-panel-${tab.id}`}
                 onClick={() => setActiveTab(tab.id)}
-                className={`shrink-0 rounded-full border px-2.5 py-2.5 font-sans text-[11px] font-semibold whitespace-nowrap transition-all duration-300 sm:px-4 sm:py-2.5 sm:text-sm ${
+                className={`h-10 shrink-0 rounded-full px-3 font-sans text-[11px] font-semibold whitespace-nowrap transition-all duration-300 sm:h-11 sm:px-4 sm:text-sm ${
                   selected
-                    ? "border-primary-dark bg-primary-dark text-white shadow-sm"
-                    : "border-primary/15 bg-white text-dark hover:border-primary/40 hover:bg-primary/5"
+                    ? "btn-primary"
+                    : "border border-primary/15 bg-white text-dark hover:border-primary/40 hover:bg-primary/5"
                 }`}
               >
                 {tab.label}

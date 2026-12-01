@@ -263,17 +263,8 @@ export default function CardSlider({ currentProduct = null }) {
 
       {/* Section CTA */}
       <div data-aos="fade-up" className="mt-10 flex justify-center sm:mt-14">
-        <Link
-          href="/shop"
-          className="group inline-flex items-center gap-5 rounded-full bg-linear-to-r from-primary-dark to-primary py-2 pr-2 pl-6 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-        >
+        <Link href="/shop" className="btn-primary">
           Explore All Products
-          <span className="flex size-9 items-center justify-center rounded-full border border-white/30 bg-white/15 transition-colors duration-300 group-hover:bg-white group-hover:text-primary-dark">
-            <ArrowUpRight
-              size={18}
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </span>
         </Link>
       </div>
     </section>

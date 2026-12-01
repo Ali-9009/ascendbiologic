@@ -31,10 +31,10 @@ const nav = [
   { slug: "payment-methods", label: "Payment methods", icon: CreditCard },
 ];
 const input =
-  "h-12 w-full rounded-xl border border-[#E8DCEA] bg-white px-4 text-[15px] text-[#34283A] outline-none focus:border-primary";
+  "h-12 w-full rounded-xl border border-primary/15 bg-primary/[0.025] px-4 text-sm text-dark outline-none transition-all duration-300 placeholder:text-muted/60 focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/10";
 const money = (n) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(
-    Number(n) || 0,
+    Number(n) || 0
   );
 const emptyAddress = {
   label: "Shipping",
@@ -81,75 +81,71 @@ function Field({
     </label>
   );
 }
+
 function Button({ children, busy = false }) {
   return (
     <button
       type="submit"
       disabled={busy}
-      className="group relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(110deg,var(--color-primary),var(--color-secondary))] px-7 text-[14px] font-semibold text-white shadow-md transition-all duration-500 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
+      className="btn-primary h-12 gap-2 px-6 sm:h-12 sm:px-7"
     >
-      <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,var(--color-primary-dark),var(--color-primary))] opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100 group-disabled:opacity-0" />
-
-      <span className="relative z-10">
-        {busy ? "Please wait..." : children}
-      </span>
-
-      {!busy && (
-        <ArrowUpRight
-          size={17}
-          className="relative z-10 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+      {busy && (
+        <span
+          aria-hidden="true"
+          className="size-4 animate-spin rounded-full border-2 border-dark/20 border-t-dark motion-reduce:animate-none"
         />
       )}
 
-      {busy && (
-        <span className="relative z-10 h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-      )}
+      {busy ? "Please wait..." : children}
     </button>
   );
 }
 function Panel({ title, subtitle, children, action }) {
   return (
-    <section className="rounded-[22px] border border-[#ECE2ED] bg-white p-5 sm:p-7">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <section className="min-w-0 rounded-3xl border border-primary/15 bg-white p-4 shadow-sm sm:p-7">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-primary/10 pb-5">
         <div>
-          <h2 className="font-heading text-primary text-[25px] font-bold">
+          <h2 className="font-heading text-xl font-semibold tracking-tight text-dark sm:text-2xl">
             {title}
           </h2>
+
           {subtitle && (
-            <p className="mt-2 text-[14px] leading-6 text-[#817586]">
+            <p className="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
               {subtitle}
             </p>
           )}
         </div>
+
         {action}
-      </div>
+      </header>
+
       {children}
     </section>
   );
 }
 function Empty({ icon: Icon, title, description, href, action }) {
   return (
-    <div className="rounded-[18px] border border-dashed border-[#E6D9E8] bg-[#FCFAFC] px-5 py-10 text-center">
-      <Icon className="text-primary/60 mx-auto" size={34} />
-      <h3 className="font-heading text-primary mt-4 text-[22px] font-bold">
+    <div className="hero-glass relative isolate flex flex-col items-center overflow-hidden rounded-2xl border border-primary/10 px-5 py-10 text-center sm:py-12">
+      <div className="relative flex size-20 items-center justify-center rounded-full border border-primary/15 bg-white/80 text-primary-dark shadow-sm">
+        <span
+          aria-hidden="true"
+          className="absolute -inset-2 rounded-full border border-dashed border-primary/30 motion-safe:animate-[spin_25s_linear_infinite]"
+        />
+
+        <Icon size={32} strokeWidth={1.4} aria-hidden="true" />
+      </div>
+
+      <h3 className="font-heading mt-6 text-xl font-semibold tracking-tight text-dark">
         {title}
       </h3>
-      <p className="mx-auto mt-2 max-w-md text-[14px] leading-7 text-[#817586]">
+
+      <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted">
         {description}
       </p>
+
       {href && (
-        <Link
-          href={href}
-          className="group relative mt-5 inline-flex h-11 items-center justify-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(110deg,var(--color-primary),var(--color-secondary))] px-6 text-[14px] font-semibold text-white shadow-md transition-all duration-500 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98]"
-        >
-          <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,var(--color-primary-dark),var(--color-primary))] opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100" />
-
-          <span className="relative z-10">{action}</span>
-
-          <ArrowUpRight
-            size={16}
-            className="relative z-10 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
+        <Link href={href} className="btn-primary mt-5">
+          {action}
         </Link>
       )}
     </div>
@@ -162,33 +158,60 @@ function AuthForms({ section, onSuccess }) {
     email: "",
     password: "",
   });
-  const [busy, setBusy] = useState(false),
-    [message, setMessage] = useState(""),
-    [error, setError] = useState("");
+
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
   const change = (e) =>
-    setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
+    setForm((p) => ({
+      ...p,
+      [e.target.name]: e.target.value,
+    }));
+
   async function submit(e, action) {
     e.preventDefault();
     setBusy(true);
     setMessage("");
     setError("");
+
     try {
       const result = await api(action, form);
-      if (action === "forgot") setMessage(result.message);
-      else onSuccess();
+
+      if (action === "forgot") {
+        setMessage(result.message);
+      } else {
+        onSuccess();
+      }
     } catch (e) {
       setError(e.message);
     } finally {
       setBusy(false);
     }
   }
-  if (section === "lost-password")
+
+  /* ==========================================
+     FORGOT PASSWORD
+  ========================================== */
+
+  if (section === "lost-password") {
     return (
-      <div className="mx-auto max-w-xl py-12">
-        <Panel
-          title="Forgot password?"
-          subtitle="For local development, reset links are printed in your Next.js terminal."
-        >
+      <div className="mx-auto max-w-lg py-10 sm:py-16">
+        <section className="hero-glass relative isolate overflow-hidden rounded-3xl border border-primary/15 p-5 shadow-sm sm:p-9">
+          <header className="mb-7 text-center">
+            <span className="mx-auto flex size-16 items-center justify-center rounded-2xl border border-primary/15 bg-white text-primary-dark shadow-sm">
+              <LockKeyhole size={28} strokeWidth={1.5} />
+            </span>
+
+            <h2 className="font-heading mt-5 text-3xl font-semibold tracking-tight text-dark">
+              Reset Your Password.
+            </h2>
+
+            <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-muted">
+              Enter your account email to request a password reset.
+            </p>
+          </header>
+
           <form onSubmit={(e) => submit(e, "forgot")} className="space-y-5">
             <Field
               label="Email address"
@@ -198,114 +221,235 @@ function AuthForms({ section, onSuccess }) {
               onChange={change}
               autoComplete="email"
             />
-            <Button busy={busy}>Generate reset link</Button>
+
+            <button
+              type="submit"
+              disabled={busy}
+              className="btn-primary w-full"
+            >
+              {busy ? "Please wait..." : "Request Password Reset"}
+            </button>
           </form>
-          <Link
-            href="/account"
-            className="text-primary mt-5 inline-block text-[14px] font-semibold"
-          >
-            Back to sign in
-          </Link>
+
           {message && (
-            <p role="status" className="text-primary mt-4 text-[14px]">
+            <p
+              role="status"
+              className="mt-4 rounded-xl border border-primary/15 bg-white/80 p-3 text-xs leading-relaxed text-primary-dark"
+            >
               {message}
             </p>
           )}
+
           {error && (
-            <p role="alert" className="mt-4 text-[14px] text-red-600">
+            <p
+              role="alert"
+              className="mt-4 rounded-xl border border-red-100 bg-red-50 p-3 text-xs text-red-600"
+            >
               {error}
             </p>
           )}
-        </Panel>
-      </div>
-    );
-  return (
-    <div className="grid gap-6 py-10 lg:grid-cols-2 lg:gap-8 lg:py-14">
-      <section className="rounded-[22px] border border-[#ECE2ED] bg-white p-6 sm:p-9">
-        <h2 className="font-heading text-primary text-[32px] font-bold">
-          Welcome back.
-        </h2>
-        <p className="mt-2 text-[15px] text-[#817586]">
-          Sign in with the email you order with.
-        </p>
-        <form onSubmit={(e) => submit(e, "login")} className="mt-7 space-y-5">
-          <Field
-            label="Email"
-            name="email"
-            type="email"
-            value={form.email}
-            onChange={change}
-            autoComplete="email"
-          />
-          <Field
-            label="Password"
-            name="password"
-            type="password"
-            value={form.password}
-            onChange={change}
-            autoComplete="current-password"
-          />
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <Button busy={busy}>Sign in</Button>
+
+          <p className="mt-4 text-center text-[11px] leading-relaxed text-muted">
+            Development mode: reset links are printed in the server terminal.
+          </p>
+
+          <div className="mt-6 border-t border-primary/10 pt-5 text-center">
             <Link
-              href="/account/lost-password"
-              className="text-primary text-[14px] font-semibold"
+              href="/account"
+              className="text-sm font-semibold text-primary-dark underline-offset-4 hover:underline"
             >
-              Forgot password?
+              Back to Sign In
             </Link>
           </div>
-        </form>
-      </section>
-      <section className="rounded-[22px] border border-[#ECE2ED] bg-[#E3F2FF] p-6 sm:p-9">
-        <h2 className="font-heading text-primary text-[32px] font-bold">
-          Open an Account.
-        </h2>
-        <p className="mt-2 text-[15px] leading-7 text-[#817586]">
-          Order history and batch certificates, filed under one address.
-        </p>
-        <form
-          onSubmit={(e) => submit(e, "register")}
-          className="mt-7 space-y-5"
+        </section>
+      </div>
+    );
+  }
+
+  /* ==========================================
+     LOGIN & REGISTRATION
+  ========================================== */
+  return (
+    <div className="mx-auto max-w-5xl py-8 sm:py-12 lg:py-16">
+      <div className="grid overflow-hidden rounded-3xl border border-primary/15 bg-white shadow-[0_10px_50px_rgba(8,13,16,0.04)] lg:grid-cols-2">
+        {/* Sign In */}
+        <section
+          aria-labelledby="signin-heading"
+          className="flex min-w-0 flex-col p-5 sm:p-8 lg:p-10"
         >
-          <div className="grid gap-4 sm:grid-cols-2">
+          <header className="mb-7">
+            <span className="text-[10px] font-semibold tracking-widest text-primary-dark uppercase">
+              Existing Customers
+            </span>
+
+            <h2
+              id="signin-heading"
+              className="font-heading mt-2 text-[clamp(1.8rem,3vw,2.4rem)] leading-tight font-semibold tracking-[-0.04em] text-dark"
+            >
+              Welcome Back.
+            </h2>
+
+            <p className="mt-2 text-sm text-muted">
+              Sign in to your research account.
+            </p>
+          </header>
+
+          <form onSubmit={(e) => submit(e, "login")} className="space-y-5">
             <Field
-              label="First name"
-              name="first_name"
-              value={form.first_name}
+              label="Email address"
+              name="email"
+              type="email"
+              value={form.email}
               onChange={change}
-              autoComplete="given-name"
+              autoComplete="email"
             />
+
             <Field
-              label="Last name"
-              name="last_name"
-              value={form.last_name}
+              label="Password"
+              name="password"
+              type="password"
+              value={form.password}
               onChange={change}
-              autoComplete="family-name"
+              autoComplete="current-password"
             />
+
+            <div className="flex justify-end">
+              <Link
+                href="/account/lost-password"
+                className="text-xs font-semibold text-primary-dark underline-offset-4 hover:underline"
+              >
+                Forgot password?
+              </Link>
+            </div>
+
+            <button
+              type="submit"
+              disabled={busy}
+              className="btn-primary w-full"
+            >
+              {busy ? "Please wait..." : "Sign In"}
+            </button>
+          </form>
+
+          {/* Account Benefits */}
+          <div className="mt-auto pt-8">
+            <div className="rounded-2xl border border-primary/10 bg-primary/[0.035] p-4 sm:p-5">
+              <h3 className="font-heading text-sm font-semibold text-dark">
+                Your Research. Simplified.
+              </h3>
+
+              <ul className="mt-3 space-y-3">
+                {[
+                  { icon: Package, label: "Manage your orders" },
+                  { icon: FileCheck2, label: "Access batch documentation" },
+                  { icon: MapPin, label: "Manage shipping addresses" },
+                ].map(({ icon: Icon, label }) => (
+                  <li
+                    key={label}
+                    className="flex items-center gap-3 text-xs text-muted"
+                  >
+                    <Icon
+                      size={16}
+                      strokeWidth={1.7}
+                      className="shrink-0 text-primary-dark"
+                      aria-hidden="true"
+                    />
+
+                    {label}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <Field
-            label="Email"
-            name="email"
-            type="email"
-            value={form.email}
-            onChange={change}
-            autoComplete="email"
-          />
-          <Field
-            label="Password"
-            name="password"
-            type="password"
-            minLength={8}
-            value={form.password}
-            onChange={change}
-            autoComplete="new-password"
-          />
-          <p className="text-[14px] text-[#817586]">At least 8 characters.</p>
-          <Button busy={busy}>Open an Account</Button>
-        </form>
-      </section>
+        </section>
+
+        {/* Create Account */}
+        <section
+          aria-labelledby="register-heading"
+          className="hero-glass relative isolate min-w-0 border-t border-primary/15 p-5 sm:p-8 lg:border-t-0 lg:border-l lg:p-10"
+        >
+          <header className="mb-7">
+            <span className="text-[10px] font-semibold tracking-widest text-primary-dark uppercase">
+              New Customers
+            </span>
+
+            <h2
+              id="register-heading"
+              className="font-heading mt-2 text-[clamp(1.8rem,3vw,2.4rem)] leading-tight font-semibold tracking-[-0.04em] text-dark"
+            >
+              Create an Account.
+            </h2>
+
+            <p className="mt-2 text-sm text-muted">
+              Everything you need, in one place.
+            </p>
+          </header>
+
+          <form onSubmit={(e) => submit(e, "register")} className="space-y-5">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              <Field
+                label="First name"
+                name="first_name"
+                value={form.first_name}
+                onChange={change}
+                autoComplete="given-name"
+              />
+
+              <Field
+                label="Last name"
+                name="last_name"
+                value={form.last_name}
+                onChange={change}
+                autoComplete="family-name"
+              />
+            </div>
+
+            <Field
+              label="Email address"
+              name="email"
+              type="email"
+              value={form.email}
+              onChange={change}
+              autoComplete="email"
+            />
+
+            <div>
+              <Field
+                label="Password"
+                name="password"
+                type="password"
+                minLength={8}
+                value={form.password}
+                onChange={change}
+                autoComplete="new-password"
+              />
+
+              <p className="mt-2 text-[11px] text-muted">
+                Minimum 8 characters.
+              </p>
+            </div>
+
+            <button
+              type="submit"
+              disabled={busy}
+              className="btn-primary w-full"
+            >
+              {busy ? "Please wait..." : "Create Account"}
+            </button>
+
+            <p className="flex items-center justify-center gap-2 text-[11px] text-muted">
+              <LockKeyhole size={13} strokeWidth={1.7} />
+              Your research account
+            </p>
+          </form>
+        </section>
+      </div>
+
       {error && (
-        <p role="alert" className="text-[14px] text-red-600 lg:col-span-2">
+        <p
+          role="alert"
+          className="mt-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-600"
+        >
           {error}
         </p>
       )}
@@ -689,6 +833,7 @@ function Password({ resetToken, onSuccess }) {
     </Panel>
   );
 }
+
 export default function AccountClient({ section = "dashboard" }) {
   const router = useRouter(),
     params = useSearchParams(),
@@ -717,16 +862,22 @@ export default function AccountClient({ section = "dashboard" }) {
   const active = nav.find((n) => n.slug === section) || nav[0];
   return (
     <main className="min-h-screen bg-white">
-      <header className="border-b border-[#EEE6EF] px-5 py-6 sm:px-8 md:py-12">
-        <div className="mx-auto max-w-7xl">
-          <h1 className="section-heading">
-            {user && section !== "dashboard" ? active.label : "My Account"}
-            <span className="text-secondary">.</span>
+      <header className="hero-glass relative isolate overflow-hidden border-b border-primary/10 px-5 py-9 sm:px-8 sm:py-12 lg:py-14">
+        <div className="mx-auto max-w-7xl text-center">
+          <h1 className="font-heading mt-4 text-[clamp(2rem,4.5vw,3.25rem)] leading-tight font-semibold tracking-[-0.045em] text-dark">
+            {user && section !== "dashboard" ? (
+              active.label
+            ) : (
+              <>
+                My <span className="text-primary">Account.</span>
+              </>
+            )}
           </h1>
-          <p className="mt-2 text-[15px] text-[#817586]">
+
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-base">
             {user
-              ? "Manage your profile, orders and documents."
-              : "Sign in or create your account."}
+              ? "Your orders, profile, and documents in one place."
+              : "Sign in or create your research account."}
           </p>
         </div>
       </header>
@@ -752,49 +903,84 @@ export default function AccountClient({ section = "dashboard" }) {
           />
         ) : (
           <div className="grid items-start gap-7 py-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:py-14">
-            <aside className="rounded-[22px] border border-[#ECE2ED] bg-white p-3 lg:sticky lg:top-24">
-              <div className="border-b border-[#EEE6EF] p-3 pb-5">
-                <p className="text-primary text-[16px] font-bold">
-                  {user.first_name} {user.last_name}
-                </p>
-                <p className="mt-1 truncate text-[13px] text-[#817586]">
-                  {user.email}
-                </p>
+            <aside className="overflow-hidden rounded-3xl border border-primary/15 bg-white p-3 shadow-sm lg:sticky lg:top-24">
+              {/* Profile */}
+              <div className="hero-glass flex items-center gap-3 rounded-2xl border border-primary/10 p-4">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-primary/20 bg-white text-lg font-bold text-primary-dark">
+                  {user.first_name?.charAt(0)?.toUpperCase() || "R"}
+                </span>
+
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-dark">
+                    {user.first_name} {user.last_name}
+                  </p>
+
+                  <p className="mt-1 truncate text-[11px] text-muted">
+                    {user.email}
+                  </p>
+                </div>
               </div>
+
+              {/* Navigation */}
               <nav
                 aria-label="Account sections"
-                className="mt-3 grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1"
+                className="mt-4 grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-1"
               >
-                {nav.map(({ slug, label, icon: Icon }) => (
-                  <Link
-                    key={slug}
-                    href={
-                      slug === "dashboard" ? "/account" : `/account/${slug}`
-                    }
-                    className={`flex items-center gap-2 rounded-xl px-3 py-3 text-[14px] font-semibold ${active.slug === slug ? "bg-primary text-white" : "hover:text-primary text-[#635367] hover:bg-[#E3F2FF]"}`}
-                  >
-                    <Icon size={18} className="shrink-0" />
-                    {label}
-                  </Link>
-                ))}
+                {nav.map(({ slug, label, icon: Icon }) => {
+                  const selected = active.slug === slug;
+
+                  return (
+                    <Link
+                      key={slug}
+                      href={
+                        slug === "dashboard" ? "/account" : `/account/${slug}`
+                      }
+                      aria-current={selected ? "page" : undefined}
+                      className={`flex min-w-0 items-center gap-2.5 rounded-xl border px-3 py-3 text-xs font-semibold transition-all duration-300 sm:text-sm ${
+                        selected
+                          ? "border-primary/25 bg-primary/10 text-primary-dark"
+                          : "border-transparent text-dark/75 hover:bg-primary/5 hover:text-primary-dark"
+                      }`}
+                    >
+                      <Icon size={17} strokeWidth={1.7} className="shrink-0" />
+
+                      <span>{label}</span>
+
+                      {selected && (
+                        <ChevronRight
+                          size={15}
+                          className="ml-auto hidden lg:block"
+                        />
+                      )}
+                    </Link>
+                  );
+                })}
               </nav>
+
+              {/* Logout */}
               <button
                 type="button"
                 onClick={logout}
-                className="mt-3 flex w-full items-center gap-3 border-t border-[#EEE6EF] px-3 py-4 text-[14px] font-semibold text-[#7A617D]"
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-xs font-semibold text-red-600 transition-colors duration-300 hover:bg-red-100"
               >
-                <LogOut size={18} /> Sign out
+                <LogOut size={16} strokeWidth={1.8} />
+                Sign Out
               </button>
             </aside>
             <div className="min-w-0 space-y-5">
               {active.slug === "dashboard" && (
                 <>
-                  <div className="rounded-[22px] bg-[linear-gradient(110deg,var(--color-primary),var(--color-secondary))] p-6 text-white sm:p-8">
-                    <h2 className="font-heading mt-3 text-[34px] font-bold">
-                      Welcome, {user.first_name}.
+                  <div className="hero-glass relative isolate overflow-hidden rounded-3xl border border-primary/15 p-6 sm:p-8">
+                    <h2 className="font-heading mt-4 text-[clamp(1.8rem,3vw,2.8rem)] font-semibold tracking-tight text-dark">
+                      Welcome,{" "}
+                      <span className="text-primary-dark">
+                        {user.first_name}.
+                      </span>
                     </h2>
-                    <p className="mt-2 text-[15px] text-white/80">
-                      Your research account and documentation in one place.
+
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                      Manage your orders, documentation, and account in one
+                      place.
                     </p>
                   </div>
                   <Orders orders={orders.slice(0, 3)} />
@@ -804,7 +990,7 @@ export default function AccountClient({ section = "dashboard" }) {
                         <Link
                           key={slug}
                           href={`/account/${slug}`}
-                          className="text-primary flex items-center gap-3 rounded-xl border border-[#EEE6EF] p-5 text-[15px] font-semibold hover:bg-[#FCF7FD]"
+                          className="text-primary flex items-center gap-3 rounded-xl border border-[#EEE6EF] p-5 text-[15px] font-semibold hover:bg-primary/5"
                         >
                           <Icon size={21} />
                           {label}
