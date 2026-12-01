@@ -351,7 +351,7 @@ ${form.message}`;
                 {notice && (
                   <div
                     role="status"
-                    className="mt-4 flex items-start gap-2 rounded-xl border border-primary/15 bg-primary/5 p-3 text-xs leading-relaxed text-primary-dark"
+                    className="mt-4 flex items-start gap-2 rounded-xl border border-primary/15 bg-primary/2 p-3 text-xs leading-relaxed text-primary-dark"
                   >
                     <CheckCircle2 size={17} className="mt-0.5 shrink-0" />
 

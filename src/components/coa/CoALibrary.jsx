@@ -249,7 +249,7 @@ function CoACard({ product }) {
           CERTIFICATE STATUS NOTE
       ===================================== */}
 
-      <div className="mt-3 flex items-start gap-2 rounded-xl border border-primary/10 bg-primary/5 px-3 py-2.5">
+      <div className="mt-3 flex items-start gap-2 rounded-xl border border-primary/10 bg-primary/2 px-3 py-2.5">
         <ShieldCheck
           size={16}
           strokeWidth={1.7}
@@ -268,8 +268,6 @@ function CoACard({ product }) {
       {/* =====================================
           CERTIFICATE BUTTON
       ===================================== */}
-
-     
     </article>
   );
 }
@@ -287,17 +285,17 @@ export default function CoALibrary() {
             product,
             variant,
             record: coaRecords[`${product.slug}:${variant.id}`] || null,
-          })),
+          }))
         ),
-    [],
+    []
   );
   const categories = useMemo(
     () => [
       ...new Set(
-        catalog.map(({ product }) => product.category).filter(Boolean),
+        catalog.map(({ product }) => product.category).filter(Boolean)
       ),
     ],
-    [catalog],
+    [catalog]
   );
   const filtered = useMemo(
     () =>
@@ -311,10 +309,10 @@ export default function CoALibrary() {
           .toLowerCase()
           .includes(query.trim().toLowerCase());
       }),
-    [catalog, query, filter, category],
+    [catalog, query, filter, category]
   );
   const availableCount = catalog.filter(({ record }) =>
-    Boolean(record?.pdfUrl && !record?.demo),
+    Boolean(record?.pdfUrl && !record?.demo)
   ).length;
 
   return (
@@ -407,7 +405,7 @@ export default function CoALibrary() {
               </button>
             </div>
           )}
-          <p className="mt-10 flex items-start gap-2 rounded-2xl border border-primary/10 bg-primary/5 p-4 text-xs leading-relaxed text-muted sm:p-5">
+          <p className="mt-10 flex items-start gap-2 rounded-2xl border border-primary/10 bg-primary/2 p-4 text-xs leading-relaxed text-muted sm:p-5">
             <FileCheck2
               size={18}
               strokeWidth={1.7}

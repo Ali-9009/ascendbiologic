@@ -65,7 +65,7 @@ function FAQItem({ faq, isOpen, onToggle }) {
     <article
       className={`group overflow-hidden rounded-2xl border transition-[background-color,border-color] duration-500 ${
         isOpen
-          ? "border-primary/25 bg-accent-light"
+          ? "border-primary/25 bg-white"
           : "border-border bg-white hover:border-primary/30"
       }`}
     >
@@ -141,7 +141,7 @@ export default function FAQ() {
     <section
       id="faqs"
       aria-labelledby="faq-heading"
-      className="px-4 py-12 sm:px-6 md:py-16 lg:px-8 bg-primary/5"
+      className="px-4 py-12 sm:px-6 md:py-16 lg:px-8 bg-primary/2"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}

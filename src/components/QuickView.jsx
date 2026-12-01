@@ -2,16 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import Image from "next/image";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  FlaskConical,
-  Minus,
-  Plus,
-  ShoppingBag,
-  X,
-} from "lucide-react";
+import { FlaskConical, Minus, Plus, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import {
   PACK_OPTIONS,
@@ -26,7 +17,7 @@ export default function QuickView({ product, onClose }) {
   const [selectedVariant, setSelectedVariant] = useState(
     product.defaultVariant ?? 0
   );
-  const [selectedPack, setSelectedPack] = useState(null);
+  const [selectedPack, setSelectedPack] = useState(1);
   const [quantity, setQuantity] = useState(1);
 
   const variant = product.variants[selectedVariant];
@@ -37,7 +28,7 @@ export default function QuickView({ product, onClose }) {
   const hasPrice = variant?.price != null;
   const unitPrice = hasPrice ? Number(variant.price) : 0;
 
-  const bundleActive = Boolean(pack && quantity >= packSize);
+  const bundleActive = Boolean(pack && packSize > 1 && quantity >= packSize);
   const discount = bundleActive ? pack.discountPercent : 0;
 
   const extraBottles = bundleActive ? quantity - packSize : 0;
@@ -155,7 +146,7 @@ export default function QuickView({ product, onClose }) {
             <div className="pr-10">
               <h2
                 id={titleId}
-                className="font-heading text-primary mt-1 text-[25px] leading-[1.1] font-bold tracking-[-0.05em] sm:text-[30px]"
+                className="font-heading text-secondary mt-1 text-[25px] leading-[1.1] font-bold tracking-[-0.05em] sm:text-[30px]"
               >
                 {product.name}
               </h2>
@@ -204,80 +195,99 @@ export default function QuickView({ product, onClose }) {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-1.5 sm:gap-2 md:grid-cols-3">
-              {PACK_OPTIONS.map((item) => {
+            <div className="grid grid-cols-3 gap-1.5 pt-4 sm:gap-2">
+              {PACK_OPTIONS.map((item, index) => {
                 const selected = selectedPack === item.quantity;
+                const bottleCount = Math.min(item.quantity, 3);
 
-                const price = getPackPrice(
-                  unitPrice,
-                  item.quantity,
-                  item.discountPercent
-                );
-
-                const bottleCount = item.quantity === 2 ? 2 : 3;
-                const bottleWidth = bottleCount === 2 ? 26 : 23;
-                const stepX = bottleCount === 2 ? 12 : 10;
+                const discountedUnitPrice =
+                  Math.round(
+                    unitPrice * (1 - item.discountPercent / 100) * 100
+                  ) / 100;
 
                 return (
                   <button
                     key={item.quantity}
                     type="button"
-                    onClick={() =>
-                      setSelectedPack(selected ? null : item.quantity)
-                    }
+                    onClick={() => setSelectedPack(item.quantity)}
                     aria-pressed={selected}
                     disabled={
                       variant?.inStock === false || item.quantity > stock
                     }
-                    className={`group flex min-w-0 flex-col items-center justify-center gap-2 rounded-xl border px-2 py-3 text-center transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-40 sm:px-3 ${
+                    className={`group relative flex min-w-0 flex-col items-center rounded-2xl border px-2 pt-5 pb-4 text-center transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-40 sm:px-3 ${
                       selected
-                        ? "border-primary bg-[#E3F2FF]"
-                        : "hover:border-primary/40 border-[#EAE3EB] bg-white"
+                        ? "border-primary bg-primary/10 ring-1 ring-primary shadow-sm"
+                        : "border-primary/15 bg-white enabled:hover:-translate-y-0.5 enabled:hover:border-primary/50 enabled:hover:bg-primary/2"
                     }`}
                   >
-                    {/* BOTTLE IMAGES */}
-                    <div className="relative h-15 w-18 shrink-0 sm:h-17 sm:w-20">
-                      {Array.from({ length: bottleCount }).map((_, index) => {
-                        const bottleWidth = 38;
-                        const bottleHeight = 75;
-                        const stepX = 17;
+                    {/* Savings Badge */}
 
-                        const groupWidth =
-                          bottleWidth + (bottleCount - 1) * stepX;
+                    <span
+                      className={`absolute -top-3 left-1/2 flex h-6 -translate-x-1/2 items-center justify-center rounded-full px-3 text-[10px] font-bold tracking-wide whitespace-nowrap ${
+                        index === 1
+                          ? "bg-linear-to-r from-primary-dark to-primary text-white"
+                          : "border border-primary/20 bg-white text-primary-dark"
+                      }`}
+                    >
+                      {item.discountPercent > 0
+                        ? `SAVE ${item.discountPercent}%`
+                        : "STANDARD"}
+                    </span>
 
-                        return (
-                          <div
-                            key={index}
-                            className="absolute bottom-0"
-                            style={{
-                              width: `${bottleWidth * 0.8}px`,
-                              height: `${bottleHeight * 0.8}px`,
-                              left: `calc(50% - ${groupWidth / 2}px + ${index * stepX}px)`,
-                              zIndex: bottleCount - index,
-                            }}
-                          >
-                            <Image
-                              src="/assets-a/pack.png"
-                              alt=""
-                              fill
-                              sizes="38px"
-                              className="object-contain drop-shadow-[0_3px_3px_rgba(45,15,55,0.12)] transition-transform duration-300 group-hover:-translate-y-0.5"
-                            />
-                          </div>
-                        );
-                      })}
-                    </div>
+                    {/* Product Vials */}
 
-                    {/* BUNDLE DETAILS */}
-                    <div className="flex flex-col items-center gap-1">
-                      <p className="font-heading text-primary text-sm leading-tight font-semibold whitespace-nowrap">
-                        {item.label}
-                      </p>
+                    <span className="relative flex h-[60px] w-full items-center justify-center sm:h-[70px]">
+                      {Array.from({ length: bottleCount }).map((_, index) => (
+                        <span
+                          key={index}
+                          className="absolute bottom-0 h-full w-[28px] sm:w-[36px]"
+                          style={{
+                            left: `calc(50% + ${
+                              (index - (bottleCount - 1) / 2) * 15
+                            }px)`,
+                            transform: "translateX(-50%)",
+                            zIndex: bottleCount - index,
+                          }}
+                        >
+                          <Image
+                            src="/assets-a/pack.png"
+                            alt=""
+                            fill
+                            sizes="36px"
+                            className="object-contain drop-shadow-sm transition-transform duration-300 group-hover:-translate-y-1"
+                          />
+                        </span>
+                      ))}
+                    </span>
 
-                      <p className="text-xs font-bold whitespace-nowrap text-emerald-600">
-                        {item.discountPercent}% OFF
-                      </p>
-                    </div>
+                    {/* Pack Quantity */}
+
+                    <span className="font-heading mt-3 text-sm leading-tight font-bold text-dark uppercase sm:text-base">
+                      {item.label}
+                    </span>
+
+                    {/* Discount Badge */}
+
+                    <span
+                      className={`mt-2 rounded-full px-2.5 py-1 text-[10px] font-bold whitespace-nowrap transition-colors duration-300 sm:px-3 sm:text-xs ${
+                        selected
+                          ? "bg-primary-dark text-white"
+                          : "bg-primary/10 text-primary-dark"
+                      }`}
+                    >
+                      {item.discountPercent > 0
+                        ? `${item.discountPercent}% OFF`
+                        : "Regular Price"}
+                    </span>
+
+                    {/* Unit Price */}
+
+                    <span className="mt-2 text-xs font-medium text-muted">
+                      <strong className="font-semibold text-dark">
+                        {formatMoney(discountedUnitPrice)}
+                      </strong>{" "}
+                      each
+                    </span>
                   </button>
                 );
               })}

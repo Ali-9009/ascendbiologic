@@ -47,7 +47,7 @@ function ShowcaseCard({ product }) {
       <Link
         href={productUrl}
         aria-label={`View ${product.name}`}
-        className="relative block overflow-hidden rounded-3xl border border-primary/5 bg-primary/5 transition-colors duration-500 hover:bg-primary/10"
+        className="relative block overflow-hidden rounded-3xl border border-primary/5 bg-primary/2 transition-colors duration-500 hover:bg-primary/10"
       >
         <figure className="relative aspect-[1/1.12] overflow-hidden rounded-[16px] bg-linear-to-b from-accent via-white to-accent-light sm:rounded-[20px]">
           {product.image ? (
@@ -168,7 +168,7 @@ export default function CardSlider({ currentProduct = null }) {
     <section
       id="bestsellers"
       aria-labelledby="bestsellers-title"
-      className="relative isolate overflow-hidden bg-primary/5 py-12 md:py-16"
+      className="relative isolate overflow-hidden bg-primary/2 py-12 md:py-16"
     >
       {/* Section Header */}
       <header className="mx-auto mb-9 max-w-4xl px-5 text-center sm:mb-14">

@@ -6,8 +6,12 @@ export default function ResearchCTA() {
   return (
     <section
       aria-labelledby="research-cta-heading"
-      className="research-cta-pattern relative isolate w-full overflow-hidden px-5 py-12 sm:px-8 md:py-16"
+      className=" relative isolate w-full overflow-hidden px-5 py-12 sm:px-8 md:py-16"
     >
+      <div
+        aria-hidden="true"
+        className="hero-ambient-bg pointer-events-none absolute inset-0 -z-10"
+      />
       <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center text-center">
         {/* Heading */}
         <h2
@@ -17,9 +21,7 @@ export default function ResearchCTA() {
           className="font-heading max-w-5xl text-[clamp(2.4rem,5vw,4.8rem)] leading-[1.06] font-semibold tracking-[-0.055em] text-dark"
         >
           Great Research Begins
-          <span className="block text-primary">
-            With the Right Compounds.
-          </span>
+          <span className="block text-primary">With the Right Compounds.</span>
         </h2>
 
         {/* Description */}

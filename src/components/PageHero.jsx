@@ -482,6 +482,11 @@ export default function PageHero({
 
   return (
     <header className="hero-glass relative isolate overflow-hidden border-b border-primary/10 px-5 py-9 sm:px-8 lg:px-10 lg:py-6">
+      {/* Ambient Mesh Background */}
+      <div
+        aria-hidden="true"
+        className="hero-ambient-bg pointer-events-none absolute inset-0 -z-10"
+      />
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_440px]">
         {/* Page Content */}
         <div className="mx-auto w-full max-w-3xl text-center lg:mx-0 lg:text-left">

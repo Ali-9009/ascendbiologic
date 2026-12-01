@@ -153,7 +153,7 @@ export default function CartDrawer() {
           {/* Product Suggestions */}
           <aside
             aria-label="Also available"
-            className="hidden min-h-0 overflow-y-auto border-r border-primary/10 bg-primary/5 p-3.5 lg:block"
+            className="hidden min-h-0 overflow-y-auto border-r border-primary/10 bg-primary/2 p-3.5 lg:block"
           >
             <p className="font-heading mb-3 px-1 text-sm font-semibold text-dark">
               You May Also Like
@@ -226,7 +226,7 @@ export default function CartDrawer() {
                 <Link
                   href="/cart"
                   onClick={closeCart}
-                  className="flex h-11 items-center justify-center rounded-full border border-primary/25 bg-white px-3 text-center text-xs font-semibold whitespace-nowrap text-primary-dark transition-all duration-300 hover:border-primary-dark hover:bg-primary/5 sm:text-sm"
+                  className="flex h-11 items-center justify-center rounded-full border border-primary/25 bg-white px-3 text-center text-xs font-semibold whitespace-nowrap text-primary-dark transition-all duration-300 hover:border-primary-dark hover:bg-primary/2 sm:text-sm"
                 >
                   View Cart
                 </Link>

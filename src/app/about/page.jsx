@@ -154,7 +154,7 @@ export default function AboutUsPage() {
             />
 
             <header className="flex items-center justify-between">
-              <span className="flex size-14 items-center justify-center rounded-2xl border border-primary/15 bg-primary/5 text-primary-dark transition-transform duration-300 group-hover:-translate-y-1">
+              <span className="flex size-14 items-center justify-center rounded-2xl border border-primary/15 bg-primary/2 text-primary-dark transition-transform duration-300 group-hover:-translate-y-1">
                 <Microscope size={28} strokeWidth={1.5} />
               </span>
             </header>
@@ -186,7 +186,7 @@ export default function AboutUsPage() {
 
       <section
         aria-labelledby="values-heading"
-        className="border-y border-primary/10 bg-primary/5 px-5 py-12 sm:px-8 md:py-16 lg:px-10"
+        className="border-y border-primary/10 bg-primary/2 px-5 py-12 sm:px-8 md:py-16 lg:px-10"
       >
         <div className="mx-auto max-w-7xl">
           {/* Heading & Description */}

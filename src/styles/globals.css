@@ -90,111 +90,31 @@
   }
 }
 
-/* ==========================================
-   FLUTED GLASS BACKGROUND
-========================================== */
-
-/* .hero-glass {
-  position: relative;
-  isolation: isolate;
-
-  background: linear-gradient(
-    to top,
-    #dff5f3 0%,
-    #e9f8f7 20%,
-    #f0faf9 40%,
-    #f6fcfb 60%,
-    #fcfefe 80%,
-    #ffffff 100%
-  );
-}
-
-.hero-glass::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-
-  background: repeating-linear-gradient(
-    90deg,
-    rgb(45 183 176 / 16%) 0px,
-    rgb(45 183 176 / 8%) 4px,
-    rgb(45 183 176 / 2%) 13px,
-    rgb(255 255 255 / 8%) 23px,
-    rgb(255 255 255 / 18%) 38px,
-    rgb(255 255 255 / 24%) 42px
-  );
-
-  mask-image: linear-gradient(
-    to top,
-    #000 0%,
-    rgb(0 0 0 / 65%) 25%,
-    rgb(0 0 0 / 25%) 50%,
-    rgb(0 0 0 / 4%) 75%,
-    transparent 90%
-  );
-} */
-
-
-.hero-glass {
-  position: relative;
-  isolation: isolate;
-
+.hero-ambient-bg {
   background:
     radial-gradient(
-      ellipse at 90% 90%,
-      rgb(45 183 176 / 15%),
-      transparent 55%
+      ellipse at 3% 5%,
+      rgb(45 183 176 / 10%) 0%,
+      transparent 30%
     ),
     radial-gradient(
-      ellipse at 0% 100%,
-      rgb(45 183 176 / 8%),
-      transparent 45%
+      ellipse at 85% 30%,
+      rgb(45 183 176 / 8%) 0%,
+      transparent 32%
     ),
-    linear-gradient(
-      165deg,
-      #ffffff 0%,
-      #ffffff 30%,
-      #f3faf9 65%,
-      #dff3f0 100%
+    radial-gradient(
+      ellipse at 38% 100%,
+      rgb(45 183 176 / 7%) 0%,
+      transparent 28%
+    ),
+    radial-gradient(
+      ellipse at 100% 95%,
+      rgb(45 183 176 / 6%) 0%,
+      transparent 25%
     );
+
+  filter: blur(45px);
 }
-
-/* Architectural Glass Panels */
-
-.hero-glass::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-
-  background: repeating-linear-gradient(
-    115deg,
-    transparent 0px,
-    rgb(255 255 255 / 65%) 1px,
-    rgb(255 255 255 / 35%) 2px,
-    rgb(45 183 176 / 10%) 3px,
-    rgb(45 183 176 / 4%) 20px,
-    transparent 55px,
-    rgb(255 255 255 / 45%) 85px,
-    rgb(255 255 255 / 70%) 110px,
-    transparent 112px
-  );
-
-  mask-image: linear-gradient(
-    to top,
-    #000 0%,
-    rgb(0 0 0 / 85%) 25%,
-    rgb(0 0 0 / 40%) 55%,
-    transparent 95%
-  );
-}
-
-/* Intersecting Geometric Refractions */
-
-
 
 /* ==========================================
    HERO — FLOATING PRODUCTS
@@ -386,47 +306,6 @@
 }
 
 /* ==========================================
-   RESEARCH CTA — DIAGONAL GLASS
-========================================== */
-
-.research-cta-pattern {
-  position: relative;
-  isolation: isolate;
-  background: linear-gradient(
-    to bottom,
-    #ffffff 0%,
-    #fdfefe 25%,
-    #f8fcfc 50%,
-    #f1faf9 75%,
-    #eaf7f6 100%
-  );
-}
-
-.research-cta-pattern::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-
-  background: repeating-linear-gradient(
-    125deg,
-    rgb(45 183 176 / 5%) 0px,
-    rgb(45 183 176 / 2%) 8px,
-    rgb(255 255 255 / 10%) 24px,
-    rgb(255 255 255 / 25%) 65px,
-    rgb(255 255 255 / 35%) 84px
-  );
-
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgb(0 0 0 / 10%) 30%,
-    rgb(0 0 0 / 40%) 65%,
-    #000 100%
-  );
-}
-/* ==========================================
    ACCESSIBILITY — REDUCED MOTION
 ========================================== */
 
@@ -497,18 +376,20 @@
   .btn-primary {
     @apply inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold whitespace-nowrap text-white sm:h-13 sm:px-9;
 
-    border: 1px solid #79dfd9;
+    border: 1px solid #58ccc5;
 
     background: linear-gradient(
       to bottom,
-      #82e5df 0%,
-      #49cbc4 50%,
-      #2db7b0 100%
+      #50c9c2 0%,
+      #2db7b0 50%,
+      #219f99 100%
     );
 
     box-shadow:
-      inset 0 2px 3px rgb(255 255 255 / 55%),
+      inset 0 2px 3px rgb(255 255 255 / 45%),
       0 4px 15px rgb(45 183 176 / 20%);
+
+    text-shadow: 0 1px 2px rgb(16 108 106 / 25%);
 
     transition: all 0.3s ease-out;
   }
@@ -518,15 +399,15 @@
 
     background: linear-gradient(
       to bottom,
-      #a1f2ed 0%,
-      #65dcd5 50%,
-      #45c8c5 100%
+      #65d6cf 0%,
+      #39c1ba 50%,
+      #25aaa4 100%
     );
 
     box-shadow:
-      inset 0 2px 3px rgb(255 255 255 / 65%),
-      0 0 25px rgb(45 183 176 / 45%),
-      0 0 50px rgb(45 183 176 / 15%);
+      inset 0 2px 3px rgb(255 255 255 / 55%),
+      0 0 25px rgb(45 183 176 / 40%),
+      0 0 50px rgb(45 183 176 / 12%);
   }
 
   .btn-primary:not(:disabled):active {
@@ -556,7 +437,10 @@
   }
 }
 
-/* research-badge */
+/* ==========================================
+   RESEARCH BADGE
+========================================== */
+
 .research-badge {
   animation: researchBadgeFloat 4s ease-in-out infinite;
 }
@@ -577,7 +461,6 @@
     animation: none;
   }
 }
-
 
 /* ==========================================
    PAGE HERO — PREMIUM GLASS CARDS
@@ -802,8 +685,6 @@
   }
 }
 
-
-
 /* Premium Partner Calculator Slider */
 
 .partner-range {
@@ -919,12 +800,7 @@
 ========================================== */
 
 .ascend-benefit-surface {
-  background: linear-gradient(
-    145deg,
-    #ffffff 0%,
-    #fcfefe 50%,
-    #f1faf9 100%
-  );
+  background: linear-gradient(145deg, #ffffff 0%, #fcfefe 50%, #f1faf9 100%);
 
   transition: background 0.5s ease;
 }
@@ -992,12 +868,7 @@
 
   color: #106c6a;
 
-  background: linear-gradient(
-    145deg,
-    #ffffff 0%,
-    #e5f6f5 55%,
-    #c9eeeb 100%
-  );
+  background: linear-gradient(145deg, #ffffff 0%, #e5f6f5 55%, #c9eeeb 100%);
 
   box-shadow:
     inset 0 2px 2px rgb(255 255 255 / 90%),
@@ -1071,12 +942,7 @@
   height: 100%;
   border-radius: inherit;
 
-  background: linear-gradient(
-    90deg,
-    #106c6a,
-    #2db7b0,
-    #80ddd7
-  );
+  background: linear-gradient(90deg, #106c6a, #2db7b0, #80ddd7);
 
   transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1219,12 +1085,7 @@
   border: 1px solid rgb(45 183 176 / 25%);
   border-radius: 999px;
 
-  background: linear-gradient(
-    135deg,
-    #ffffff 0%,
-    #f5fcfb 50%,
-    #e2f6f3 100%
-  );
+  background: linear-gradient(135deg, #ffffff 0%, #f5fcfb 50%, #e2f6f3 100%);
 
   box-shadow:
     inset 0 2px 3px rgb(255 255 255 / 95%),
@@ -1249,12 +1110,7 @@
   border: 1px solid #79dfd9;
   border-radius: 999px;
 
-  background: linear-gradient(
-    160deg,
-    #b4f2ec 0%,
-    #68d7d0 45%,
-    #2db7b0 100%
-  );
+  background: linear-gradient(160deg, #b4f2ec 0%, #68d7d0 45%, #2db7b0 100%);
 
   color: #084c4a;
 
@@ -1334,6 +1190,140 @@
 
   .hero-testing-pill:hover,
   .hero-testing-pill:hover .hero-testing-count {
+    transform: none;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   RESEARCH PANEL ENTRANCE
+========================================== */
+
+.research-panel-enter {
+  animation: researchPanelEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+@keyframes researchPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   PREMIUM ICON SURFACE
+========================================== */
+
+.research-panel-icon {
+  box-shadow:
+    inset 0 2px 3px rgb(255 255 255 / 90%),
+    0 4px 14px rgb(45 183 176 / 8%);
+}
+
+/* ==========================================
+   CERTIFICATE CARD
+========================================== */
+
+.research-certificate-card {
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease,
+    border-color 0.4s ease;
+}
+
+.research-certificate-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at 100% 0%,
+    rgb(45 183 176 / 8%),
+    transparent 65%
+  );
+
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.research-document-icon {
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease;
+}
+
+/* ==========================================
+   HOVER EFFECTS
+========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .research-certificate-card:hover {
+    transform: translateY(-3px);
+    border-color: rgb(45 183 176 / 35%);
+
+    box-shadow:
+      0 12px 30px rgb(45 183 176 / 8%),
+      0 4px 10px rgb(8 13 16 / 3%);
+  }
+
+  .research-certificate-card:hover::before {
+    opacity: 1;
+  }
+
+  .research-certificate-card:hover .research-document-icon {
+    transform: translateY(-4px) rotate(-5deg);
+
+    box-shadow: 0 6px 15px rgb(45 183 176 / 15%);
+  }
+
+  .research-navigation-tab:hover svg {
+    transform: scale(1.1);
+  }
+}
+
+.research-navigation-tab svg {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.research-navigation-tab:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .research-panel-enter {
+    animation: none;
+  }
+
+  .research-certificate-card,
+  .research-document-icon,
+  .research-navigation-tab svg {
+    transition: none;
+  }
+
+  .research-certificate-card:hover,
+  .research-certificate-card:hover .research-document-icon,
+  .research-navigation-tab:hover svg {
     transform: none;
   }
 }

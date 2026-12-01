@@ -299,7 +299,7 @@ I agree to receive research updates, restock alerts, and offers from Ascend Biol
             <div className="relative flex min-w-0 flex-col justify-center px-5 py-5 sm:px-7 md:px-9 md:py-8 lg:px-11">
               {/* Section Label */}
 
-              <span className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-primary/15 bg-primary/5 px-3 py-1.5 text-[10px] font-bold tracking-wider text-primary-dark uppercase">
+              <span className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-primary/15 bg-primary/2 px-3 py-1.5 text-[10px] font-bold tracking-wider text-primary-dark uppercase">
                 <span className="size-1.5 rounded-full bg-primary" />
                 Research Updates
               </span>
@@ -367,7 +367,7 @@ I agree to receive research updates, restock alerts, and offers from Ascend Biol
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder="Enter your email address"
-                    className="h-11 w-full rounded-xl border border-primary/20 bg-primary/5 pr-4 pl-11 text-base text-dark transition-all duration-300 outline-none placeholder:text-muted/70 focus:border-primary-dark focus:bg-white focus:ring-2 focus:ring-primary/10 md:h-12 md:text-sm"
+                    className="h-11 w-full rounded-xl border border-primary/20 bg-primary/2 pr-4 pl-11 text-base text-dark transition-all duration-300 outline-none placeholder:text-muted/70 focus:border-primary-dark focus:bg-white focus:ring-2 focus:ring-primary/10 md:h-12 md:text-sm"
                   />
                 </div>
 
@@ -416,7 +416,7 @@ I agree to receive research updates, restock alerts, and offers from Ascend Biol
                 {notice && (
                   <div
                     role="status"
-                    className="mt-3 flex items-start gap-2 rounded-xl border border-primary/15 bg-primary/5 p-3 text-[11px] leading-relaxed text-primary-dark"
+                    className="mt-3 flex items-start gap-2 rounded-xl border border-primary/15 bg-primary/2 p-3 text-[11px] leading-relaxed text-primary-dark"
                   >
                     <CheckCircle2 size={16} className="mt-0.5 shrink-0" />
 

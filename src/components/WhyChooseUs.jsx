@@ -52,7 +52,7 @@ function FeatureCard({ feature, index }) {
     <article
       data-aos="fade-up"
       data-aos-delay={(index % 3) * 100}
-      className="group hero-glass relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-primary/15 p-3.5 transition-[border-color,box-shadow,translate] duration-500 ease-out hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_15px_40px_-15px_rgba(45,183,176,0.2)] motion-reduce:hover:translate-y-0 sm:rounded-3xl sm:p-7 lg:p-8"
+      className="group bg-white relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-primary/15 p-3.5 transition-[border-color,box-shadow,translate] duration-500 ease-out hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_15px_40px_-15px_rgba(45,183,176,0.2)] motion-reduce:hover:translate-y-0 sm:rounded-3xl sm:p-7 lg:p-8"
     >
       {/* Running Border */}
       <span
@@ -96,7 +96,7 @@ export default function WhyChooseUs() {
     <section
       id="why"
       aria-labelledby="why-title"
-      className="relative isolate overflow-hidden bg-primary/5 px-4 py-12 sm:px-6 md:py-16 lg:px-8"
+      className="relative isolate overflow-hidden bg-primary/2 px-4 py-12 sm:px-6 md:py-16 lg:px-8"
     >
       <Script
         src="https://cdn.lordicon.com/lordicon.js"

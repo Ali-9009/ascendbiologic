@@ -1,11 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import {
   ArrowUpRight,
-  Check,
-  ChevronDown,
-  Download,
   FileCheck2,
   FileText,
   FlaskConical,
@@ -13,100 +10,166 @@ import {
   Plus,
   Minus,
   ShieldCheck,
+  Fingerprint,
+  CalendarDays,
+  Microscope,
+  Beaker,
+  BookOpen,
 } from "lucide-react";
 
 const tabs = [
-  { id: "record", label: "Product Record" },
-  { id: "storage", label: "Storage & Handling" },
-  { id: "documentation", label: "Documentation" },
+  {
+    id: "record",
+    label: "Product Record",
+    icon: FlaskConical,
+  },
+  {
+    id: "storage",
+    label: "Storage & Handling",
+    icon: Package,
+  },
+  {
+    id: "documentation",
+    label: "Documentation",
+    icon: FileCheck2,
+  },
 ];
+
+/* ==========================================
+   SPECIFICATION ITEM
+========================================== */
 
 function DetailRow({ label, value }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-primary/10 py-4 last:border-b-0">
-      <dt className="shrink-0 font-sans text-[11px] font-semibold tracking-wide text-dark/70 uppercase">
+    <div className="research-spec-item group relative min-w-0 overflow-hidden rounded-xl border border-primary/10 bg-white p-3.5 transition-all duration-300 hover:border-primary/30 hover:bg-accent-light sm:p-4">
+      <dt className="text-[10px] leading-relaxed font-semibold tracking-wide text-muted uppercase">
         {label}
       </dt>
 
-      <dd className="max-w-[65%] text-right font-sans text-[12px] leading-5 font-semibold break-words text-dark">
-        {value || "Not provided"}
+      <dd className="mt-2 text-xs leading-relaxed font-semibold wrap-break-word text-dark sm:text-sm">
+        {value ?? "Not provided"}
       </dd>
+
+      <span
+        aria-hidden="true"
+        className="absolute inset-y-3 left-0 w-[2px] origin-center scale-y-0 rounded-full bg-primary transition-transform duration-300 group-hover:scale-y-100"
+      />
     </div>
   );
 }
 
-function Accordion({ title, children }) {
+/* ==========================================
+   ACCORDION
+========================================== */
+
+function Accordion({ title, icon: Icon, children }) {
   const [open, setOpen] = useState(false);
+  const contentId = useId();
 
   return (
-    <div
-      className={`overflow-hidden rounded-2xl border transition-colors duration-300 ${
+    <article
+      className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
         open
-          ? "border-primary/30 bg-primary/5"
-          : "border-primary/15 bg-white hover:border-primary/40"
+          ? "border-primary/30 bg-accent-light"
+          : "border-primary/10 bg-white hover:border-primary/30"
       }`}
     >
       <button
         type="button"
         aria-expanded={open}
+        aria-controls={contentId}
         onClick={() => setOpen((previous) => !previous)}
-        className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left"
+        className="group flex w-full items-center justify-between gap-3 px-4 py-4 text-left sm:px-5"
       >
-        <span className="font-heading text-[13px] font-semibold text-dark sm:text-[14px]">
-          {title}
+        <span className="flex min-w-0 items-center gap-3">
+          <span
+            className={`flex size-10 shrink-0 items-center justify-center rounded-xl border transition-colors duration-300 ${
+              open
+                ? "border-primary/20 bg-primary/15 text-primary-dark"
+                : "border-primary/10 bg-accent-light text-primary-dark"
+            }`}
+          >
+            <Icon size={19} strokeWidth={1.6} aria-hidden="true" />
+          </span>
+
+          <span className="font-heading text-[13px] font-semibold text-dark sm:text-sm">
+            {title}
+          </span>
         </span>
 
         <span
           className={`flex size-7 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
             open
               ? "rotate-180 bg-primary-dark text-white"
-              : "bg-primary/10 text-primary-dark"
+              : "bg-primary/10 text-primary-dark group-hover:bg-primary/20"
           }`}
         >
-          <ChevronDown size={16} />
+          {open ? <Minus size={15} /> : <Plus size={15} />}
         </span>
       </button>
 
       <div
+        id={contentId}
         inert={!open}
-        className={`grid transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none ${
+        className={`grid transition-[grid-template-rows,opacity] duration-400 ease-out motion-reduce:transition-none ${
           open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
       >
         <div className="min-h-0 overflow-hidden">
-          <div className="border-t border-primary/10 px-5 py-5 font-sans text-[12px] leading-7 text-dark/75">
+          <div className="border-t border-primary/10 px-5 py-5 text-xs leading-[1.9] text-muted sm:text-[13px]">
             {children}
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
+
+/* ==========================================
+   PANEL HEADER
+========================================== */
+
+function PanelHeading({ icon: Icon, title, description }) {
+  return (
+    <header className="mb-6 flex items-start gap-3.5">
+      <span className="research-panel-icon flex size-12 shrink-0 items-center justify-center rounded-2xl border border-primary/15 bg-linear-to-br from-white to-primary/15 text-primary-dark sm:size-14">
+        <Icon size={25} strokeWidth={1.5} aria-hidden="true" />
+      </span>
+
+      <div className="min-w-0">
+        <h3 className="font-heading text-xl font-semibold tracking-tight text-dark sm:text-2xl">
+          {title}
+        </h3>
+
+        <p className="mt-1.5 text-xs leading-relaxed text-muted sm:text-[13px]">
+          {description}
+        </p>
+      </div>
+    </header>
+  );
+}
+
+/* ==========================================
+   TAB CONTENT
+========================================== */
 
 function TabContent({ activeTab, product, specificationRows }) {
   const specifications = Object.fromEntries(
     specificationRows.map((row) => [row.label.toLowerCase(), row.value])
   );
 
+  /* Product Record */
+
   if (activeTab === "record") {
     return (
       <>
-        <div className="mb-5">
-          <div className="border-secondary/20 bg-secondary/10 text-secondary-dark mb-4 flex size-11 items-center justify-center rounded-xl border">
-            <FlaskConical size={21} />
-          </div>
+        <PanelHeading
+          icon={FlaskConical}
+          title="Product Record"
+          description={`Technical information and specifications for ${product.name}.`}
+        />
 
-          <h3 className="font-heading text-primary text-[20px]">
-            Product Record
-          </h3>
-
-          <p className="text-muted mt-3 font-sans text-[13px] leading-7">
-            Product information and specifications for{" "}
-            <span className="text-primary font-semibold">{product.name}</span>.
-          </p>
-        </div>
-
-        <dl className="border-primary/10 border-t">
+        <dl className="grid grid-cols-2 gap-2.5 sm:gap-3">
           <DetailRow label="Product" value={product.name} />
 
           <DetailRow
@@ -122,25 +185,18 @@ function TabContent({ activeTab, product, specificationRows }) {
     );
   }
 
+  /* Storage & Handling */
+
   if (activeTab === "storage") {
     return (
       <>
-        <div className="mb-5">
-          <div className="border-secondary/20 bg-secondary/10 text-secondary-dark mb-4 flex size-11 items-center justify-center rounded-xl border">
-            <Package size={21} />
-          </div>
+        <PanelHeading
+          icon={Package}
+          title="Storage & Handling"
+          description={`Handling information for ${product.name}. Follow product-specific documentation when available.`}
+        />
 
-          <h3 className="font-heading text-primary text-[20px]">
-            Storage & Handling
-          </h3>
-
-          <p className="text-muted mt-3 font-sans text-[13px] leading-7">
-            Handling information for {product.name}. Follow the product-specific
-            documentation when available.
-          </p>
-        </div>
-
-        <dl className="border-primary/10 border-t">
+        <dl className="grid grid-cols-2 gap-2.5 sm:gap-3">
           <DetailRow label="Form" value={specifications.form} />
 
           <DetailRow label="Container" value={specifications.container} />
@@ -159,9 +215,24 @@ function TabContent({ activeTab, product, specificationRows }) {
             }
           />
         </dl>
+
+        <div className="mt-5 flex items-start gap-3 rounded-xl border border-primary/10 bg-primary/5 p-4">
+          <ShieldCheck
+            size={20}
+            strokeWidth={1.6}
+            className="mt-0.5 shrink-0 text-primary-dark"
+          />
+
+          <p className="text-xs leading-relaxed text-muted">
+            Always refer to the supplied product documentation for specific
+            storage and handling requirements.
+          </p>
+        </div>
       </>
     );
   }
+
+  /* Documentation */
 
   const batch =
     product.specifications?.batch || product.batch || "Not provided";
@@ -176,211 +247,301 @@ function TabContent({ activeTab, product, specificationRows }) {
 
   return (
     <>
-      <div className="mb-5">
-        <div className="border-secondary/20 bg-secondary/10 text-secondary-dark mb-4 flex size-11 items-center justify-center rounded-xl border">
-          <FileCheck2 size={21} />
-        </div>
+      <PanelHeading
+        icon={FileCheck2}
+        title="Documentation"
+        description={`Available analytical information for ${product.name}.`}
+      />
 
-        <h3 className="font-heading text-primary text-[20px]">Documentation</h3>
-
-        <p className="text-muted mt-3 font-sans text-[13px] leading-7">
-          Available documentation for{" "}
-          <span className="text-primary font-semibold">{product.name}</span>{" "}
-          appears in the certificate archive. Only provided information is
-          displayed.
-        </p>
-      </div>
-
-      <dl className="border-primary/10 border-t">
+      <dl className="grid grid-cols-2 gap-2.5 sm:gap-3">
         <DetailRow label="Batch" value={batch} />
-
         <DetailRow label="Lot" value={lot} />
-
         <DetailRow label="Method" value={method} />
-
         <DetailRow label="Laboratory" value={laboratory} />
       </dl>
+
+      <div className="mt-5 flex items-start gap-3 rounded-xl border border-primary/10 bg-primary/5 p-4">
+        <FileCheck2
+          size={19}
+          strokeWidth={1.6}
+          className="mt-0.5 shrink-0 text-primary-dark"
+        />
+
+        <p className="text-xs leading-relaxed text-muted">
+          Refer to the certificate archive for available analytical
+          documentation. Missing values are not verified results.
+        </p>
+      </div>
     </>
   );
 }
 
+/* ==========================================
+   CERTIFICATE INFORMATION
+========================================== */
+
+function CertificateDetail({ icon: Icon, label, value }) {
+  return (
+    <div className="flex min-w-0 items-start gap-2.5">
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-primary/10 bg-primary/5 text-primary-dark">
+        <Icon size={15} strokeWidth={1.6} aria-hidden="true" />
+      </span>
+
+      <div className="min-w-0">
+        <dt className="text-[10px] font-medium text-muted">{label}</dt>
+
+        <dd className="mt-1 text-xs font-semibold wrap-break-word text-dark">
+          {value}
+        </dd>
+      </div>
+    </div>
+  );
+}
+
+/* ==========================================
+   CERTIFICATE CARD
+========================================== */
+
+function CertificateCard({ certificate, index }) {
+  return (
+    <article className="research-certificate-card group relative isolate overflow-hidden rounded-2xl border border-primary/15 bg-white p-4 sm:p-5">
+      {/* Top Accent */}
+
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-6 top-0 h-[2px] rounded-full bg-linear-to-r from-transparent via-primary/70 to-transparent"
+      />
+
+      {/* Certificate Header */}
+
+      <header className="flex items-start justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          {/* Document Illustration */}
+
+          <span
+            aria-hidden="true"
+            className="research-document-icon relative flex h-16 w-12 shrink-0 flex-col items-center justify-center gap-1.5 rounded-lg border border-primary/20 bg-linear-to-br from-white to-accent shadow-sm sm:h-[72px] sm:w-[54px]"
+          >
+            <FileCheck2
+              size={25}
+              strokeWidth={1.4}
+              className="text-primary-dark"
+            />
+
+            <span className="h-px w-6 bg-primary/30" />
+            <span className="h-px w-4 bg-primary/20" />
+
+            <span className="absolute -right-1 -bottom-1 rounded-md border border-white bg-primary-dark px-1.5 py-1 text-[8px] font-bold text-white">
+              PDF
+            </span>
+          </span>
+
+          <div className="min-w-0">
+            <p className="text-[10px] font-semibold tracking-widest text-primary-dark uppercase">
+              {certificate.isFallback
+                ? "Reference Document"
+                : `Certificate ${String(index + 1).padStart(2, "0")}`}
+            </p>
+
+            <h3 className="font-heading mt-1.5 text-base leading-tight font-semibold wrap-break-word text-dark sm:text-lg">
+              {certificate.lot}
+            </h3>
+
+            <p className="mt-1.5 text-[11px] text-muted">
+              Certificate of Analysis
+            </p>
+          </div>
+        </div>
+
+        <span className="shrink-0 rounded-full border border-primary/15 bg-primary/5 px-2.5 py-1 text-[9px] font-semibold text-primary-dark">
+          PDF
+        </span>
+      </header>
+
+      {/* Analytical Information */}
+
+      <dl className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 rounded-xl border border-primary/10 bg-accent-light/60 p-3.5">
+        <CertificateDetail
+          icon={Fingerprint}
+          label="Lot / Batch"
+          value={certificate.lot}
+        />
+
+        <CertificateDetail
+          icon={CalendarDays}
+          label="Analysis Date"
+          value={certificate.date}
+        />
+
+        <CertificateDetail
+          icon={Beaker}
+          label="Purity"
+          value={certificate.purity}
+        />
+
+        <CertificateDetail
+          icon={Microscope}
+          label="Laboratory"
+          value={certificate.laboratory}
+        />
+      </dl>
+
+      {/* Certificate Action */}
+
+      <div className="mt-4 flex items-center justify-between gap-3">
+        <span className="flex min-w-0 items-center gap-1.5 text-[10px] font-medium text-muted sm:text-[11px]">
+          <FileText
+            size={14}
+            strokeWidth={1.6}
+            className="shrink-0 text-primary-dark"
+          />
+          PDF Document
+        </span>
+
+        <a
+          href={certificate.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View certificate: ${certificate.lot} (opens in a new tab)`}
+          className="btn-primary h-9 gap-2 px-4 text-[11px] sm:h-10 sm:px-5"
+        >
+          View Certificate
+          <ArrowUpRight size={14} strokeWidth={1.8} />
+        </a>
+      </div>
+
+      {certificate.isFallback && (
+        <p className="mt-3 text-[10px] leading-relaxed text-muted">
+          Reference file. Product and batch association has not been established
+          by this record.
+        </p>
+      )}
+    </article>
+  );
+}
+
+/* ==========================================
+   CERTIFICATE ARCHIVE
+========================================== */
+
 function CertificateArchive({ product, certificatePdf }) {
+  const archiveId = useId();
+
   const certificateUrl = product.coa || certificatePdf;
 
-  const certificates =
-    Array.isArray(product.certificates) && product.certificates.length
-      ? product.certificates
-          .filter((certificate) => certificate?.url || certificate?.href)
-          .map((certificate, index) => ({
-            id: certificate.id || index,
-            lot: certificate.lot || "Not specified",
-            date: certificate.date || "—",
-            purity:
-              certificate.purity != null ? String(certificate.purity) : "—",
-            laboratory: certificate.laboratory || "—",
-            url: certificate.url || certificate.href,
-          }))
-      : certificateUrl
-        ? [
-            {
-              id: "default",
-              lot:
-                product.specifications?.lot ||
-                product.lot ||
-                "Product Certificate",
-              date: "—",
-              purity: "—",
-              laboratory:
-                product.specifications?.laboratory || product.laboratory || "—",
-              url: certificateUrl,
-            },
-          ]
-        : [];
+  const providedCertificates = Array.isArray(product.certificates)
+    ? product.certificates
+        .filter((certificate) => certificate?.url || certificate?.href)
+        .map((certificate, index) => ({
+          id: certificate.id ?? index,
+          lot: certificate.lot || "Not specified",
+          date: certificate.date || "Not provided",
+          purity:
+            certificate.purity != null
+              ? String(certificate.purity)
+              : "Not provided",
+          laboratory: certificate.laboratory || "Not provided",
+          url: certificate.url || certificate.href,
+          isFallback: false,
+        }))
+    : [];
+
+  const certificates = providedCertificates.length
+    ? providedCertificates
+    : certificateUrl
+      ? [
+          {
+            id: "default",
+            lot:
+              product.specifications?.lot ||
+              product.lot ||
+              "Product Certificate",
+            date: "Not provided",
+            purity: "Not provided",
+            laboratory:
+              product.specifications?.laboratory ||
+              product.laboratory ||
+              "Not provided",
+            url: certificateUrl,
+            isFallback: !product.coa,
+          },
+        ]
+      : [];
 
   return (
     <section
-      aria-labelledby="certificate-archive-title"
-      className="border-primary/10 min-w-0 overflow-hidden rounded-[22px] border bg-[linear-gradient(145deg,#FFFFFF_0%,#F7F9FD_100%)]"
+      aria-labelledby={archiveId}
+      className="relative isolate min-w-0 overflow-hidden rounded-[26px] border border-primary/15 bg-linear-to-br from-white via-white to-accent-light"
     >
-      <header className="flex flex-wrap items-start justify-between gap-4 px-5 pt-6 pb-5 sm:px-6">
-        <div>
-          <p className="text-secondary-dark font-sans text-[10px] font-bold tracking-[0.16em] uppercase">
+      {/* Archive Header */}
+
+      <header className="relative overflow-hidden border-b border-primary/10 bg-linear-to-br from-white to-primary/5 p-5 sm:p-7">
+        {/* Decorative Rings */}
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-20 size-64 rounded-full border border-primary/10"
+        />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-12 -right-12 size-48 rounded-full border border-primary/10"
+        />
+
+        <div className="relative">
+          <p className="text-[10px] font-semibold tracking-[0.15em] text-primary-dark uppercase">
             Certificate Archive
           </p>
 
           <h2
-            id="certificate-archive-title"
-            className="font-heading text-primary mt-2 text-[19px] leading-tight sm:text-[22px]"
+            id={archiveId}
+            className="font-heading mt-2 text-[clamp(1.5rem,3vw,2rem)] leading-tight font-semibold tracking-[-0.04em] text-dark"
           >
             Certificates of Analysis
           </h2>
 
-          <p className="text-muted mt-2 font-sans text-[12px]">
-            {product.name}
-          </p>
+          <p className="mt-2 text-sm text-muted">{product.name}</p>
         </div>
-
-        <span className="bg-primary-dark text-accent-light inline-flex shrink-0 items-center rounded-full px-3 py-2 font-sans text-[10px] font-bold">
-          {certificates.length} FILED
-        </span>
       </header>
 
-      <div className="px-3 pb-4 sm:px-5 sm:pb-5">
-        <div className="border-primary/10 overflow-hidden rounded-[15px] border bg-white">
-          <div className="w-full overflow-x-auto">
-            <table className="w-full min-w-[540px] border-collapse text-left">
-              <thead>
-                <tr className="bg-primary-soft">
-                  <th className="text-primary px-4 py-4 font-sans text-[10px] font-bold tracking-[0.1em] uppercase">
-                    Lot
-                  </th>
+      {/* Certificates */}
 
-                  <th className="text-primary px-3 py-4 font-sans text-[10px] font-bold tracking-[0.1em] uppercase">
-                    Assayed
-                  </th>
+      <div className="space-y-3 p-4 sm:space-y-4 sm:p-5">
+        {certificates.length > 0 ? (
+          certificates.map((certificate, index) => (
+            <CertificateCard
+              key={certificate.id}
+              certificate={certificate}
+              index={index}
+            />
+          ))
+        ) : (
+          <div className="rounded-2xl border border-dashed border-primary/25 bg-white px-5 py-12 text-center">
+            <span className="mx-auto flex size-14 items-center justify-center rounded-2xl border border-primary/15 bg-accent-light text-primary-dark">
+              <FileText size={26} strokeWidth={1.4} />
+            </span>
 
-                  <th className="text-primary px-3 py-4 font-sans text-[10px] font-bold tracking-[0.1em] uppercase">
-                    Purity
-                  </th>
+            <h3 className="font-heading mt-4 text-base font-semibold text-dark">
+              No Documents Available
+            </h3>
 
-                  <th className="text-primary px-3 py-4 font-sans text-[10px] font-bold tracking-[0.1em] uppercase">
-                    Laboratory
-                  </th>
-
-                  <th className="text-primary px-4 py-4 text-right font-sans text-[10px] font-bold tracking-[0.1em] uppercase">
-                    File
-                  </th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {certificates.length ? (
-                  certificates.map((certificate) => (
-                    <tr
-                      key={certificate.id}
-                      className="border-primary/10 border-t transition-colors duration-200 hover:bg-[#FAFBFE]"
-                    >
-                      <td className="px-4 py-4">
-                        <span className="text-primary font-sans text-[12px] font-semibold">
-                          {certificate.lot}
-                        </span>
-                      </td>
-
-                      <td className="text-muted px-3 py-4 font-sans text-[11px]">
-                        {certificate.date}
-                      </td>
-
-                      <td className="text-secondary-dark px-3 py-4 font-sans text-[11px] font-bold">
-                        {certificate.purity}
-                      </td>
-
-                      <td className="text-muted px-3 py-4 font-sans text-[11px]">
-                        {certificate.laboratory}
-                      </td>
-
-                      <td className="px-4 py-3 text-right">
-                        <a
-                          href={certificate.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-primary h-8 gap-1.5 px-4 text-[11px] sm:h-8 sm:px-4"
-                        >
-                          View
-                          <ArrowUpRight size={14} />
-                        </a>
-                      </td>
-                    </tr>
-                  ))
-                ) : (
-                  <tr>
-                    <td colSpan={5} className="px-5 py-12 text-center">
-                      <FileText
-                        size={27}
-                        className="text-secondary-dark mx-auto"
-                      />
-
-                      <p className="text-muted mt-3 font-sans text-[12px]">
-                        No certificate files are currently provided.
-                      </p>
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
+            <p className="mx-auto mt-2 max-w-xs text-xs leading-relaxed text-muted">
+              No certificate files are currently provided for this product.
+            </p>
           </div>
-        </div>
-
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 px-1">
-          <p className="text-muted font-sans text-[11px] leading-5">
-            {certificates.length === 1
-              ? "1 available certificate record."
-              : `${certificates.length} available certificate records.`}
-          </p>
-
-          {certificates.length > 0 && (
-            <a
-              href={certificates[0].url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group text-secondary-dark hover:text-primary inline-flex items-center gap-2 font-sans text-[11px] font-bold transition-colors"
-            >
-              View Certificate
-              <ArrowUpRight
-                size={15}
-                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </a>
-          )}
-        </div>
+        )}
       </div>
 
-      <footer className="border-primary/10 flex items-start gap-3 border-t bg-white/70 px-5 py-4 sm:px-6">
+      {/* Archive Footer */}
+
+      <footer className="flex items-start gap-3 border-t border-primary/10 bg-white/70 px-5 py-4 sm:px-6">
         <ShieldCheck
-          size={18}
-          className="text-secondary-dark mt-0.5 shrink-0"
+          size={20}
+          strokeWidth={1.6}
+          className="mt-0.5 shrink-0 text-primary-dark"
         />
 
-        <p className="text-muted font-sans text-xs leading-6">
+        <p className="text-[11px] leading-relaxed text-muted sm:text-xs">
           Review each certificate for its specific analytical information.
           Missing values are not presented as verified results.
         </p>
@@ -389,71 +550,161 @@ function CertificateArchive({ product, certificatePdf }) {
   );
 }
 
+/* ==========================================
+   MAIN RESEARCH SECTION
+========================================== */
+
 export default function ProductResearchSection({
   product,
   specificationRows = [],
   certificatePdf,
 }) {
-  const [activeTab, setActiveTab] = useState("documentation");
+  const [activeTab, setActiveTab] = useState("record");
+  const researchId = useId();
+
+  const handleTabKeyDown = (event, index) => {
+    let nextIndex;
+
+    switch (event.key) {
+      case "ArrowRight":
+        nextIndex = (index + 1) % tabs.length;
+        break;
+
+      case "ArrowLeft":
+        nextIndex = (index - 1 + tabs.length) % tabs.length;
+        break;
+
+      case "Home":
+        nextIndex = 0;
+        break;
+
+      case "End":
+        nextIndex = tabs.length - 1;
+        break;
+
+      default:
+        return;
+    }
+
+    event.preventDefault();
+
+    const nextTab = tabs[nextIndex];
+
+    setActiveTab(nextTab.id);
+
+    document.getElementById(`${researchId}-tab-${nextTab.id}`)?.focus();
+  };
 
   return (
     <section
       aria-label={`${product.name} research and documentation`}
-      className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8"
+      className="grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-7"
     >
+      {/* =====================================
+          LEFT — PRODUCT INFORMATION
+      ===================================== */}
+
       <div className="min-w-0">
+        {/* Premium Tab Navigation */}
+
         <div
           role="tablist"
           aria-label="Product information"
-          className="mb-5 flex flex-nowrap items-center gap-1.5 overflow-x-auto sm:flex-wrap sm:gap-2"
+          className="grid grid-cols-3 gap-1.5 rounded-2xl border border-primary/10 bg-accent-light p-1.5 sm:gap-2 sm:p-2"
         >
-          {tabs.map((tab) => {
-            const selected = activeTab === tab.id;
+          {tabs.map(({ id, label, icon: Icon }, index) => {
+            const selected = activeTab === id;
 
             return (
               <button
-                key={tab.id}
+                key={id}
                 type="button"
                 role="tab"
-                id={`research-tab-${tab.id}`}
+                id={`${researchId}-tab-${id}`}
                 aria-selected={selected}
-                aria-controls={`research-panel-${tab.id}`}
-                onClick={() => setActiveTab(tab.id)}
-                className={`h-10 shrink-0 rounded-full px-3 font-sans text-[11px] font-semibold whitespace-nowrap transition-all duration-300 sm:h-11 sm:px-4 sm:text-sm ${
+                aria-controls={`${researchId}-panel-${id}`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActiveTab(id)}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
+                className={`research-navigation-tab group relative flex min-w-0 md:flex-row flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border px-1.5 py-3.5 text-center transition-all duration-300 sm:px-3 sm:py-4 ${
                   selected
-                    ? "btn-primary"
-                    : "border border-primary/15 bg-white text-dark hover:border-primary/40 hover:bg-primary/5"
+                    ? "border-primary/25 bg-white shadow-[0_4px_14px_rgba(45,183,176,0.12)]"
+                    : "border-transparent bg-transparent hover:bg-white/70"
                 }`}
               >
-                {tab.label}
+                {/* Icon */}
+
+                <span
+                  className={`flex size-9 items-center justify-center rounded-xl transition-all duration-300 sm:size-10 ${
+                    selected
+                      ? "bg-primary-dark text-white shadow-[0_4px_10px_rgba(16,108,106,0.15)]"
+                      : "bg-primary/10 text-primary-dark group-hover:bg-primary/15"
+                  }`}
+                >
+                  <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
+                </span>
+
+                {/* Label */}
+
+                <span
+                  className={`text-[10px] leading-tight font-semibold sm:text-xs ${
+                    selected ? "text-dark" : "text-muted"
+                  }`}
+                >
+                  {label}
+                </span>
+
+                {/* Active Indicator */}
+
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-5 bottom-0 h-[2px] rounded-full bg-primary transition-all duration-300 ${
+                    selected ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
+                  }`}
+                />
               </button>
             );
           })}
         </div>
 
-        <div
-          id={`research-panel-${activeTab}`}
-          role="tabpanel"
-          aria-labelledby={`research-tab-${activeTab}`}
-          tabIndex={0}
-          className="border-primary/10 min-w-0 rounded-[20px] border bg-white p-5 sm:p-7"
-        >
-          <TabContent
-            activeTab={activeTab}
-            product={product}
-            specificationRows={specificationRows}
-          />
+        {/* Tab Panels */}
+
+        <div className="mt-4 min-w-0 rounded-[24px] border border-primary/15 bg-linear-to-br from-white to-accent-light/70 p-4 sm:p-6">
+          {tabs.map((tab) => (
+            <div
+              key={tab.id}
+              id={`${researchId}-panel-${tab.id}`}
+              role="tabpanel"
+              aria-labelledby={`${researchId}-tab-${tab.id}`}
+              tabIndex={0}
+              hidden={activeTab !== tab.id}
+            >
+              {activeTab === tab.id && (
+                <div key={activeTab} className="research-panel-enter">
+                  <TabContent
+                    activeTab={activeTab}
+                    product={product}
+                    specificationRows={specificationRows}
+                  />
+                </div>
+              )}
+            </div>
+          ))}
         </div>
 
-        <div className="mt-4 space-y-3">
-          <Accordion title="Research Summary">
+        {/* =====================================
+            RESEARCH ACCORDIONS
+        ===================================== */}
+
+        <div className="mt-5 space-y-2.5">
+          <Accordion title="Research Summary" icon={BookOpen}>
             <p>
               {product.description ||
                 `${product.name} is provided for appropriate scientific and laboratory research.`}
             </p>
           </Accordion>
 
-          <Accordion title="Handling & Reconstitution">
+          <Accordion title="Handling & Reconstitution" icon={Beaker}>
             <p>
               Follow the handling instructions supplied with the product, where
               available.
@@ -465,28 +716,23 @@ export default function ProductResearchSection({
             </p>
           </Accordion>
 
-          <Accordion title="Research Use & Safety">
-            <div className="flex items-start gap-3">
-              <ShieldCheck
-                size={19}
-                className="text-secondary-dark mt-1 shrink-0"
-              />
+          <Accordion title="Research Use & Safety" icon={ShieldCheck}>
+            <p>
+              This product is intended exclusively for appropriate laboratory
+              and in-vitro research.
+            </p>
 
-              <div>
-                <p>
-                  This product is intended exclusively for appropriate
-                  laboratory and in-vitro research.
-                </p>
-
-                <p className="mt-3">
-                  Not intended for human consumption, clinical administration,
-                  veterinary use, or diagnostic or therapeutic purposes.
-                </p>
-              </div>
-            </div>
+            <p className="mt-3">
+              Not intended for human consumption, clinical administration,
+              veterinary use, or diagnostic or therapeutic purposes.
+            </p>
           </Accordion>
         </div>
       </div>
+
+      {/* =====================================
+          RIGHT — CERTIFICATE ARCHIVE
+      ===================================== */}
 
       <CertificateArchive product={product} certificatePdf={certificatePdf} />
     </section>

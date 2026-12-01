@@ -17,7 +17,6 @@ import {
 } from "@/data/product-detail-config";
 
 import { useCart } from "@/context/CartContext";
-import CardSlider from "./CardSlider";
 import ProductResearchSection from "./ProductResearchSection";
 import BestSeller from "./BestSeller";
 import Link from "next/link";
@@ -128,7 +127,7 @@ function Strengths({ variants, index, setIndex }) {
               disabled={soldOut}
               aria-pressed={selected}
               onClick={() => setIndex(i)}
-              className={`inline-flex items-center justify-center rounded-lg border px-3 py-2 text-[12px] font-semibold transition-all duration-300 ${
+              className={`inline-flex items-center justify-center rounded-full border px-3 py-2 text-[12px] font-semibold transition-all duration-300 ${
                 selected
                   ? "border-primary bg-primary text-white"
                   : "hover:border-primary hover:text-primary border-[#E8DCEA] bg-white text-[#514653]"
@@ -192,11 +191,11 @@ function Packs({ product, price, selectedPack, setSelectedPack, stock }) {
               type="button"
               disabled={unavailable}
               aria-pressed={selected}
-              onClick={() => setSelectedPack(selected ? null : pack.quantity)}
-              className={`group relative flex min-w-0 flex-col items-center rounded-2xl border px-3 pt-5 pb-4 text-center transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-40 ${
+              onClick={() => setSelectedPack(pack.quantity)}
+              className={`group relative flex min-w-0 flex-col items-center rounded-2xl border px-2 pt-5 pb-4 text-center transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-40 ${
                 selected
                   ? "border-primary bg-primary/10 ring-1 ring-primary shadow-sm"
-                  : "border-primary/15 bg-white enabled:hover:-translate-y-0.5 enabled:hover:border-primary/50 enabled:hover:bg-primary/5"
+                  : "border-primary/15 bg-white enabled:hover:-translate-y-0.5 enabled:hover:border-primary/50 enabled:hover:bg-primary/2"
               }`}
             >
               {/* Savings Badge */}
@@ -207,7 +206,9 @@ function Packs({ product, price, selectedPack, setSelectedPack, stock }) {
                     : "border border-primary/20 bg-white text-primary-dark"
                 }`}
               >
-                SAVE {pack.discountPercent}%
+                {pack.discountPercent > 0
+                  ? `SAVE ${pack.discountPercent}%`
+                  : "STANDARD"}
               </span>
 
               {/* Product Vials */}
@@ -240,9 +241,14 @@ function Packs({ product, price, selectedPack, setSelectedPack, stock }) {
                 {pack.label}
               </span>
 
-              {/* Discount */}
-              <span className="mt-2 rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold text-primary-dark sm:text-xs">
-                {pack.discountPercent}% OFF
+              <span
+                className={`mt-2 rounded-full px-3 py-1 text-[11px] font-bold transition-colors duration-300 sm:text-xs ${
+                  selected ? "bg-white " : "bg-primary/10 text-primary-dark"
+                }`}
+              >
+                {pack.discountPercent > 0
+                  ? `${pack.discountPercent}% OFF`
+                  : "Regular Price"}
               </span>
 
               {/* Unit Price */}
@@ -262,7 +268,7 @@ function Packs({ product, price, selectedPack, setSelectedPack, stock }) {
 
 function Quantity({ value, onChange, max = 99 }) {
   return (
-    <div className="flex h-10 w-[100px] shrink-0 items-center justify-between rounded-full border border-primary/20 bg-primary/5 px-1 sm:h-13 sm:w-[112px]">
+    <div className="flex h-10 w-[100px] shrink-0 items-center justify-between rounded-full border border-primary/20 bg-primary/2 px-1 sm:h-13 sm:w-[112px]">
       <button
         type="button"
         aria-label="Decrease quantity"
@@ -294,7 +300,7 @@ export default function ProductDetails({ product }) {
   const variants = product.variants || [];
 
   const [variantIndex, setVariantIndex] = useState(product.defaultVariant ?? 0);
-  const [selectedPack, setSelectedPack] = useState(null);
+  const [selectedPack, setSelectedPack] = useState(1);
   const [quantity, setQuantity] = useState(1);
   const [cartMessage, setCartMessage] = useState("");
 
@@ -334,7 +340,7 @@ export default function ProductDetails({ product }) {
 
   useEffect(() => {
     setVariantIndex(product.defaultVariant ?? 0);
-    setSelectedPack(null);
+    setSelectedPack(1);
     setQuantity(1);
     setCartMessage("");
   }, [product.slug, product.defaultVariant]);
@@ -480,12 +486,12 @@ export default function ProductDetails({ product }) {
 
             <div className="min-w-0">
               <header>
-                <h1 className="font-heading text-primary text-[clamp(28px,3.2vw,45px)] leading-[1.12] font-semibold tracking-[-0.025em]">
+                <h1 className="font-heading text-secondary text-[clamp(28px,3.2vw,45px)] leading-[1.12] font-semibold tracking-[-0.025em]">
                   {product.name}
                 </h1>
 
                 <div className="mt-4 flex flex-wrap items-end gap-3">
-                  <p className="font-heading text-primary text-[clamp(20px,2vw,28px)] leading-none font-semibold">
+                  <p className="font-heading text-secondary text-[clamp(20px,2vw,28px)] leading-none font-semibold">
                     {hasPrice ? money(totalPrice) : "Unavailable"}
                   </p>
                 </div>
@@ -571,7 +577,7 @@ export default function ProductDetails({ product }) {
                 />
               </div>
 
-              <div className="relative isolate mt-6 overflow-hidden rounded-2xl border border-primary/15 bg-primary/5 p-3.5 sm:p-5">
+              <div className="relative isolate mt-6 overflow-hidden rounded-2xl border border-primary/15 bg-primary/2 p-3.5 sm:p-5">
                 {/* Decorative Curved Pattern */}
                 <div
                   aria-hidden="true"

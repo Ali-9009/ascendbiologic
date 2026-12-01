@@ -130,16 +130,6 @@ function JourneyLines({ mobile = false }) {
 function JourneyCheckpoint({ step }) {
   return (
     <div className="group relative flex shrink-0 items-center justify-center">
-      {/* Outer Rotating Circle */}
-      <div
-        aria-hidden="true"
-        className="absolute -inset-3 rounded-full border border-dashed border-primary/30 motion-safe:animate-[spin_22s_linear_infinite]"
-      >
-        <span className="absolute top-0 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary" />
-
-        <span className="absolute right-0 bottom-1/4 size-1.5 rounded-full bg-primary-dark" />
-      </div>
-
       {/* Secondary Orbit */}
       <div
         aria-hidden="true"
@@ -147,7 +137,7 @@ function JourneyCheckpoint({ step }) {
       />
 
       {/* Main Glass Circle */}
-      <div className="hero-glass relative isolate flex size-22 items-center justify-center overflow-hidden rounded-full border border-primary/20 shadow-sm transition-transform duration-500 group-hover:scale-105 sm:size-28 lg:size-32 xl:size-36">
+      <div className="bg-white relative isolate flex size-22 items-center justify-center overflow-hidden rounded-full border border-primary/20 shadow-sm transition-transform duration-500 group-hover:scale-105 sm:size-28 lg:size-32 xl:size-36">
         {/* Animated Border */}
         <span
           aria-hidden="true"
@@ -171,11 +161,6 @@ function JourneyCheckpoint({ step }) {
           {step.number}
         </span>
       </div>
-
-      {/* Step Number */}
-      <span className="font-heading absolute -top-2 -right-2 z-20 flex size-7 items-center justify-center rounded-full border-2 border-white bg-linear-to-br from-primary-dark to-primary text-[10px] font-bold text-white sm:size-8 sm:text-xs">
-        {step.number}
-      </span>
     </div>
   );
 }
@@ -204,7 +189,7 @@ function StepContent({ step }) {
 
 function DesktopJourney({ stageRef }) {
   return (
-  <div ref={stageRef} className="relative hidden h-[380px] lg:block">
+    <div ref={stageRef} className="relative hidden h-[380px] lg:block">
       <JourneyLines />
 
       <ol className="absolute inset-0">
@@ -396,7 +381,7 @@ export default function HowItWork() {
       ref={sectionRef}
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="relative isolate bg-primary/5 w-full overflow-hidden px-4 py-12 sm:px-6 md:py-16 lg:px-8"
+      className="relative isolate bg-primary/2 w-full overflow-hidden px-4 py-12 sm:px-6 md:py-16 lg:px-8"
     >
       <div className="relative mx-auto w-full max-w-7xl">
         {/* =====================================

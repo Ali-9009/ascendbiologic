@@ -5,34 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  ArrowUpRight,
-  ShieldCheck,
-  FlaskConical,
-  FileCheck2,
-  Truck,
-  Check,
-} from "lucide-react";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const highlights = [
-  {
-    icon: FlaskConical,
-    title: "Research Grade",
-    description: "Laboratory Use Only",
-  },
-  {
-    icon: FileCheck2,
-    title: "Batch COAs",
-    description: "Documentation",
-  },
-  {
-    icon: Truck,
-    title: "US Shipping",
-    description: "Nationwide Delivery",
-  },
-];
 
 export default function Hero() {
   const heroRef = useRef(null);
@@ -164,8 +139,15 @@ export default function Hero() {
     <section
       ref={heroRef}
       aria-labelledby="hero-heading"
-      className="hero-glass relative isolate flex min-h-[calc(100svh-120px)] overflow-hidden lg:min-h-[calc(100svh-128px)]"
+      className="relative isolate flex min-h-[calc(100svh-120px)] overflow-hidden bg-white lg:min-h-[calc(100svh-128px)]"
     >
+      {/* Ambient Mesh Background */}
+      <div
+        aria-hidden="true"
+        className="hero-ambient-bg pointer-events-none absolute inset-0 -z-10"
+      />
+
+      {/* Existing Hero Content */}
       <div className="relative z-10 mx-auto grid w-full max-w-350 flex-1 grid-cols-1 items-center gap-5 px-5 pt-10 pb-0 sm:px-8 sm:pt-12 lg:grid-cols-[1fr_1.05fr] lg:gap-6 lg:px-10 lg:py-8 xl:px-12">
         {/* LEFT — HERO CONTENT */}
         <header className="relative z-30 mx-auto w-full max-w-[680px] text-center lg:mx-0 lg:text-left">
@@ -244,38 +226,6 @@ export default function Hero() {
               </Link>
             </div>
           </div>
-
-          {/* Research Highlights */}
-
-          <ul className="mx-auto mt-8 hidden max-w-[650px] grid-cols-3 gap-5 lg:mx-0 lg:mt-10 lg:grid xl:gap-7">
-            {highlights.map(({ icon: Icon, title, description }) => (
-              <li
-                key={title}
-                className="hero-reveal-highlight group flex min-w-0 items-center gap-3"
-              >
-                {/* Premium Glass Icon */}
-                <span className="relative flex size-12 shrink-0 items-center justify-center rounded-2xl border border-primary/20 bg-linear-to-br from-white via-accent-light to-primary/15 text-primary-dark shadow-[inset_0_2px_3px_rgba(255,255,255,0.9),0_5px_15px_rgba(45,183,176,0.08)] transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:rotate-[-6deg] group-hover:border-primary/40 group-hover:shadow-[0_8px_25px_rgba(45,183,176,0.2)] xl:size-13">
-                  <Icon
-                    size={23}
-                    strokeWidth={1.6}
-                    aria-hidden="true"
-                    className="transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6"
-                  />
-                </span>
-
-                {/* Highlight Content */}
-                <div className="min-w-0">
-                  <p className="font-heading text-[13px] leading-tight font-semibold tracking-tight text-dark transition-colors duration-300 group-hover:text-primary-dark xl:text-[15px]">
-                    {title}
-                  </p>
-
-                  <p className="mt-1.5 text-[11px] leading-relaxed text-muted xl:text-xs">
-                    {description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
         </header>
 
         {/* RIGHT — PRODUCT SHOWCASE */}

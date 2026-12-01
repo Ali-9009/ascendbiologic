@@ -47,7 +47,7 @@ function ShowcaseCard({ product }) {
       <Link
         href={productUrl}
         aria-label={`View ${product.name}`}
-        className="relative block overflow-hidden rounded-3xl border border-primary/5 bg-primary/5 transition-colors duration-500 hover:bg-primary/10"
+        className="relative block overflow-hidden rounded-3xl border border-primary/5 bg-primary/2 transition-colors duration-500 hover:bg-primary/10"
       >
         <figure className="relative aspect-[1/1.12] overflow-hidden rounded-[16px] bg-linear-to-b from-accent via-white to-accent-light sm:rounded-[20px]">
           {product.image ? (

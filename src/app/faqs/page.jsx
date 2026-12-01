@@ -100,7 +100,7 @@ const groups = [
 
 function FAQItem({ question, answer }) {
   return (
-    <details className="group/faq overflow-hidden rounded-2xl border border-primary/15 bg-white transition-colors duration-300 hover:border-primary/30 open:border-primary/30 open:bg-primary/5">
+    <details className="group/faq overflow-hidden rounded-2xl border border-primary/15 bg-white transition-colors duration-300 hover:border-primary/30 open:border-primary/30 open:bg-primary/2">
       <summary className="flex min-h-15 cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 text-left marker:content-none sm:px-5 [&::-webkit-details-marker]:hidden">
         <span className="text-sm leading-relaxed font-semibold text-dark transition-colors duration-300 group-open/faq:text-primary-dark sm:text-[15px]">
           {question}
@@ -109,7 +109,7 @@ function FAQItem({ question, answer }) {
         {/* Expand Button */}
         <span
           aria-hidden="true"
-          className="flex size-8 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-primary/5 text-primary-dark transition-all duration-300 group-open/faq:border-primary/30 group-open/faq:bg-primary/15"
+          className="flex size-8 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-primary/2 text-primary-dark transition-all duration-300 group-open/faq:border-primary/30 group-open/faq:bg-primary/15"
         >
           <Plus
             size={17}
@@ -159,7 +159,7 @@ export default function FAQsPage() {
               <a
                 key={id}
                 href={`#${id}`}
-                className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/5 px-3 py-2.5 text-[11px] font-semibold text-primary-dark transition-all duration-300 hover:border-primary/40 hover:bg-primary/10 sm:px-5 sm:text-xs"
+                className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/2 px-3 py-2.5 text-[11px] font-semibold text-primary-dark transition-all duration-300 hover:border-primary/40 hover:bg-primary/10 sm:px-5 sm:text-xs"
               >
                 <Icon size={15} strokeWidth={1.7} />
                 {title}

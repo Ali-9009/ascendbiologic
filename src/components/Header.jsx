@@ -89,7 +89,7 @@ function AnnouncementBar() {
               {index !== discounts.length - 1 && (
                 <span
                   aria-hidden="true"
-                  className="size-1 rounded-full bg-primary/50"
+                  className="size-1 rounded-full bg-primary/20"
                 />
               )}
             </div>

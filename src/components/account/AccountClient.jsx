@@ -863,6 +863,10 @@ export default function AccountClient({ section = "dashboard" }) {
   return (
     <main className="min-h-screen bg-white">
       <header className="hero-glass relative isolate overflow-hidden border-b border-primary/10 px-5 py-9 sm:px-8 sm:py-12 lg:py-14">
+        <div
+          aria-hidden="true"
+          className="hero-ambient-bg pointer-events-none absolute inset-0 -z-10"
+        />
         <div className="mx-auto max-w-7xl text-center">
           <h1 className="font-heading mt-4 text-[clamp(2rem,4.5vw,3.25rem)] leading-tight font-semibold tracking-[-0.045em] text-dark">
             {user && section !== "dashboard" ? (
@@ -939,7 +943,7 @@ export default function AccountClient({ section = "dashboard" }) {
                       className={`flex min-w-0 items-center gap-2.5 rounded-xl border px-3 py-3 text-xs font-semibold transition-all duration-300 sm:text-sm ${
                         selected
                           ? "border-primary/25 bg-primary/10 text-primary-dark"
-                          : "border-transparent text-dark/75 hover:bg-primary/5 hover:text-primary-dark"
+                          : "border-transparent text-dark/75 hover:bg-primary/2 hover:text-primary-dark"
                       }`}
                     >
                       <Icon size={17} strokeWidth={1.7} className="shrink-0" />
@@ -990,7 +994,7 @@ export default function AccountClient({ section = "dashboard" }) {
                         <Link
                           key={slug}
                           href={`/account/${slug}`}
-                          className="text-primary flex items-center gap-3 rounded-xl border border-[#EEE6EF] p-5 text-[15px] font-semibold hover:bg-primary/5"
+                          className="text-primary flex items-center gap-3 rounded-xl border border-[#EEE6EF] p-5 text-[15px] font-semibold hover:bg-primary/2"
                         >
                           <Icon size={21} />
                           {label}

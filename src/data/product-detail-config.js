@@ -1,4 +1,5 @@
 export const PACK_OPTIONS = [
+  { quantity: 1, label: "1 Vial", discountPercent: 0 },
   { quantity: 3, label: "3 Vials", discountPercent: 10 },
   { quantity: 5, label: "5 Vials", discountPercent: 15 },
 ];

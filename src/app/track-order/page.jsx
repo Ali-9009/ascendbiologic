@@ -229,7 +229,7 @@ function TrackingPhone({ phase, order, currentStep, progress }) {
               </p>
 
               <div className="mt-7 w-full space-y-2">
-                <div className="flex items-center gap-3 rounded-xl border border-primary/10 bg-primary/5 p-3">
+                <div className="flex items-center gap-3 rounded-xl border border-primary/10 bg-primary/2 p-3">
                   <Package size={17} className="text-primary-dark" />
 
                   <span className="text-[11px] font-medium text-dark">
@@ -237,7 +237,7 @@ function TrackingPhone({ phase, order, currentStep, progress }) {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-3 rounded-xl border border-primary/10 bg-primary/5 p-3">
+                <div className="flex items-center gap-3 rounded-xl border border-primary/10 bg-primary/2 p-3">
                   <Mail size={17} className="text-primary-dark" />
 
                   <span className="text-[11px] font-medium text-dark">
@@ -254,7 +254,7 @@ function TrackingPhone({ phase, order, currentStep, progress }) {
 
           {phase === "loading" && (
             <div className="flex min-h-[410px] flex-col items-center justify-center px-5 text-center">
-              <div className="flex size-20 items-center justify-center rounded-full border border-primary/15 bg-primary/5">
+              <div className="flex size-20 items-center justify-center rounded-full border border-primary/15 bg-primary/2">
                 <span className="size-10 animate-spin rounded-full border-[3px] border-primary/15 border-t-primary-dark motion-reduce:animate-none" />
               </div>
 
@@ -274,7 +274,7 @@ function TrackingPhone({ phase, order, currentStep, progress }) {
 
           {phase === "missing" && (
             <div className="flex min-h-[410px] flex-col items-center justify-center px-5 text-center">
-              <span className="flex size-20 items-center justify-center rounded-full border border-primary/15 bg-primary/5 text-primary-dark">
+              <span className="flex size-20 items-center justify-center rounded-full border border-primary/15 bg-primary/2 text-primary-dark">
                 <Search size={34} strokeWidth={1.5} />
               </span>
 
@@ -443,7 +443,7 @@ function TrackingPhone({ phase, order, currentStep, progress }) {
 
               {/* Order Items */}
 
-              <section className="mt-5 rounded-xl border border-primary/10 bg-primary/5 p-3.5">
+              <section className="mt-5 rounded-xl border border-primary/10 bg-primary/2 p-3.5">
                 <div className="mb-3 flex items-center gap-2">
                   <Package size={16} className="text-primary-dark" />
 
@@ -578,7 +578,7 @@ export default function OrderTracker() {
                       value={orderNumber}
                       onChange={(event) => setOrderNumber(event.target.value)}
                       placeholder="e.g. ORD-1042"
-                      className="h-12 w-full rounded-xl border border-primary/15 bg-primary/5 pr-4 pl-11 text-sm text-dark outline-none transition-all duration-300 placeholder:text-muted/60 focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/10"
+                      className="h-12 w-full rounded-xl border border-primary/15 bg-primary/2 pr-4 pl-11 text-sm text-dark outline-none transition-all duration-300 placeholder:text-muted/60 focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/10"
                     />
                   </div>
                 </div>
@@ -605,7 +605,7 @@ export default function OrderTracker() {
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}
                       placeholder="you@example.com"
-                      className="h-12 w-full rounded-xl border border-primary/15 bg-primary/5 pr-4 pl-11 text-sm text-dark outline-none transition-all duration-300 placeholder:text-muted/60 focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/10"
+                      className="h-12 w-full rounded-xl border border-primary/15 bg-primary/2 pr-4 pl-11 text-sm text-dark outline-none transition-all duration-300 placeholder:text-muted/60 focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/10"
                     />
                   </div>
                 </div>

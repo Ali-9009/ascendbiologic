@@ -160,7 +160,7 @@ function EarningsCalculator() {
             </div>
           </div>
 
-          <span className="rounded-full border border-primary/15 bg-primary/5 px-2.5 py-1.5 text-[9px] font-semibold text-primary-dark">
+          <span className="rounded-full border border-primary/15 bg-primary/2 px-2.5 py-1.5 text-[9px] font-semibold text-primary-dark">
             Estimate
           </span>
         </header>
@@ -413,7 +413,7 @@ function CommissionCard({ tier, index }) {
         className={
           featured
             ? "btn-primary mt-7 h-11 w-full px-4 text-sm sm:h-11 sm:px-4"
-            : "mt-7 inline-flex h-11 w-full items-center justify-center rounded-full border border-primary/20 bg-white px-4 text-sm font-semibold text-primary-dark transition-colors duration-300 hover:border-primary/40 hover:bg-primary/5"
+            : "mt-7 inline-flex h-11 w-full items-center justify-center rounded-full border border-primary/20 bg-white px-4 text-sm font-semibold text-primary-dark transition-colors duration-300 hover:border-primary/40 hover:bg-primary/2"
         }
       >
         Become a Partner
@@ -485,7 +485,7 @@ function PartnerBenefits() {
   return (
     <section
       aria-labelledby="benefits-heading"
-      className="relative overflow-hidden bg-primary/5 px-5 py-12 sm:px-8 md:py-16 lg:px-10"
+      className="relative overflow-hidden bg-primary/2 px-5 py-12 sm:px-8 md:py-16 lg:px-10"
     >
       <div className="relative mx-auto max-w-7xl">
         {/* Section Heading */}
