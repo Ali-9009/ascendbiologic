@@ -1,3 +1,4 @@
+import ButtonHoverEffect from "@/components/ButtonHoverEffect";
 import CartShell from "@/components/cart/CartShell";
 import FloatingCart from "@/components/FloatingCart";
 import Footer from "@/components/Footer";
@@ -99,6 +100,7 @@ export default function RootLayout({ children }) {
           {children}
           <Footer />
         </CartShell>
+        <ButtonHoverEffect />
       </body>
     </html>
   );

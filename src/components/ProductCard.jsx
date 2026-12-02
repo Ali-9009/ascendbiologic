@@ -118,9 +118,9 @@ export default function ProductCard({ product, onQuickView }) {
           </h3>
         </Link>
 
-        <div className="mt-3 min-h-8">
+        <div className="mt-3 min-h-9">
           {variants.length > 1 ? (
-            <div className="flex flex-nowrap items-center gap-1.5">
+            <div className="flex flex-nowrap items-center gap-1.5 sm:gap-2">
               {visibleIndices.map((index) => {
                 const item = variants[index];
                 const selected = selectedVariant === index;
@@ -140,10 +140,10 @@ export default function ProductCard({ product, onQuickView }) {
                     }}
                     aria-pressed={selected}
                     title={item.label}
-                    className={`inline-flex h-8 min-w-0 shrink-0 items-center justify-center rounded-lg border px-2 text-[10px] leading-none font-semibold whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark sm:px-3 sm:text-xs ${
+                    className={`inline-flex h-[30px] min-w-0 shrink-0 items-center justify-center rounded-full border px-2.5 text-xs leading-none font-semibold whitespace-nowrap transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark sm:h-8 sm:px-3 sm:text-[13px] ${
                       selected
-                        ? "border-primary-dark bg-accent text-primary-dark shadow-sm"
-                        : "border-border bg-background text-muted hover:border-primary hover:text-primary-dark"
+                        ? "border-secondary bg-secondary text-white shadow-sm"
+                        : "border-primary/20 bg-white text-dark hover:border-secondary/50 hover:bg-primary/5"
                     } ${unavailable ? "cursor-not-allowed opacity-40" : ""}`}
                   >
                     {item.label}
@@ -156,15 +156,15 @@ export default function ProductCard({ product, onQuickView }) {
                   type="button"
                   onClick={() => onQuickView?.(product)}
                   aria-label={`View ${hiddenCount} more variants of ${product.name}`}
-                  className="inline-flex h-8 min-w-0 shrink-0 items-center justify-center rounded-lg border border-border bg-surface px-2 text-[10px] leading-none font-semibold whitespace-nowrap text-muted transition-[background-color,border-color,color] duration-200 hover:border-primary hover:bg-accent hover:text-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark sm:px-3 sm:text-xs"
+                  className="inline-flex h-[30px] min-w-0 shrink-0 items-center justify-center rounded-full border border-primary/20 bg-surface px-2.5 text-xs leading-none font-semibold whitespace-nowrap text-muted transition-all duration-300 hover:border-secondary/50 hover:bg-primary/5 hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark sm:h-8 sm:px-3 sm:text-[13px]"
                 >
                   +{hiddenCount}
-                  <span className="hidden sm:inline"> more</span>
+                  <span className="ml-1 hidden sm:inline">more</span>
                 </button>
               )}
             </div>
           ) : (
-            <span className="inline-flex h-8 items-center justify-center rounded-lg border border-primary-dark bg-accent px-2 text-[10px] leading-none font-semibold whitespace-nowrap text-primary-dark shadow-sm sm:px-3 sm:text-xs">
+            <span className="inline-flex h-[30px] items-center justify-center rounded-full border border-secondary bg-secondary px-2.5 text-xs leading-none font-semibold whitespace-nowrap text-white shadow-sm sm:h-8 sm:px-3 sm:text-[13px]">
               {variant?.label ?? "Standard"}
             </span>
           )}

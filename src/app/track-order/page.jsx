@@ -87,7 +87,7 @@ const statusLabels = {
 
 function PhoneFrame({ children }) {
   return (
-    <div className="relative mx-auto w-full max-w-[365px]">
+    <div className="relative mx-auto w-full max-w-[320px]">
       {/* Silent Button */}
       <span className="absolute top-[85px] -left-[3px] h-7 w-1 rounded-l-md bg-[#454b4d]" />
 
@@ -103,7 +103,7 @@ function PhoneFrame({ children }) {
         {/* Black Bezel */}
         <div className="rounded-[43px] bg-[#080d10] p-[7px]">
           {/* Phone Screen */}
-          <div className="relative flex h-[680px] flex-col overflow-hidden rounded-[36px] bg-white">
+          <div className="relative flex h-[500px] flex-col overflow-hidden rounded-[36px] bg-white sm:h-[560px]">
             {/* Status Bar */}
             <div className="relative z-30 flex h-12 shrink-0 items-center justify-between bg-white px-5">
               <span className="text-xs font-bold text-dark">9:41</span>
@@ -178,7 +178,7 @@ function TrackingPhone({ phase, order, currentStep, progress }) {
             APP HEADER
         ===================================== */}
 
-        <header className="hero-glass relative isolate border-b border-primary/15 px-5 pt-2 pb-5">
+        <header className="hero-glass relative isolate border-b border-primary/15 px-5  pb-5">
           <div className="flex items-center justify-between gap-3">
             <Link href="/" aria-label="Ascend Biologic homepage">
               <Image
@@ -186,7 +186,7 @@ function TrackingPhone({ phase, order, currentStep, progress }) {
                 alt="Ascend Biologic"
                 width={130}
                 height={80}
-                className="h-auto w-[105px] object-contain"
+                className="h-auto w-20 object-contain"
               />
             </Link>
 
@@ -227,24 +227,6 @@ function TrackingPhone({ phase, order, currentStep, progress }) {
               <p className="mt-3 max-w-[230px] text-xs leading-6 text-muted">
                 Enter your order details to view shipment progress.
               </p>
-
-              <div className="mt-7 w-full space-y-2">
-                <div className="flex items-center gap-3 rounded-xl border border-primary/10 bg-primary/2 p-3">
-                  <Package size={17} className="text-primary-dark" />
-
-                  <span className="text-[11px] font-medium text-dark">
-                    Order number
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-3 rounded-xl border border-primary/10 bg-primary/2 p-3">
-                  <Mail size={17} className="text-primary-dark" />
-
-                  <span className="text-[11px] font-medium text-dark">
-                    Billing email
-                  </span>
-                </div>
-              </div>
             </div>
           )}
 
@@ -517,8 +499,8 @@ export default function OrderTracker() {
 
   return (
     <main className="hero-glass relative isolate min-h-screen overflow-hidden">
-      <section className="px-4 py-10 sm:px-6 sm:py-14 lg:px-10 lg:py-16">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
+      <section className="px-4 py-10 md:py-12 sm:px-6 lg:px-10">
+        <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
           {/* =====================================
             LEFT — TRACKING FORM
         ===================================== */}

@@ -6,7 +6,7 @@ export default function ResearchCTA() {
   return (
     <section
       aria-labelledby="research-cta-heading"
-      className=" relative isolate w-full overflow-hidden px-5 py-12 sm:px-8 md:py-16"
+      className=" relative isolate w-full overflow-hidden px-5 py-12 sm:px-8"
     >
       <div
         aria-hidden="true"

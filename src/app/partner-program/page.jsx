@@ -266,7 +266,7 @@ function EarningsCalculator() {
 
 function PartnerHero() {
   return (
-    <header className="hero-glass relative isolate overflow-hidden border-b border-primary/10 px-5 py-12 sm:px-8 md:py-16 lg:px-10">
+    <header className="hero-glass relative isolate overflow-hidden px-5 py-12 sm:px-8  lg:px-10">
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         {/* Hero Content */}
 
@@ -413,7 +413,7 @@ function CommissionCard({ tier, index }) {
         className={
           featured
             ? "btn-primary mt-7 h-11 w-full px-4 text-sm sm:h-11 sm:px-4"
-            : "mt-7 inline-flex h-11 w-full items-center justify-center rounded-full border border-primary/20 bg-white px-4 text-sm font-semibold text-primary-dark transition-colors duration-300 hover:border-primary/40 hover:bg-primary/2"
+            : "mt-7 inline-flex h-11 w-full items-center justify-center rounded-full border border-primary/20 bg-primary px-4 text-sm font-semibold text-white transition-colors duration-300 hover:border-primary/40 /2"
         }
       >
         Become a Partner
@@ -431,7 +431,7 @@ function CommissionTiers() {
     <section
       id="commission-tiers"
       aria-labelledby="commission-heading"
-      className="scroll-mt-32 px-5 py-12 sm:px-8 md:py-16 lg:px-10"
+      className="scroll-mt-32 px-5 sm:px-8 lg:px-10"
     >
       <div className="mx-auto max-w-7xl">
         <header data-aos="fade-up" className="text-center">
@@ -445,7 +445,7 @@ function CommissionTiers() {
           </p>
         </header>
 
-        <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:mt-12 xl:grid-cols-4 xl:gap-5">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4 xl:gap-5">
           {tiers.map((tier, index) => (
             <CommissionCard key={tier.name} tier={tier} index={index} />
           ))}
@@ -485,7 +485,7 @@ function PartnerBenefits() {
   return (
     <section
       aria-labelledby="benefits-heading"
-      className="relative overflow-hidden bg-primary/2 px-5 py-12 sm:px-8 md:py-16 lg:px-10"
+      className="relative overflow-hidden px-5 py-12 sm:px-8 lg:px-10"
     >
       <div className="relative mx-auto max-w-7xl">
         {/* Section Heading */}

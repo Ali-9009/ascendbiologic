@@ -9,6 +9,10 @@ import {
   Plus,
   ShoppingBag,
   ShieldCheck,
+  Headphones,
+  Package,
+  ChevronDown,
+  Truck,
 } from "lucide-react";
 import {
   PACK_OPTIONS,
@@ -17,7 +21,6 @@ import {
 } from "@/data/product-detail-config";
 
 import { useCart } from "@/context/CartContext";
-import ProductResearchSection from "./ProductResearchSection";
 import BestSeller from "./BestSeller";
 import Link from "next/link";
 
@@ -115,7 +118,7 @@ function Strengths({ variants, index, setIndex }) {
         </span>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {variants.map((variant, i) => {
           const selected = i === index;
           const soldOut = variant.inStock === false;
@@ -127,13 +130,14 @@ function Strengths({ variants, index, setIndex }) {
               disabled={soldOut}
               aria-pressed={selected}
               onClick={() => setIndex(i)}
-              className={`inline-flex items-center justify-center rounded-full border px-3 py-2 text-[12px] font-semibold transition-all duration-300 ${
+              className={`inline-flex h-[30px] shrink-0 items-center justify-center rounded-full border px-2.5 text-xs leading-none font-semibold whitespace-nowrap transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark sm:h-8 sm:px-3 sm:text-[13px] ${
                 selected
-                  ? "border-primary bg-primary text-white"
-                  : "hover:border-primary hover:text-primary border-[#E8DCEA] bg-white text-[#514653]"
+                  ? "border-secondary bg-secondary text-white shadow-sm"
+                  : "border-primary/20 bg-white text-dark hover:border-secondary/50 hover:bg-primary/5"
               } disabled:cursor-not-allowed disabled:opacity-40`}
             >
               {variant.label}
+
               {soldOut && (
                 <span className="ml-1.5 text-[10px] font-normal">
                   (Sold out)
@@ -148,39 +152,41 @@ function Strengths({ variants, index, setIndex }) {
 }
 
 function Packs({ product, price, selectedPack, setSelectedPack, stock }) {
-  const maxDiscount = Math.max(
-    0,
-    ...PACK_OPTIONS.map((pack) => pack.discountPercent)
-  );
-
-  const badges = ["POPULAR", "MOST POPULAR", "BEST VALUE"];
-
   return (
     <section aria-labelledby="packs-title">
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <div className="my-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-secondary-dark text-[11px] font-semibold tracking-[0.12em] uppercase">
-            More bottles. More savings.
-          </p>
-
           <h2
             id="packs-title"
-            className="font-heading text-primary mt-1 text-[22px] font-medium tracking-tight"
+            className="text-[13px] font-semibold text-[#29232D]"
           >
             Bundle & Save
           </h2>
         </div>
-
-        <span className="bg-primary-dark rounded-full px-3 py-1.5 text-[11px] font-semibold text-white">
-          UP TO {maxDiscount}% OFF
-        </span>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 pt-4 sm:gap-4">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-7 pt-2 sm:gap-x-4 md:grid-cols-4">
         {PACK_OPTIONS.map((pack, index) => {
           const selected = selectedPack === pack.quantity;
           const unavailable = pack.quantity > stock;
-          const bottleCount = Math.min(pack.quantity, 3);
+          const bottleCount = Math.min(pack.quantity, 6);
+
+          const bottlePositions = [
+            { x: 0, y: 0, z: 6 },
+            { x: -10, y: 2, z: 5 },
+            { x: 10, y: 2, z: 5 },
+            { x: -20, y: 4, z: 4 },
+            { x: 20, y: 4, z: 4 },
+            { x: 0, y: 6, z: 3 },
+          ];
+
+          const positions =
+            bottleCount === 2
+              ? [
+                  { x: -7, y: 0, z: 6 },
+                  { x: 7, y: 2, z: 5 },
+                ]
+              : bottlePositions.slice(0, bottleCount);
 
           const discountedUnitPrice =
             Math.round(price * (1 - pack.discountPercent / 100) * 100) / 100;
@@ -201,9 +207,9 @@ function Packs({ product, price, selectedPack, setSelectedPack, stock }) {
               {/* Savings Badge */}
               <span
                 className={`absolute -top-3 left-1/2 flex h-6 -translate-x-1/2 items-center justify-center rounded-full px-3 text-[10px] font-bold tracking-wide whitespace-nowrap ${
-                  index === 1
+                  index === 2
                     ? "bg-linear-to-r from-primary-dark to-primary text-white"
-                    : "border border-primary/20 bg-white text-primary-dark"
+                    : "border border-primary/20 bg-secondary text-white"
                 }`}
               >
                 {pack.discountPercent > 0
@@ -212,25 +218,24 @@ function Packs({ product, price, selectedPack, setSelectedPack, stock }) {
               </span>
 
               {/* Product Vials */}
-              <span className="relative flex h-[60px] w-full items-center justify-center sm:h-[70px]">
-                {Array.from({ length: bottleCount }).map((_, index) => (
+              <span className="relative flex h-[60px] w-full items-center justify-center transition-transform duration-300 group-hover:-translate-y-1 sm:h-[70px]">
+                {positions.map((position, index) => (
                   <span
                     key={index}
-                    className="absolute bottom-0 h-full w-[28px] sm:w-[36px]"
+                    className="absolute h-full w-[28px] sm:w-[36px]"
                     style={{
-                      left: `calc(50% + ${
-                        (index - (bottleCount - 1) / 2) * 15
-                      }px)`,
+                      left: `calc(50% + ${position.x}px)`,
+                      bottom: `${position.y}px`,
                       transform: "translateX(-50%)",
-                      zIndex: bottleCount - index,
+                      zIndex: position.z,
                     }}
                   >
                     <Image
                       src="/assets-a/pack.png"
                       alt=""
                       fill
-                      sizes="36px"
-                      className="object-contain drop-shadow-sm transition-transform duration-300 group-hover:-translate-y-1"
+                      sizes="(min-width: 640px) 36px, 28px"
+                      className="object-contain object-bottom drop-shadow-sm"
                     />
                   </span>
                 ))}
@@ -293,6 +298,118 @@ function Quantity({ value, onChange, max = 99 }) {
         <Plus size={14} />
       </button>
     </div>
+  );
+}
+
+function Assurance({ product }) {
+  const rows = [
+    {
+      icon: Package,
+      title: "Secure Packaging",
+      description: "Carefully packed for delivery.",
+    },
+    {
+      icon: Truck,
+      title: "Reliable Shipping",
+      description: "Options shown at checkout.",
+    },
+    {
+      icon: FileCheck2,
+      title: "Documentation",
+      description: product.coa
+        ? "Certificate available."
+        : "Available on request.",
+      href: product.coa || "/contact",
+      external: Boolean(product.coa),
+    },
+    {
+      icon: Headphones,
+      title: "Customer Support",
+      description: "We're here to help.",
+      href: "/contact",
+    },
+  ];
+
+  return (
+    <section aria-label="Product services" className="mt-5">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+        {rows.map((row) => {
+          const Icon = row.icon;
+
+          const content = (
+            <div className="flex min-w-0 items-start gap-2.5">
+              <span className="text-primary flex size-8 shrink-0 items-center justify-center rounded-lg border border-[#D0EAF0] bg-white sm:size-9">
+                <Icon size={17} strokeWidth={1.7} />
+              </span>
+
+              <div className="min-w-0 flex-1">
+                <h3 className="font-heading text-secondary text-xs leading-5 font-semibold sm:text-sm">
+                  {row.title}
+                </h3>
+
+                <p className="mt-0.5 text-[11px] leading-[1.5] text-secondary/90 sm:text-xs">
+                  {row.description}
+                </p>
+              </div>
+            </div>
+          );
+
+          const className =
+            "block min-w-0 rounded-xl border border-[#D7EAF0] bg-[linear-gradient(135deg,#FFFFFF_0%,#EFF9FB_100%)] p-3 transition-colors duration-200 hover:border-[#B8DCE6] sm:p-3.5";
+
+          if (row.href) {
+            return row.external ? (
+              <a
+                key={row.title}
+                href={row.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={className}
+                aria-label={row.title}
+              >
+                {content}
+              </a>
+            ) : (
+              <Link
+                key={row.title}
+                href={row.href}
+                className={className}
+                aria-label={row.title}
+              >
+                {content}
+              </Link>
+            );
+          }
+
+          return (
+            <article key={row.title} className={className}>
+              {content}
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function ProductAccordion({ title, children }) {
+  return (
+    <details className="group border-b border-[#EEE7EF]">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 marker:hidden [&::-webkit-details-marker]:hidden">
+        <span className="font-heading text-secondary text-[16px] font-semibold sm:text-[17px]">
+          {title}
+        </span>
+
+        <span className="text-primary flex size-9 shrink-0 items-center justify-center rounded-full bg-[#E3F2FF]">
+          <ChevronDown
+            size={18}
+            className="transition-transform duration-300 group-open:rotate-180"
+          />
+        </span>
+      </summary>
+
+      <div className="pb-6 text-sm leading-7 text-[#756B78]">{children}</div>
+    </details>
   );
 }
 
@@ -441,7 +558,7 @@ export default function ProductDetails({ product }) {
 
   // Example:
   // coaPdf: "/certificates/product-coa.pdf"
-  const certificatePdf = "/assets/certificate.pdf";
+  const certificatePdf = "/assets-a/certificate.pdf";
 
   const changeVariant = (index) => {
     setVariantIndex(index);
@@ -489,17 +606,6 @@ export default function ProductDetails({ product }) {
                 <h1 className="font-heading text-secondary text-[clamp(28px,3.2vw,45px)] leading-[1.12] font-semibold tracking-[-0.025em]">
                   {product.name}
                 </h1>
-
-                <div className="mt-4 flex flex-wrap items-end gap-3">
-                  <p className="font-heading text-secondary text-[clamp(20px,2vw,28px)] leading-none font-semibold">
-                    {hasPrice ? money(totalPrice) : "Unavailable"}
-                  </p>
-                </div>
-
-                <p className="text-muted mt-4 max-w-xl font-sans text-[13px] leading-[1.8] sm:text-sm">
-                  {product.description ||
-                    `${product.name} is intended for appropriate scientific and laboratory research.`}
-                </p>
               </header>
 
               <div className="mt-3 flex flex-nowrap items-center gap-1.5 sm:flex-wrap sm:gap-2">
@@ -539,70 +645,49 @@ export default function ProductDetails({ product }) {
                 ))}
               </div>
 
-              <div className="mt-5 hero-reveal-badge">
+              <div className="hero-reveal-badge mt-5">
                 <Link href="/coa" className="hero-testing-pill group">
                   <span className="hero-testing-shine" aria-hidden="true" />
 
                   <span className="hero-testing-count">
-                    <ShieldCheck
-                      size={18}
-                      strokeWidth={1.8}
-                      aria-hidden="true"
-                    />
-
                     <span className="font-heading text-xl leading-none font-bold tracking-tighter sm:text-2xl">
-                      2X
+                      5X
                     </span>
                   </span>
 
                   <span className="flex flex-col items-start gap-1.5 pr-4 pl-1">
                     <span className="font-heading text-xs leading-none font-bold tracking-tight text-dark sm:text-sm">
-                      Quality Tested
+                      Testing
                     </span>
 
-                    <span className="flex items-center gap-2 text-[10px] font-medium text-primary-dark sm:text-[11px]">
-                      Purity
-                      <span className="size-1 rounded-full bg-primary" />
-                      Quantity
+                    <span className="text-[10px] font-medium text-primary-dark sm:text-[11px]">
+                      For all batches
                     </span>
                   </span>
                 </Link>
               </div>
 
-              <div className="border-primary/10 pt-5">
-                <Strengths
-                  variants={variants}
-                  index={variantIndex}
-                  setIndex={changeVariant}
-                />
+              <div className="flex w-full items-end justify-between gap-4 border-primary/10 pt-5">
+                <div className="min-w-0 flex-1">
+                  <Strengths
+                    variants={variants}
+                    index={variantIndex}
+                    setIndex={changeVariant}
+                  />
+                </div>
+
+                <p className="font-heading shrink-0 pb-1 text-right text-[clamp(20px,2vw,28px)] leading-none font-semibold tracking-tight whitespace-nowrap text-secondary tabular-nums">
+                  {hasPrice ? money(totalPrice) : "Unavailable"}
+                </p>
               </div>
 
-              <div className="relative isolate mt-6 overflow-hidden rounded-2xl border border-primary/15 bg-primary/2 p-3.5 sm:p-5">
-                {/* Decorative Curved Pattern */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-24 -right-24 -z-10 size-64 rounded-full border-[24px] border-primary/5"
-                />
-
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-16 -right-16 -z-10 size-48 rounded-full border border-primary/10"
-                />
-
-                {/* Left Accent Border */}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-y-5 left-0 w-[3px] rounded-r-full bg-linear-to-b from-primary to-primary-dark"
-                />
-
-                <Packs
-                  product={product}
-                  price={unitPrice}
-                  selectedPack={selectedPack}
-                  setSelectedPack={changePack}
-                  stock={variant?.inStock === false ? 0 : stock}
-                />
-              </div>
+              <Packs
+                product={product}
+                price={unitPrice}
+                selectedPack={selectedPack}
+                setSelectedPack={changePack}
+                stock={variant?.inStock === false ? 0 : stock}
+              />
 
               <div className="mt-6">
                 <div className="flex w-full min-w-0 items-center gap-2 sm:gap-3">
@@ -647,21 +732,105 @@ export default function ProductDetails({ product }) {
                 {cartMessage && (
                   <p
                     role="status"
-                    className="border-primary/10 bg-primary-soft text-primary mt-3 rounded-xl border px-4 py-3 font-sans text-[12px] font-semibold"
+                    className="mt-3 rounded-xl border border-primary/10 bg-accent-light px-4 py-3 font-sans text-[12px] font-semibold text-primary"
                   >
                     {cartMessage}
                   </p>
                 )}
+
+                <div className="mt-5">
+                  <Assurance product={product} />
+                </div>
+
+                <div className="mt-8 border-t border-[#EEE7EF]">
+                  <ProductAccordion title="Product Description" defaultOpen>
+                    <p className="text-secondary/80">
+                      {product.description ||
+                        `${product.name} is intended for appropriate scientific and laboratory research.`}
+                    </p>
+                  </ProductAccordion>
+
+                  <ProductAccordion title="Specifications">
+                    <div className="overflow-hidden rounded-xl border border-[#EEE7EF]">
+                      <table className="w-full border-collapse text-left">
+                        <tbody>
+                          {specificationRows.map((row, index) => (
+                            <tr
+                              key={row.label}
+                              className={
+                                index % 2 === 0 ? "bg-[#f6fffe]" : "bg-white"
+                              }
+                            >
+                              <th
+                                scope="row"
+                                className="w-1/2 border-b border-[#EEE7EF] px-4 py-4 text-sm font-medium text-secondary/80 last:border-b-0 sm:px-5"
+                              >
+                                {row.label}
+                              </th>
+
+                              <td className="text-secondary border-b border-[#EEE7EF] px-4 py-4 text-right text-sm font-semibold break-words sm:px-5">
+                                {row.value}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </ProductAccordion>
+
+                  <ProductAccordion title="Research Use">
+                    <div className="rounded-xl border border-[#EEE7EF] p-4">
+                      <div className="flex items-start gap-3">
+                        <FileCheck2
+                          size={20}
+                          className="text-primary mt-0.5 shrink-0"
+                        />
+
+                        <div>
+                          <h4 className="font-heading text-secondary text-[14px] font-bold">
+                            For Research Use Only
+                          </h4>
+
+                          <p className="mt-2 text-sm text-secondary/80">
+                            This product is supplied exclusively for appropriate
+                            laboratory and in-vitro research activities.
+                          </p>
+
+                          <p className="mt-2 text-sm text-secondary/80">
+                            Not intended for human consumption, clinical
+                            administration, veterinary use, or diagnostic or
+                            therapeutic purposes.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </ProductAccordion>
+                </div>
+
+                <div className="mt-5 bg-[#FAF7FA] p-3 sm:p-6">
+                  <div className="mx-auto w-full max-w-[700px] overflow-hidden rounded-lg bg-white shadow-sm">
+                    <div className="relative aspect-[5/7] w-full md:hidden">
+                      <Image
+                        src="/assets-a/certificate-preview.png"
+                        alt={`${product.name} Certificate of Analysis`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 700px"
+                        className="object-contain"
+                      />
+                    </div>
+
+                    <div className="relative hidden aspect-[5/7] w-full md:block">
+                      <iframe
+                        src={`${certificatePdf}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
+                        title={`${product.name} Certificate of Analysis`}
+                        className="absolute inset-0 h-full w-full border-0"
+                        loading="lazy"
+                      />
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-
-          <div className="border-primary/10 pt-10 lg:mt-6">
-            <ProductResearchSection
-              product={product}
-              specificationRows={specificationRows}
-              certificatePdf={certificatePdf}
-            />
           </div>
         </div>
       </section>

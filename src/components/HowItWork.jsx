@@ -12,363 +12,120 @@ const steps = [
     title: "Order Placed",
     description: "Select your products and complete checkout.",
     icon: "/icons/order.json",
-    x: 10,
-    y: 30,
   },
   {
     number: "02",
     title: "Order Review",
     description: "We review your order before processing.",
-    icon: "/icons/varified.json",
-    x: 30,
-    y: 70,
+    icon: "/icons/verified.json",
   },
   {
     number: "03",
     title: "Carefully Packed",
     description: "Your products are securely prepared and packed.",
     icon: "/icons/package.json",
-    x: 50,
-    y: 30,
   },
   {
     number: "04",
     title: "Order Dispatched",
     description: "Your package is handed to the shipping carrier.",
     icon: "/icons/truck.json",
-    x: 70,
-    y: 70,
   },
   {
     number: "05",
     title: "Track Your Order",
     description: "Receive tracking details when available.",
     icon: "/icons/location.json",
-    x: 90,
-    y: 30,
   },
 ];
 
-/* =====================================
-   CURVED CONNECTION PATHS
-===================================== */
-
-const desktopPaths = [
-  "M 120 150 C 245 150, 235 350, 360 350",
-  "M 360 350 C 485 350, 475 150, 600 150",
-  "M 600 150 C 725 150, 715 350, 840 350",
-  "M 840 350 C 965 350, 955 150, 1080 150",
-];
-
-const mobilePaths = [
-  "M 100 90 C 100 190, 300 190, 300 290",
-  "M 300 290 C 300 390, 100 390, 100 490",
-  "M 100 490 C 100 590, 300 590, 300 690",
-  "M 300 690 C 300 790, 100 790, 100 890",
-];
-
-/* =====================================
-   ANIMATED SVG CONNECTIONS
-===================================== */
-
-function JourneyLines({ mobile = false }) {
-  const paths = mobile ? mobilePaths : desktopPaths;
-
-  return (
-    <svg
-      viewBox={mobile ? "0 0 400 980" : "0 0 1200 500"}
-      preserveAspectRatio="none"
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 size-full overflow-visible"
-    >
-      {paths.map((path, index) => (
-        <g key={index}>
-          {/* Subtle Background Connection */}
-          <path
-            d={path}
-            fill="none"
-            stroke="var(--color-primary)"
-            strokeWidth="1.5"
-            opacity="0.12"
-            vectorEffect="non-scaling-stroke"
-          />
-
-          {/* GSAP Animated Connection */}
-          <path
-            d={path}
-            fill="none"
-            stroke="var(--color-primary)"
-            strokeWidth="2"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-            className="journey-line"
-          />
-
-          {/* Continuously Moving Particle */}
-          <g className="journey-particle motion-reduce:hidden">
-            <circle r="8" fill="var(--color-primary)" opacity="0.12" />
-
-            <circle r="3.5" fill="var(--color-primary-dark)" />
-
-            <animateMotion
-              path={path}
-              dur="3s"
-              begin={`${index * -0.65}s`}
-              repeatCount="indefinite"
-            />
-          </g>
-        </g>
-      ))}
-    </svg>
-  );
-}
-
-/* =====================================
-   CIRCULAR JOURNEY CHECKPOINT
-===================================== */
-
-function JourneyCheckpoint({ step }) {
-  return (
-    <div className="group relative flex shrink-0 items-center justify-center">
-      {/* Secondary Orbit */}
-      <div
-        aria-hidden="true"
-        className="absolute -inset-1.5 rounded-full border border-primary/15"
-      />
-
-      {/* Main Glass Circle */}
-      <div className="bg-white relative isolate flex size-22 items-center justify-center overflow-hidden rounded-full border border-primary/20 shadow-sm transition-transform duration-500 group-hover:scale-105 sm:size-28 lg:size-32 xl:size-36">
-        {/* Animated Border */}
-        <span
-          aria-hidden="true"
-          className="feature-snake-border pointer-events-none absolute inset-0 z-20 rounded-full"
-        />
-
-        {/* Lordicon */}
-        <lord-icon
-          src={step.icon}
-          trigger="loop"
-          delay="2000"
-          colors="primary:#168b89,secondary:#2db7b0"
-          aria-hidden="true"
-          className="relative size-11 sm:size-13 lg:size-16 motion-reduce:hidden"
-        />
-
-        <span
-          aria-hidden="true"
-          className="font-heading hidden text-3xl font-bold text-primary-dark motion-reduce:block"
-        >
-          {step.number}
-        </span>
-      </div>
-    </div>
-  );
-}
-
-/* =====================================
-   STEP CONTENT
-===================================== */
-
-function StepContent({ step }) {
-  return (
-    <>
-      <h3 className="font-heading text-base leading-tight font-bold tracking-tight text-dark sm:text-lg xl:text-xl">
-        {step.title}
-      </h3>
-
-      <p className="mt-2 text-xs leading-[1.8] text-muted sm:text-sm">
-        {step.description}
-      </p>
-    </>
-  );
-}
-
-/* =====================================
-   DESKTOP JOURNEY
-===================================== */
-
-function DesktopJourney({ stageRef }) {
-  return (
-    <div ref={stageRef} className="relative hidden h-[380px] lg:block">
-      <JourneyLines />
-
-      <ol className="absolute inset-0">
-        {steps.map((step, index) => (
-          <li
-            key={step.number}
-            className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
-            style={{
-              left: `${step.x}%`,
-              top: `${step.y}%`,
-            }}
-          >
-            <div className="journey-step relative">
-              <JourneyCheckpoint step={step} />
-
-              {/* Alternating Content Positions */}
-              <div
-                className={`absolute left-1/2 w-[180px] -translate-x-1/2 text-center xl:w-[220px] ${
-                  index % 2 === 0 ? "top-full mt-7" : "bottom-full mb-7"
-                }`}
-              >
-                <StepContent step={step} />
-              </div>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
-/* =====================================
-   MOBILE CURVED JOURNEY
-===================================== */
-
-function MobileJourney({ stageRef }) {
-  return (
-    <div ref={stageRef} className="relative mx-auto mt-10 max-w-md lg:hidden">
-      <JourneyLines mobile />
-
-      <ol className="relative grid h-[980px] grid-rows-[180px_repeat(4,200px)]">
-        {steps.map((step, index) => {
-          const reversed = index % 2 !== 0;
-
-          return (
-            <li
-              key={step.number}
-              className="journey-step grid grid-cols-2 items-center"
-            >
-              {/* Circular Checkpoint */}
-              <div
-                className={`flex justify-center ${
-                  reversed
-                    ? "col-start-2 row-start-1"
-                    : "col-start-1 row-start-1"
-                }`}
-              >
-                <JourneyCheckpoint step={step} />
-              </div>
-
-              {/* Content */}
-              <div
-                className={`relative px-2 ${
-                  reversed
-                    ? "col-start-1 row-start-1 text-right"
-                    : "col-start-2 row-start-1 text-left"
-                }`}
-              >
-                <div className="rounded-xl bg-background/90 p-2">
-                  <StepContent step={step} />
-                </div>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-    </div>
-  );
-}
-
-/* =====================================
-   MAIN SECTION
-===================================== */
-
 export default function HowItWork() {
   const sectionRef = useRef(null);
-  const desktopRef = useRef(null);
-  const mobileRef = useRef(null);
+  const journeyRef = useRef(null);
 
   useEffect(() => {
     const mm = gsap.matchMedia();
 
-    const animateJourney = (stage) => {
-      if (!stage) return;
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        const stage = journeyRef.current;
 
-      const checkpoints = stage.querySelectorAll(".journey-step");
-      const lines = stage.querySelectorAll(".journey-line");
-      const particles = stage.querySelectorAll(".journey-particle");
+        if (!stage) return;
 
-      /* Initial Checkpoint State */
-      gsap.set(checkpoints, {
-        autoAlpha: 0,
-        scale: 0.85,
-      });
+        const icons = stage.querySelectorAll(".journey-icon");
+        const cards = stage.querySelectorAll(".journey-card");
+        const lines = stage.querySelectorAll(".journey-progress");
+        const rings = stage.querySelectorAll(".journey-ring");
 
-      /* Hide Moving Particles Initially */
-      gsap.set(particles, {
-        autoAlpha: 0,
-      });
-
-      /* Calculate Actual SVG Path Length */
-      lines.forEach((line) => {
-        const length = line.getTotalLength();
-
-        gsap.set(line, {
-          strokeDasharray: length,
-          strokeDashoffset: length,
+        gsap.set(cards, {
+          opacity: 0.5,
+          y: 10,
         });
-      });
 
-      /* Sequential GSAP Timeline */
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: stage,
-          start: "top 80%",
-          once: true,
-        },
-      });
+        gsap.set(icons, {
+          opacity: 0.55,
+          scale: 0.9,
+        });
 
-      /* First Checkpoint Appears */
-      timeline.to(checkpoints[0], {
-        autoAlpha: 1,
-        scale: 1,
-        duration: 0.65,
-        ease: "back.out(1.5)",
-      });
+        gsap.set(lines, {
+          scaleX: 0,
+          scaleY: 0,
+        });
 
-      /* Draw Each Line, Then Reveal Next Checkpoint */
-      lines.forEach((line, index) => {
-        timeline
-          .to(line, {
-            strokeDashoffset: 0,
-            duration: 0.85,
-            ease: "power2.inOut",
-          })
-          .to(
-            checkpoints[index + 1],
-            {
-              autoAlpha: 1,
+        gsap.set(rings, {
+          opacity: 0,
+          scale: 0.8,
+        });
+
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: stage,
+            start: "top 80%",
+            once: true,
+          },
+        });
+
+        steps.forEach((_, index) => {
+          timeline
+            .to(icons[index], {
+              opacity: 1,
               scale: 1,
-              duration: 0.65,
+              backgroundColor: "var(--color-accent)",
+
+              duration: 0.35,
               ease: "back.out(1.5)",
-            },
-            "-=0.15"
-          );
-      });
+            })
+            .to(
+              rings[index],
+              {
+                opacity: 0.8,
+                scale: 1.12,
+                duration: 0.4,
+                ease: "power2.out",
+              },
+              "<"
+            )
+            .to(
+              cards[index],
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.45,
+                ease: "power2.out",
+              },
+              "<"
+            );
 
-      /* Start Continuous Moving Particles */
-      timeline.to(particles, {
-        autoAlpha: 1,
-        duration: 0.5,
-        stagger: 0.1,
-      });
-
-      return timeline;
-    };
-
-    mm.add(
-      "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-      () => {
-        animateJourney(desktopRef.current);
-      },
-      sectionRef
-    );
-
-    mm.add(
-      "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
-      () => {
-        animateJourney(mobileRef.current);
+          if (lines[index]) {
+            timeline.to(lines[index], {
+              scaleX: 1,
+              scaleY: 1,
+              duration: 0.65,
+              ease: "power2.inOut",
+            });
+          }
+        });
       },
       sectionRef
     );
@@ -381,12 +138,10 @@ export default function HowItWork() {
       ref={sectionRef}
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="relative isolate bg-primary/2 w-full overflow-hidden px-4 py-12 sm:px-6 md:py-16 lg:px-8"
+      className="relative isolate w-full overflow-hidden px-4 py-12 sm:px-6 md:py-16 lg:px-8"
     >
       <div className="relative mx-auto w-full max-w-7xl">
-        {/* =====================================
-            SECTION HEADING
-        ===================================== */}
+        {/* Section Heading */}
 
         <header className="mx-auto max-w-3xl text-center">
           <h2
@@ -407,11 +162,95 @@ export default function HowItWork() {
           </p>
         </header>
 
-        {/* Desktop Animated Journey */}
-        <DesktopJourney stageRef={desktopRef} />
+        {/* Order Journey */}
 
-        {/* Mobile Animated Journey */}
-        <MobileJourney stageRef={mobileRef} />
+        <ol
+          ref={journeyRef}
+          className="relative mt-8 grid gap-5 lg:grid-cols-5 lg:gap-4 xl:gap-5"
+        >
+          {steps.map((step, index) => (
+            <li
+              key={step.number}
+              className="relative grid min-w-0 grid-cols-[56px_minmax(0,1fr)] items-start gap-4 lg:flex lg:flex-col lg:gap-6"
+            >
+              {/* Connecting Line */}
+
+              {index !== steps.length - 1 && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-7 left-7 h-[calc(100%+20px)] w-[2px] -translate-x-1/2 overflow-hidden rounded-full bg-primary/15 lg:top-[30px] lg:left-[30px] lg:h-[2px] lg:w-[calc(100%+16px)] lg:translate-x-0 lg:-translate-y-1/2 xl:w-[calc(100%+20px)]"
+                >
+                  <span className="journey-progress absolute inset-0 origin-top rounded-full bg-primary lg:origin-left" />
+                </div>
+              )}
+
+              {/* Circular Icon */}
+
+              <div className="relative z-10 flex size-14 shrink-0 items-center justify-center lg:size-[60px]">
+                {/* Outer Ring */}
+
+                <span
+                  aria-hidden="true"
+                  className="journey-ring pointer-events-none absolute -inset-1 rounded-full border border-primary/25"
+                />
+
+                {/* Main Icon Circle */}
+
+                <div className="journey-icon relative flex size-full items-center justify-center rounded-full border border-primary/20 bg-white shadow-[0_4px_15px_rgba(45,183,176,0.08)]">
+                  <lord-icon
+                    src={step.icon}
+                    trigger="loop"
+                    delay="2500"
+                    colors="primary:#168b89,secondary:#2db7b0"
+                    aria-hidden="true"
+                    className="size-8 lg:size-9 motion-reduce:hidden"
+                  />
+
+                  <span
+                    aria-hidden="true"
+                    className="font-heading hidden text-lg font-bold text-primary-dark motion-reduce:block"
+                  >
+                    {step.number}
+                  </span>
+                </div>
+              </div>
+
+              {/* Normal Step Card */}
+
+              <article className="journey-card group relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-[24px] border border-primary/10 bg-linear-to-br from-white via-white to-accent-light/60 p-5 shadow-[0_4px_8px_rgba(0,0,0,0.02),0_12px_30px_-8px_rgba(0,0,0,0.08),inset_0_2px_3px_rgba(255,255,255,1)] transition-shadow duration-500 ease-out hover:shadow-[0_8px_16px_rgba(45,183,176,0.06),0_20px_40px_-10px_rgba(45,183,176,0.2)] sm:rounded-[28px] sm:p-6 lg:w-full lg:min-h-[170px]">
+                {/* Soft Ambient Highlight */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-10 -right-10 size-32 rounded-full bg-primary/8 blur-3xl transition-colors duration-500 group-hover:bg-primary/15"
+                />
+
+                {/* Decorative Rings */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-12 -right-12 size-32 rounded-full border border-primary/10 transition-transform duration-700 group-hover:scale-125 motion-reduce:transform-none"
+                >
+                  <span className="absolute inset-3 rounded-full border border-primary/10" />
+                  <span className="absolute inset-6 rounded-full border border-primary/10" />
+                </div>
+
+                {/* Title */}
+                <h3 className="font-heading relative text-lg leading-tight font-semibold tracking-[-0.035em] text-dark transition-colors duration-300 group-hover:text-primary-dark xl:text-xl">
+                  {step.title}
+                </h3>
+
+                {/* Description */}
+                <p className="relative mt-3 text-sm leading-[1.7] text-muted">
+                  {step.description}
+                </p>
+
+                {/* Animated Bottom Accent */}
+                <div aria-hidden="true" className="mt-auto pt-5">
+                  <span className="block h-[3px] w-8 rounded-full bg-linear-to-r from-primary-dark to-primary-light transition-all duration-500 ease-out group-hover:w-full motion-reduce:transition-none" />
+                </div>
+              </article>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

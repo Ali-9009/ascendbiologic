@@ -7,6 +7,7 @@ import {
   ShieldCheck,
   FlaskConical,
   MessageCircle,
+  ArrowUpRight,
 } from "lucide-react";
 
 export const metadata = {
@@ -33,261 +34,314 @@ const values = [
 export default function AboutUsPage() {
   return (
     <main className="min-h-screen overflow-hidden">
-      {/* ==========================================
-          ABOUT HERO
-      ========================================== */}
-
       <section
         aria-labelledby="about-heading"
-        className="hero-glass relative isolate overflow-hidden border-b border-primary/10 px-5 py-10 sm:px-8 md:py-14 lg:px-10"
+        className="px-4 py-10 sm:px-6 lg:px-8"
       >
-        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div className="relative mx-auto w-full max-w-7xl overflow-hidden rounded-3xl border border-primary/10 bg-surface shadow-[0_8px_35px_rgba(8,13,16,0.05)]">
+          {/* Desktop Banner */}
+          <Image
+            src="/assets-a/about-banner.png"
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 1024px) 1280px, 100vw"
+            className="hidden object-cover object-center lg:block"
+          />
+
+          {/* Mobile Banner */}
+          <Image
+            src="/assets-a/about-banner-mobile.png"
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 1023px) 100vw, 1280px"
+            className="object-cover object-bottom lg:hidden"
+          />
+
+          {/* Subtle Mobile Overlay */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-linear-to-b from-white/60 via-white/10 to-transparent lg:hidden"
+          />
+
           {/* Content */}
+          <div className="relative z-10 flex w-full flex-col items-start px-6 pt-10 pb-70 sm:px-10 sm:pt-12 sm:pb-[440px] md:px-12 md:pt-14 md:pb-110 lg:min-h-120 lg:justify-center lg:px-16 lg:py-14">
+            <div className="w-full max-w-[520px]">
+              {/* Heading */}
+              <h1
+                id="about-heading"
+                data-aos="fade-up"
+                className="font-heading text-[clamp(2.3rem,4.5vw,4rem)] leading-[1.08] font-semibold tracking-[-0.055em] text-secondary"
+              >
+                About
+                <br />
+                <span className="text-primary-dark">AscendBiologics.</span>
+              </h1>
 
-          <div data-aos="fade-up" className="text-center lg:text-left">
-            <h1
-              id="about-heading"
-              className="font-heading text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[1.08] font-semibold tracking-[-0.055em] text-dark"
-            >
-              About Ascend
-              <span className="block text-primary">Biologics.</span>
-            </h1>
+              {/* Description */}
+              <p
+                data-aos="fade-up"
+                data-aos-delay="100"
+                className="mt-3 max-w-[450px] text-sm leading-[1.85] text-secondary/75 sm:text-base"
+              >
+                Ascend Biologics supplies high-purity research peptides with a
+                focus on scientific precision, verified quality, and dependable
+                support for modern laboratories.
+              </p>
 
-            <p className="mx-auto mt-5 max-w-lg text-sm leading-[1.9] text-muted sm:text-base lg:mx-0 lg:text-[17px]">
-              Ascend Biologics supplies high-purity research peptides with a
-              focus on scientific precision, verified quality, and dependable
-              support for modern laboratories.
-            </p>
-
-            <span
-              aria-hidden="true"
-              className="mx-auto mt-7 block h-[3px] w-16 rounded-full bg-linear-to-r from-primary-dark to-primary-light lg:mx-0"
-            />
-          </div>
-
-          {/* Laboratory Image */}
-
-          <figure
-            data-aos="fade-up"
-            data-aos-delay="100"
-            className="group relative min-w-0 rounded-[28px] border border-white/80 bg-white/40 p-2 shadow-[0_15px_50px_rgba(8,13,16,0.07)] backdrop-blur-md sm:rounded-[36px] sm:p-3"
-          >
-            <div className="relative aspect-[5/4] overflow-hidden rounded-[22px] sm:aspect-[16/11] sm:rounded-[28px]">
-              <Image
-                src="/assets-a/about.png"
-                alt="Research scientist working in a biotechnology laboratory"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
+              {/* CTA */}
+              <div data-aos="fade-up" data-aos-delay="200" className="mt-3">
+                <Link href="/shop" className="btn-primary group">
+                  Explore Collection
+                  <ArrowUpRight
+                    size={17}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+                  />
+                </Link>
+              </div>
             </div>
-
-            {/* Decorative Corners */}
-
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-2 -left-2 size-16 rounded-tl-[30px] border-t-2 border-l-2 border-primary/40"
-            />
-
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-2 -bottom-2 size-16 rounded-br-[30px] border-r-2 border-b-2 border-primary/40"
-            />
-          </figure>
+          </div>
         </div>
       </section>
 
-      {/* ==========================================
-          OUR MISSION & OUR STORY
-      ========================================== */}
-
-      <section className="px-5 py-12 sm:px-8 md:py-16 lg:px-10">
-        <div className="mx-auto grid max-w-7xl gap-4 lg:grid-cols-2 lg:gap-6">
-          {/* Our Mission */}
-
-          <article
-            data-aos="fade-up"
-            className="hero-glass group relative isolate flex min-w-0 flex-col overflow-hidden rounded-3xl border border-primary/15 p-6 sm:p-9 lg:p-10"
-          >
-            <header className="flex items-center justify-between">
-              <span className="flex size-14 items-center justify-center rounded-2xl border border-primary/20 bg-white/90 text-primary-dark shadow-sm transition-transform duration-300 group-hover:-translate-y-1">
-                <Target size={28} strokeWidth={1.5} />
-              </span>
-            </header>
-
-            <h2 className="font-heading mt-8 text-[clamp(1.8rem,3vw,2.8rem)] font-semibold tracking-[-0.045em] text-dark">
-              Our Mission
+      <section
+        aria-labelledby="our-purpose-heading"
+        className="px-4 sm:px-6 lg:px-8"
+      >
+        <div className="mx-auto max-w-7xl">
+          {/* Section Header */}
+          <header data-aos="fade-up" className="mb-7 sm:mb-9">
+            <h2
+              id="our-purpose-heading"
+              className="font-heading mt-3 text-[clamp(1.9rem,3.5vw,3rem)] leading-[1.15] font-semibold tracking-[-0.045em] text-secondary"
+            >
+              Built Around{" "}
+              <span className="text-primary">Scientific Integrity.</span>
             </h2>
+          </header>
 
-            <p className="mt-4 text-sm leading-[1.9] text-muted sm:text-base">
-              Our mission is to deliver high-purity research peptides backed by
-              careful sourcing, analytical verification, and consistent handling
-              standards. Ascend Biologics is built to support laboratories and
-              researchers who require reliability at every stage of the ordering
-              process.
-            </p>
+          {/* Mission & Story */}
+          <div className="grid gap-6 md:grid-cols-2 md:gap-10 lg:gap-16">
+            {/* Our Mission */}
+            <article
+              data-aos="fade-up"
+              className="group relative border-t border-secondary/15 pt-6"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary-light shadow-[0_5px_12px_rgba(8,13,16,0.12)]">
+                    <Target size={23} strokeWidth={1.6} aria-hidden="true" />
+                  </span>
 
-            <div
-              aria-hidden="true"
-              className="mt-8 h-[2px] w-12 rounded-full bg-primary transition-all duration-500 group-hover:w-24"
-            />
-          </article>
+                  <h3 className="font-heading text-xl font-semibold tracking-tight text-secondary sm:text-2xl">
+                    Our Mission
+                  </h3>
+                </div>
+              </div>
 
-          {/* Our Story */}
+              <p className="mt-4 text-sm leading-[1.85] text-muted sm:text-[15px]">
+                Our mission is to deliver high-purity research peptides backed
+                by careful sourcing, analytical verification, and consistent
+                handling standards.
+              </p>
 
-          <article
-            data-aos="fade-up"
-            data-aos-delay="100"
-            className="group relative isolate flex min-w-0 flex-col overflow-hidden rounded-3xl border border-primary/15 bg-white p-6 sm:p-9 lg:p-10"
-          >
-            {/* Decorative Rings */}
+              <p className="mt-3 text-sm leading-[1.85] text-muted sm:text-[15px]">
+                Ascend Biologics is built to support laboratories and
+                researchers who require reliability at every stage of the
+                ordering process.
+              </p>
 
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-28 -right-28 -z-10 size-80 rounded-full border border-primary/10"
-            />
+              <span
+                aria-hidden="true"
+                className="mt-5 block h-0.5 w-10 rounded-full bg-primary transition-all duration-500 group-hover:w-20"
+              />
+            </article>
 
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-20 -right-20 -z-10 size-64 rounded-full border border-primary/10"
-            />
+            {/* Our Story */}
+            <article
+              data-aos="fade-up"
+              data-aos-delay="100"
+              className="group relative border-t border-secondary/15 pt-6"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary-light shadow-[0_5px_12px_rgba(8,13,16,0.12)]">
+                    <Microscope
+                      size={23}
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
+                  </span>
 
-            <header className="flex items-center justify-between">
-              <span className="flex size-14 items-center justify-center rounded-2xl border border-primary/15 bg-primary/2 text-primary-dark transition-transform duration-300 group-hover:-translate-y-1">
-                <Microscope size={28} strokeWidth={1.5} />
-              </span>
-            </header>
+                  <h3 className="font-heading text-xl font-semibold tracking-tight text-secondary sm:text-2xl">
+                    Our Story
+                  </h3>
+                </div>
+              </div>
 
-            <h2 className="font-heading mt-8 text-[clamp(1.8rem,3vw,2.8rem)] font-semibold tracking-[-0.045em] text-dark">
-              Our Story
-            </h2>
+              <p className="mt-4 text-sm leading-[1.85] text-muted sm:text-[15px]">
+                Ascend Biologics was created around a simple idea: researchers
+                should be able to access research compounds from a supplier that
+                values clarity, quality control, and professional consistency.
+              </p>
 
-            <p className="mt-4 text-sm leading-[1.9] text-muted sm:text-base">
-              Ascend Biologics was created around a simple idea: researchers
-              should be able to access research compounds from a supplier that
-              values clarity, quality control, and professional consistency. We
-              focus on supplying compounds with the level of care expected by
-              scientific professionals working in demanding research
-              environments.
-            </p>
+              <p className="mt-3 text-sm leading-[1.85] text-muted sm:text-[15px]">
+                We focus on supplying compounds with the level of care expected
+                by scientific professionals working in demanding research
+                environments.
+              </p>
 
-            <div
-              aria-hidden="true"
-              className="mt-8 h-[2px] w-12 rounded-full bg-primary transition-all duration-500 group-hover:w-24"
-            />
-          </article>
+              <span
+                aria-hidden="true"
+                className="mt-5 block h-0.5 w-10 rounded-full bg-primary transition-all duration-500 group-hover:w-20"
+              />
+            </article>
+          </div>
         </div>
       </section>
-
-      {/* ==========================================
-          OUR VALUES
-      ========================================== */}
 
       <section
         aria-labelledby="values-heading"
-        className="border-y border-primary/10 bg-primary/2 px-5 py-12 sm:px-8 md:py-16 lg:px-10"
+        className="px-4 py-9 sm:px-6 md:py-12 lg:px-8"
       >
         <div className="mx-auto max-w-7xl">
-          {/* Heading & Description */}
+          <div className="relative isolate overflow-hidden rounded-[28px] border border-primary/10 bg-linear-to-br from-white via-white to-accent-light px-5 py-7 shadow-[0_5px_15px_rgba(8,13,16,0.025),0_15px_40px_-15px_rgba(8,13,16,0.08)] sm:px-8 sm:py-9 lg:px-10">
+            {/* Ambient Highlight */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-32 -right-20 -z-10 size-80 rounded-full bg-primary/8 blur-[100px]"
+            />
 
-          <header
-            data-aos="fade-up"
-            className="grid items-center gap-5 lg:grid-cols-[0.65fr_1.35fr] lg:gap-16"
-          >
-            <div>
-              <h2
-                id="values-heading"
-                className="section-heading mt-3 text-dark"
-              >
-                Our <span className="text-primary">Values.</span>
-              </h2>
-            </div>
-
-            <p className="max-w-2xl text-sm leading-[1.9] text-muted sm:text-base">
-              We operate with a clear commitment to scientific integrity,
-              transparent communication, and dependable product standards. These
-              principles shape how we evaluate quality, present product
-              information, and support the research community we serve.
-            </p>
-          </header>
-
-          {/* Values Cards */}
-
-          <ul className="mt-8 grid gap-3 sm:mt-10 md:grid-cols-3 md:gap-5">
-            {values.map(({ icon: Icon, title }, index) => (
-              <li
-                key={title}
-                data-aos="fade-up"
-                data-aos-delay={index * 100}
-                className="group relative isolate flex min-w-0 items-center gap-4 overflow-hidden rounded-2xl border border-primary/15 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_10px_30px_rgba(45,183,176,0.10)] md:flex-col md:items-start md:rounded-3xl md:p-7 lg:p-8"
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-10 -bottom-10 -z-10 size-40 rounded-full border border-primary/10 transition-transform duration-500 group-hover:scale-125"
-                />
-
-                <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-primary/15 bg-linear-to-br from-white to-primary/15 text-primary-dark">
-                  <Icon size={27} strokeWidth={1.5} />
+            {/* Section Heading */}
+            <header
+              data-aos="fade-up"
+              className="grid gap-4 lg:grid-cols-[0.7fr_1.3fr] lg:items-center lg:gap-12"
+            >
+              <div>
+                <span className="text-[11px] font-bold tracking-[0.16em] text-primary-dark uppercase">
+                  What Guides Us
                 </span>
 
-                <h3 className="font-heading max-w-[260px] text-base leading-snug font-semibold tracking-tight text-dark md:mt-3 md:text-xl lg:text-2xl">
-                  {title}
-                </h3>
-              </li>
-            ))}
-          </ul>
+                <h2
+                  id="values-heading"
+                  className="font-heading mt-2 text-[clamp(1.9rem,3.5vw,3rem)] leading-tight font-semibold tracking-[-0.045em] text-secondary"
+                >
+                  Our <span className="text-primary">Values.</span>
+                </h2>
+              </div>
+
+              <p className="max-w-2xl text-sm leading-[1.85] text-muted sm:text-[15px]">
+                We operate with a clear commitment to scientific integrity,
+                transparent communication, and dependable product standards.
+                These principles shape how we evaluate quality, present product
+                information, and support the research community we serve.
+              </p>
+            </header>
+
+            {/* Compact Values */}
+            <ul className="mt-7 grid divide-y divide-secondary/10 border-t border-secondary/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+              {values.map(({ icon: Icon, title, description }, index) => (
+                <li
+                  key={title}
+                  data-aos="fade-up"
+                  data-aos-delay={index * 100}
+                  className="group flex min-w-0 items-start gap-4 py-5 md:px-5 md:py-7 md:first:pl-0 md:last:pr-0 lg:gap-5"
+                >
+                  {/* Icon */}
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-primary/15 bg-white text-primary-dark shadow-[0_4px_12px_rgba(45,183,176,0.08)] transition-all duration-300 group-hover:border-secondary group-hover:bg-secondary group-hover:text-primary-light sm:size-13">
+                    <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
+                  </span>
+
+                  {/* Value Content */}
+                  <div className="min-w-0 self-center">
+                    <h3 className="font-heading text-base leading-snug font-semibold tracking-tight text-secondary transition-colors duration-300 group-hover:text-primary-dark lg:text-lg">
+                      {title}
+                    </h3>
+
+                    {description && (
+                      <p className="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
+                        {description}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      {/* ==========================================
-          CONTACT SUPPORT
-      ========================================== */}
-
-      <section className="px-5 py-12 sm:px-8 md:py-16 lg:px-10">
+      <section
+        aria-labelledby="about-contact-heading"
+        className="px-4 pt-5 pb-12 sm:px-6 md:pt-7 md:pb-16 lg:px-8"
+      >
         <div
           data-aos="fade-up"
-          className="hero-glass relative isolate mx-auto max-w-7xl overflow-hidden rounded-[28px] border border-primary/15 px-6 py-9 sm:rounded-[36px] sm:p-10 lg:p-14"
+          className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-secondary px-6 py-8 shadow-[0_12px_35px_rgba(8,13,16,0.12)] sm:px-9 sm:py-10 lg:px-12"
         >
-          {/* Decorative Circles */}
-
+          {/* Background Grid */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-28 -right-28 -z-10 size-96 rounded-full border border-primary/15"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(45,183,176,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(45,183,176,0.04)_1px,transparent_1px)] bg-size-[40px_40px] mask-[linear-gradient(to_left,black,transparent)]"
           />
 
+          {/* Ambient Glow */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-20 -right-20 -z-10 size-80 rounded-full border border-primary/15"
+            className="pointer-events-none absolute -top-40 -right-20 -z-10 size-96 rounded-full bg-primary/15 blur-[110px]"
           />
 
-          <div className="flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-center lg:gap-14">
+          {/* Decorative Rings */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -bottom-40 -z-10 size-96 rounded-full border border-primary/10"
+          >
+            <span className="absolute inset-6 rounded-full border border-primary/10" />
+            <span className="absolute inset-12 rounded-full border border-primary/10" />
+          </div>
+
+          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center lg:gap-12">
+            {/* Contact Content */}
             <div className="max-w-3xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white/80 px-3.5 py-1.5 text-[11px] font-semibold text-primary-dark">
-                <MessageCircle size={15} strokeWidth={1.7} />
-                Need assistance?
+              <span className="inline-flex items-center gap-2 text-xs font-medium text-primary-light">
+                <MessageCircle size={16} strokeWidth={1.7} aria-hidden="true" />
+                Dedicated Research Support
               </span>
 
-              <h2 className="font-heading mt-5 text-[clamp(1.7rem,3.5vw,2.8rem)] leading-[1.2] font-semibold tracking-[-0.04em] text-dark">
-                Contact the Ascend Biologics team for research or order-related
-                questions.
+              <h2
+                id="about-contact-heading"
+                className="font-heading mt-3 text-[clamp(1.65rem,3vw,2.5rem)] leading-[1.15] font-semibold tracking-[-0.04em] text-white"
+              >
+                Have a Question?{" "}
+                <span className="text-primary-light">We're Here to Help.</span>
               </h2>
 
-              <p className="mt-4 text-sm leading-[1.9] text-muted sm:text-base">
-                If you have questions about products, research-use policies, or
-                order support, contact us at{" "}
+              <p className="mt-3 max-w-2xl text-sm leading-[1.8] text-white/70">
+                For product information, research-use policies, or order
+                support, contact our team at{" "}
                 <a
                   href="mailto:research@ascendbiologic.com"
-                  className="font-semibold wrap-break-word text-primary-dark underline-offset-4 hover:underline"
+                  className="font-medium wrap-break-word text-white underline-offset-4 transition-colors hover:text-primary-light hover:underline"
                 >
                   research@ascendbiologic.com
-                </a>{" "}
-                or use the contact page and our team will assist you.
+                </a>
+                .
               </p>
             </div>
 
-            <Link href="/contact" className="btn-primary w-full sm:w-auto">
+            {/* Contact CTA */}
+            <Link
+              href="/contact"
+              className="group inline-flex h-12 w-full shrink-0 items-center justify-center gap-3 rounded-full bg-white px-7 text-sm font-semibold whitespace-nowrap text-secondary shadow-[0_5px_20px_rgba(255,255,255,0.08)] transition-all duration-300 hover:-translate-y-1 hover:bg-primary-light motion-reduce:transform-none sm:w-auto sm:px-8"
+            >
               Contact Us
+              <ArrowUpRight
+                size={17}
+                aria-hidden="true"
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+              />
             </Link>
           </div>
         </div>

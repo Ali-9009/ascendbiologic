@@ -141,7 +141,7 @@ export default function FAQ() {
     <section
       id="faqs"
       aria-labelledby="faq-heading"
-      className="px-4 py-12 sm:px-6 md:py-16 lg:px-8 bg-primary/2"
+      className="px-4 py-12 sm:px-6 md:py-16 lg:px-8"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}

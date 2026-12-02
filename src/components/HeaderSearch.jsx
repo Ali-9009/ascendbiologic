@@ -40,7 +40,7 @@ export default function HeaderSearch({ open, onClose }) {
 
   const availableProducts = useMemo(
     () => products.filter((product) => product.active !== false),
-    [],
+    []
   );
 
   /* ==============================================
@@ -99,7 +99,7 @@ export default function HeaderSearch({ open, onClose }) {
 
   const suggestedProducts = useMemo(() => {
     const featured = availableProducts.filter((product) =>
-      /featured|best.?sell|popular/i.test(product.badge || ""),
+      /featured|best.?sell|popular/i.test(product.badge || "")
     );
 
     return (featured.length ? featured : availableProducts).slice(0, 2);
@@ -224,13 +224,13 @@ export default function HeaderSearch({ open, onClose }) {
             {product.category || "Research Compound"}
           </span>
 
-          <h3 className="font-heading text-primary mt-1 truncate text-[14px] font-bold tracking-[-0.03em] transition-colors sm:text-[16px]">
+          <h3 className="font-heading text-secondary mt-1 truncate text-[14px] font-bold tracking-[-0.03em] transition-colors sm:text-[16px]">
             {product.name}
           </h3>
 
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             {variant?.label && (
-              <span className="text-primary rounded-full bg-[#E3F2FF] px-2 py-1 font-sans text-[10px] font-semibold">
+              <span className="text-secondary rounded-full bg-[#E3F2FF] px-2 py-1 font-sans text-[10px] font-semibold">
                 {variant.label}
               </span>
             )}
@@ -255,7 +255,7 @@ export default function HeaderSearch({ open, onClose }) {
 
         <div className="flex shrink-0 items-center gap-3">
           {variant?.price != null && (
-            <span className="font-heading text-primary text-[14px] font-bold sm:text-[17px]">
+            <span className="font-heading text-secondary text-[14px] font-bold sm:text-[17px]">
               {formatPrice(variant.price)}
             </span>
           )}
@@ -393,15 +393,11 @@ export default function HeaderSearch({ open, onClose }) {
                 /* NO RESULTS */
 
                 <div className="flex flex-col items-center justify-center py-10 text-center">
-                  <span className="text-primary flex h-14 w-14 items-center justify-center rounded-full bg-[#F6E5F7]">
-                    <PackageSearch size={26} strokeWidth={1.5} />
-                  </span>
-
                   <h3 className="font-heading mt-4 text-[19px] font-bold text-[#29232D]">
                     No products found
                   </h3>
 
-                  <p className="mt-2 max-w-[310px] font-sans text-[12px] leading-relaxed text-[#827789]">
+                  <p className="mt-2 max-w-[310px] font-sans text-sm leading-relaxed text-[#827789]">
                     We couldn't find a matching product. Try another compound
                     name, category, or strength.
                   </p>
@@ -412,7 +408,7 @@ export default function HeaderSearch({ open, onClose }) {
                       setQuery("");
                       inputRef.current?.focus();
                     }}
-                    className="text-primary hover:text-secondary mt-4 font-sans text-[12px] font-bold underline underline-offset-4"
+                    className="text-primary hover:text-secondary mt-4 font-sans text-sm font-semibold underline underline-offset-4"
                   >
                     Clear Search
                   </button>

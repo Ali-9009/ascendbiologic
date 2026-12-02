@@ -161,25 +161,14 @@ ${form.message}`;
             className="hero-glass relative isolate overflow-hidden rounded-3xl border border-primary/15 p-5 sm:p-8 lg:p-9"
           >
             <div className="relative z-10">
-              {/* Section Badge */}
-
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-3.5 py-1.5 text-[10px] font-semibold tracking-wider text-primary-dark uppercase">
-                <span className="relative flex size-1.5">
-                  <span className="absolute size-full animate-ping rounded-full bg-primary opacity-50 motion-reduce:animate-none" />
-
-                  <span className="relative size-full rounded-full bg-primary" />
-                </span>
-                Research Support
-              </span>
-
               {/* Heading */}
 
               <h2
                 id="contact-info-heading"
-                className="font-heading mt-4 text-[clamp(1.8rem,3vw,2.6rem)] leading-tight font-semibold tracking-[-0.045em] text-dark"
+                className="font-heading text-[clamp(1.8rem,3vw,2.6rem)] leading-tight font-semibold tracking-[-0.045em] text-dark"
               >
                 Support for
-                <span className="block text-primary-dark">Your Research.</span>
+                <span className="block text-primary">Your Research.</span>
               </h2>
 
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
@@ -207,7 +196,7 @@ ${form.message}`;
                     Business Hours
                   </h3>
 
-                  <p className="mt-1.5 text-xs leading-6 text-muted">
+                  <p className="mt-1.5 text-sm leading-6 text-muted">
                     Monday – Friday
                     <br />
                     9:00 AM – 5:00 PM PST

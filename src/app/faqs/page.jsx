@@ -102,7 +102,7 @@ function FAQItem({ question, answer }) {
   return (
     <details className="group/faq overflow-hidden rounded-2xl border border-primary/15 bg-white transition-colors duration-300 hover:border-primary/30 open:border-primary/30 open:bg-primary/2">
       <summary className="flex min-h-15 cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 text-left marker:content-none sm:px-5 [&::-webkit-details-marker]:hidden">
-        <span className="text-sm leading-relaxed font-semibold text-dark transition-colors duration-300 group-open/faq:text-primary-dark sm:text-[15px]">
+        <span className="text-md leading-relaxed font-semibold text-dark transition-colors duration-300 group-open/faq:text-primary-dark sm:text-[16px]">
           {question}
         </span>
 
@@ -120,7 +120,7 @@ function FAQItem({ question, answer }) {
       </summary>
 
       <div className="px-4 pb-5 sm:px-5">
-        <p className="border-t border-primary/10 pt-4 text-[13px] leading-7 text-muted sm:text-sm">
+        <p className="border-t border-primary/10 pt-4 text-md leading-7 text-muted">
           {answer}
         </p>
       </div>
@@ -144,7 +144,7 @@ export default function FAQsPage() {
 
       <section
         aria-label="Frequently asked questions"
-        className="px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16"
+        className="px-4 py-12 sm:px-6 lg:px-8"
       >
         <div className="mx-auto max-w-4xl">
           {/* =====================================
@@ -153,15 +153,21 @@ export default function FAQsPage() {
 
           <nav
             aria-label="FAQ topics"
-            className="mb-10 flex flex-wrap items-center justify-center gap-2 sm:mb-12 sm:gap-3"
+            className="mb-10 flex flex-wrap items-center justify-center gap-2.5 sm:mb-12 sm:gap-3"
           >
             {groups.map(({ id, title, icon: Icon }) => (
               <a
                 key={id}
                 href={`#${id}`}
-                className="inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/2 px-3 py-2.5 text-[11px] font-semibold text-primary-dark transition-all duration-300 hover:border-primary/40 hover:bg-primary/10 sm:px-5 sm:text-xs"
+                className="group inline-flex items-center justify-center gap-2 rounded-full border border-secondary/15 bg-white px-4 py-2.5 text-sm font-semibold text-secondary shadow-[0_3px_10px_rgba(8,13,16,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:border-secondary hover:bg-secondary hover:text-white hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark motion-reduce:transform-none sm:gap-2.5 sm:px-5 sm:py-3 sm:text-sm"
               >
-                <Icon size={15} strokeWidth={1.7} />
+                <Icon
+                  size={17}
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                  className="shrink-0 text-primary-dark transition-colors duration-300 group-hover:text-primary-light"
+                />
+
                 {title}
               </a>
             ))}
@@ -187,10 +193,6 @@ export default function FAQsPage() {
                   </span>
 
                   <div>
-                    <p className="text-[9px] font-bold tracking-widest text-primary-dark uppercase">
-                      Topic {String(index + 1).padStart(2, "0")}
-                    </p>
-
                     <h2
                       id={`${id}-heading`}
                       className="font-heading mt-0.5 text-xl font-semibold tracking-tight text-dark sm:text-2xl"

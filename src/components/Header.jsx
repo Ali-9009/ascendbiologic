@@ -12,6 +12,7 @@ import {
   ShoppingBag,
   FlaskConical,
   ChevronRight,
+  ShoppingBasket,
 } from "lucide-react";
 
 import { useCart } from "@/context/CartContext";
@@ -35,63 +36,37 @@ function AnnouncementBar() {
     { quantity: "Buy 10+", discount: "20% OFF" },
   ];
 
-  const particles = Array.from({ length: 24 }, (_, index) => ({
-    id: index,
-    left: `${(index * 17.3) % 100}%`,
-    size: 2 + (index % 4),
-    duration: `${2.5 + (index % 5) * 0.7}s`,
-    delay: `-${index * 0.45}s`,
-    opacity: 0.25 + (index % 4) * 0.15,
-  }));
-
   function AnnouncementContent({ duplicate = false }) {
     return (
       <div
         aria-hidden={duplicate ? true : undefined}
-        className="flex shrink-0 items-center gap-4 whitespace-nowrap px-5 xl:gap-6"
+        className="flex shrink-0 items-center gap-5 whitespace-nowrap px-5 xl:gap-7"
       >
         {/* Promotion Title */}
+
         <span className="flex shrink-0 items-center gap-2.5">
-          <span
-            aria-hidden="true"
-            className="relative flex size-2.5 items-center justify-center"
-          >
-            <span className="absolute size-full animate-ping rounded-full bg-primary opacity-50 motion-reduce:animate-none" />
+          <span aria-hidden="true" className="announcement-live-dot" />
 
-            <span className="relative size-2 rounded-full bg-primary-dark" />
-          </span>
-
-          <span className="font-heading text-[12px] font-extrabold tracking-[0.06em] text-primary-dark">
+          <span className="font-heading text-xs font-extrabold tracking-wide text-primary-dark sm:text-[13px]">
             BUY MORE, SAVE MORE
           </span>
         </span>
 
-        {/* Divider */}
-        <span aria-hidden="true" className="h-4 w-px bg-primary/25" />
-
         {/* Discount Tiers */}
-        <div className="flex items-center gap-4 xl:gap-6">
-          {discounts.map((item, index) => (
+
+        <div className="flex items-center gap-3 xl:gap-5">
+          {discounts.map((item) => (
             <div
               key={item.quantity}
-              className="flex items-center gap-4 xl:gap-6"
+              className="announcement-discount flex shrink-0 items-center gap-2 rounded-full border border-primary/15 bg-white/80 py-1 pr-1 pl-3"
             >
-              <span className="flex items-center gap-1.5 text-[12px]">
-                <span className="font-medium text-dark/80">
-                  {item.quantity}:
-                </span>
-
-                <strong className="font-heading rounded-md border border-primary/15 bg-white/75 px-2 py-1 text-[11px] font-extrabold text-primary-dark">
-                  {item.discount}
-                </strong>
+              <span className="text-xs font-semibold text-dark sm:text-[13px]">
+                {item.quantity}
               </span>
 
-              {index !== discounts.length - 1 && (
-                <span
-                  aria-hidden="true"
-                  className="size-1 rounded-full bg-primary/20"
-                />
-              )}
+              <strong className="rounded-full bg-primary-dark px-2.5 py-1 text-[11px] leading-none font-bold tracking-wide text-white sm:text-xs">
+                {item.discount}
+              </strong>
             </div>
           ))}
         </div>
@@ -102,61 +77,28 @@ function AnnouncementBar() {
   return (
     <aside
       aria-label="Volume discount promotion"
-      className="relative isolate w-full overflow-hidden border-b border-primary/15 bg-linear-to-r from-primary/15 via-accent-light to-primary/15 py-2"
+      className="announcement-premium relative isolate w-full overflow-hidden border-b border-primary/20 py-2"
     >
-      {/* Subtle Diagonal Refraction */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(125deg,transparent_0px,transparent_35px,rgba(255,255,255,0.5)_36px,transparent_70px)]"
-      />
-
-      {/* Soft Center Highlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.65),transparent_75%)]"
-      />
-
-      {/* Continuously Falling Water Particles */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden"
-      >
-        {particles.map((particle) => (
-          <span
-            key={particle.id}
-            className="announcement-particle absolute top-0 rounded-full bg-linear-to-b from-white/20 to-primary"
-            style={{
-              left: particle.left,
-              width: particle.size,
-              height: particle.size * 1.8,
-              opacity: particle.opacity * 0.65,
-              animationDuration: particle.duration,
-              animationDelay: particle.delay,
-            }}
-          />
-        ))}
-      </div>
-
       {/* Desktop — Static */}
+
       <div className="relative z-10 mx-auto hidden max-w-7xl items-center justify-center xl:flex">
         <AnnouncementContent />
       </div>
 
-      {/* Mobile & Tablet — Infinite Marquee */}
+      {/* Mobile & Tablet — Continuous Marquee */}
+
       <div className="announcement-mobile relative z-10 overflow-hidden xl:hidden">
-        {/* Left Edge Fade */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-20 w-6 bg-linear-to-r from-[#dff4f2] to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 z-20 w-4 bg-linear-to-r from-accent to-transparent"
         />
 
-        {/* Right Edge Fade */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-20 w-6 bg-linear-to-l from-[#dff4f2] to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 z-20 w-4 bg-linear-to-l from-accent to-transparent"
         />
 
-        <div className="announcement-marquee flex w-max items-center motion-reduce:animate-none">
+        <div className="announcement-marquee flex w-max items-center">
           <AnnouncementContent />
           <AnnouncementContent duplicate />
         </div>
@@ -209,7 +151,7 @@ function MobileSidebar({ open, onClose, pathname }) {
         <div className="flex items-center justify-between border-b border-[#EEE6EF] px-5 py-4">
           <Link href="/" onClick={onClose} aria-label="Spectrum home">
             <Image
-              src="/assets-a/ascendbiologic.webp"
+              src="/assets-a/ascendbiologic.png"
               alt="Ascend Biologic"
               width={160}
               height={55}
@@ -326,7 +268,7 @@ export default function Header() {
       <header
         className={`sticky top-0 z-50 w-full border-b transition-[background-color,backdrop-filter,box-shadow,border-color] duration-500 ease-in-out ${
           scrolled
-            ? "border-white/40 bg-white/65 shadow-[0_10px_40px_rgba(7,59,104,0.10)] backdrop-blur-[24px] backdrop-saturate-150"
+            ? "border-white/40 bg-white/25 shadow-[0_10px_40px_rgba(7,59,104,0.10)] backdrop-blur-[24px] backdrop-saturate-150"
             : "border-[#E2EDF2] bg-white shadow-none backdrop-blur-none"
         } `}
       >
@@ -339,7 +281,7 @@ export default function Header() {
             className="flex shrink-0 items-center"
           >
             <Image
-              src="/assets-a/ascendbiologic.webp"
+              src="/assets-a/ascendbiologic.png"
               alt="Ascend Biologic"
               width={200}
               height={65}
@@ -363,7 +305,7 @@ export default function Header() {
                   className={`group text-md relative font-sans font-medium whitespace-nowrap transition-colors duration-300 ${
                     active
                       ? "text-primary"
-                      : "hover:text-primary text-[#514654]"
+                      : "hover:text-primary-dark text-[#514654]"
                   }`}
                 >
                   {link.name}
@@ -389,7 +331,7 @@ export default function Header() {
               aria-label={searchOpen ? "Close search" : "Open search"}
               aria-expanded={searchOpen}
               aria-controls="header-search"
-              className="text-primary relative flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11"
+              className="text-primary-dark relative flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11"
             >
               {searchOpen ? <X size={21} /> : <Search size={21} />}
             </button>
@@ -397,7 +339,7 @@ export default function Header() {
             <Link
               href="/account"
               aria-label="My account"
-              className="text-primary relative flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11"
+              className="text-primary-dark relative flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11"
             >
               <UserRound size={21} />
             </Link>
@@ -406,9 +348,9 @@ export default function Header() {
               type="button"
               onClick={openCart}
               aria-label={`Open shopping cart, ${cartCount} items`}
-              className="text-primary relative flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11"
+              className="text-primary-dark relative flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11"
             >
-              <ShoppingBag size={21} strokeWidth={1.8} />
+              <ShoppingBasket size={21} strokeWidth={1.8} />
 
               {cartCount > 0 && (
                 <span className="bg-secondary absolute -top-0.5 -right-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 font-sans text-[10px] font-bold text-white">
@@ -426,7 +368,7 @@ export default function Header() {
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
-              className="text-primary flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 hover:bg-[#E3F2FF] sm:h-11 sm:w-11 lg:hidden"
+              className="text-primary-dark flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 hover:bg-[#E3F2FF] sm:h-11 sm:w-11 lg:hidden"
             >
               <Menu size={24} strokeWidth={1.8} />
             </button>

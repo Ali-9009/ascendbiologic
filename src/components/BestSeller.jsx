@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -22,10 +22,6 @@ function formatPrice(value) {
   }).format(Number(value));
 }
 
-/* =====================================
-   SHOWCASE PRODUCT CARD
-===================================== */
-
 function ShowcaseCard({ product }) {
   const variants = product.variants || [];
 
@@ -42,14 +38,15 @@ function ShowcaseCard({ product }) {
   const strength = variant?.label || variant?.strength || variant?.size || null;
 
   return (
-    <article className="group flex h-full min-w-0 flex-col">
+    <article className="showcase-product-card group relative flex h-full min-w-0 flex-col rounded-[24px] border border-primary/15 bg-white p-2 sm:rounded-[28px] sm:p-2.5">
       {/* Product Image */}
+
       <Link
         href={productUrl}
         aria-label={`View ${product.name}`}
-        className="relative block overflow-hidden rounded-3xl border border-primary/5 bg-primary/2 transition-colors duration-500 hover:bg-primary/10"
+        className="relative block overflow-hidden rounded-[17px] sm:rounded-[20px]"
       >
-        <figure className="relative aspect-[1/1.12] overflow-hidden rounded-[16px] bg-linear-to-b from-accent via-white to-accent-light sm:rounded-[20px]">
+        <figure className="relative aspect-[1/1.12] overflow-hidden bg-linear-to-b from-accent via-white to-accent-light">
           {product.image ? (
             <Image
               src={product.image}
@@ -69,8 +66,9 @@ function ShowcaseCard({ product }) {
           )}
 
           {/* Strength Badge */}
+
           {strength && (
-            <span className="absolute bottom-3 left-3 z-10 rounded-full border border-white/80 bg-white/85 px-3 py-1.5 text-[10px] font-semibold text-primary-dark shadow-sm backdrop-blur-md sm:bottom-4 sm:left-4 sm:text-xs">
+            <span className="absolute bottom-3 left-3 z-10 rounded-full border border-white/80 bg-white/85 px-3 py-1.5 text-[10px] font-semibold text-primary-dark shadow-sm backdrop-blur-md sm:text-xs">
               {strength}
 
               {variants.length > 1 && (
@@ -80,9 +78,10 @@ function ShowcaseCard({ product }) {
           )}
 
           {/* Floating Arrow */}
+
           <span
             aria-hidden="true"
-            className="absolute right-3 bottom-3 z-10 flex size-9 items-center justify-center rounded-full bg-linear-to-br from-primary-dark to-primary text-white shadow-[0_5px_20px_-5px_rgba(0,0,0,0.25)] transition-[scale,box-shadow] duration-500 group-hover:scale-110 group-hover:shadow-lg sm:right-4 sm:bottom-4 sm:size-11"
+            className="absolute right-3 bottom-3 z-10 flex size-9 items-center justify-center rounded-full border border-primary/20 bg-white/85 text-primary-dark shadow-sm backdrop-blur-md transition-all duration-500 group-hover:scale-105 group-hover:border-primary-dark group-hover:bg-primary-dark group-hover:text-white sm:size-11"
           >
             <ArrowUpRight
               size={20}
@@ -94,43 +93,45 @@ function ShowcaseCard({ product }) {
       </Link>
 
       {/* Product Information */}
-      <div className="flex flex-1 flex-col px-1 pt-3 sm:px-2">
+
+      <div className="flex flex-1 flex-col px-2 pt-4 pb-2 sm:px-3 sm:pb-3">
         {/* Category */}
-        <p className="flex items-center gap-1.5 text-[8px] font-semibold tracking-wider text-muted uppercase sm:text-[10px]">
+
+        <p className="flex items-center gap-1.5 text-[9px] font-semibold tracking-wider text-muted uppercase sm:text-[10px]">
           <span className="size-1.5 shrink-0 rounded-full bg-primary" />
 
           {product.category || "Research Peptides"}
         </p>
 
         {/* Product Name */}
+
         <Link href={productUrl} className="mt-2 block">
-          <h3 className="font-heading line-clamp-2 text-base leading-tight font-bold tracking-tight text-dark transition-colors duration-300 group-hover:text-primary-dark sm:text-xl">
+          <h3 className="font-heading line-clamp-2 text-base leading-tight font-semibold tracking-tight text-dark transition-colors duration-300 group-hover:text-primary-dark sm:text-xl">
             {product.name}
           </h3>
         </Link>
 
-        {/* Price & Link */}
-        <div className="mt-auto pt-2">
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-border pt-2">
-            <div className="flex flex-wrap items-baseline gap-1.5 sm:gap-2">
-              {formatPrice(price) ? (
-                <>
-                  <span className="font-heading text-lg font-bold tracking-tight text-primary-dark sm:text-2xl">
-                    {formatPrice(price)}
-                  </span>
+        {/* Price */}
 
-                  {hasDiscount && (
-                    <span className="font-medium text-muted line-through text-sm">
-                      {formatPrice(compareAt)}
-                    </span>
-                  )}
-                </>
-              ) : (
-                <span className="text-sm font-semibold text-muted">
-                  View pricing
+        <div className="mt-auto pt-4">
+          <div className="flex flex-wrap items-baseline gap-2">
+            {formatPrice(price) ? (
+              <>
+                <span className="font-heading text-lg font-bold tracking-tight text-primary-dark sm:text-2xl">
+                  {formatPrice(price)}
                 </span>
-              )}
-            </div>
+
+                {hasDiscount && (
+                  <span className="text-xs font-medium text-muted line-through sm:text-sm">
+                    {formatPrice(compareAt)}
+                  </span>
+                )}
+              </>
+            ) : (
+              <span className="text-sm font-semibold text-muted">
+                View pricing
+              </span>
+            )}
           </div>
         </div>
       </div>
@@ -138,11 +139,10 @@ function ShowcaseCard({ product }) {
   );
 }
 
-/* =====================================
-   PRODUCT SHOWCASE SLIDER
-===================================== */
-
 export default function BestSeller({ currentProduct = null }) {
+  const swiperRef = useRef(null);
+  const pausedPositionRef = useRef(null);
+
   const sortedProducts = useMemo(() => {
     const displayProducts = products.filter(
       (product) =>
@@ -152,7 +152,6 @@ export default function BestSeller({ currentProduct = null }) {
     return currentProduct
       ? [...displayProducts].sort((a, b) => {
           const aMatch = a.category === currentProduct.category ? 1 : 0;
-
           const bMatch = b.category === currentProduct.category ? 1 : 0;
 
           return bMatch - aMatch;
@@ -160,9 +159,56 @@ export default function BestSeller({ currentProduct = null }) {
       : displayProducts;
   }, [currentProduct?.slug, currentProduct?.category]);
 
-  if (!sortedProducts.length) return null;
-
   const canLoop = sortedProducts.length >= 6;
+
+  /* Stop immediately on hover */
+
+  const pauseSlider = () => {
+    const swiper = swiperRef.current;
+
+    if (
+      !swiper ||
+      swiper.destroyed ||
+      !canLoop ||
+      pausedPositionRef.current !== null ||
+      !swiper.autoplay?.running
+    ) {
+      return;
+    }
+
+    const currentPosition = swiper.getTranslate();
+
+    pausedPositionRef.current = currentPosition;
+
+    swiper.autoplay.stop();
+    swiper.setTransition(0);
+    swiper.setTranslate(currentPosition);
+    swiper.updateProgress(currentPosition);
+    swiper.animating = false;
+  };
+
+  /* Resume when mouse leaves */
+
+  const resumeSlider = () => {
+    const swiper = swiperRef.current;
+
+    if (
+      !swiper ||
+      swiper.destroyed ||
+      !canLoop ||
+      pausedPositionRef.current === null
+    ) {
+      return;
+    }
+
+    pausedPositionRef.current = null;
+
+    swiper.updateActiveIndex();
+    swiper.updateSlidesClasses();
+    swiper.autoplay.start();
+  };
+
+  if (!sortedProducts.length) return null;
 
   return (
     <section
@@ -171,82 +217,91 @@ export default function BestSeller({ currentProduct = null }) {
       className="relative isolate overflow-hidden py-12 md:py-16"
     >
       {/* Section Header */}
-      <header className="mx-auto mb-9 max-w-4xl px-5 text-center sm:mb-14">
+
+      <header className="mx-auto mb-6 max-w-4xl px-5 text-center">
         <h2
           id="bestsellers-title"
           data-aos="fade-up"
           className="section-heading"
         >
-          Beyond Your <span className="text-primary">Selection.</span>
+          Related <span className="text-primary">Compounds.</span>
         </h2>
       </header>
 
-      {/* Full Width Carousel */}
+      {/* Product Carousel */}
+
       <div
         data-aos="fade-up"
         data-aos-delay="200"
         className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8"
       >
-        <Swiper
-          modules={[Autoplay, A11y]}
-          loop={canLoop}
-          centeredSlides={canLoop}
-          speed={5500}
-          autoplay={
-            canLoop
-              ? {
-                  delay: 0,
-                  disableOnInteraction: false,
-                  pauseOnMouseEnter: false,
-                  waitForTransition: true,
-                }
-              : false
-          }
-          allowTouchMove
-          simulateTouch
-          grabCursor
-          watchOverflow
-          slidesPerView={1.65}
-          spaceBetween={12}
-          breakpoints={{
-            480: {
-              slidesPerView: 2.2,
-              spaceBetween: 15,
-            },
-            640: {
-              slidesPerView: 2.6,
-              spaceBetween: 18,
-            },
-            768: {
-              slidesPerView: 3.2,
-              spaceBetween: 20,
-            },
-            1024: {
-              slidesPerView: 3.6,
-              spaceBetween: 22,
-            },
-            1280: {
-              slidesPerView: 4.2,
-              spaceBetween: 24,
-            },
-          }}
-          className="continuous-product-slider py-2!"
-          aria-label="Research product collection"
-        >
-          {sortedProducts.map((product) => (
-            <SwiperSlide key={product.id ?? product.slug} className="h-auto!">
-              <ShowcaseCard product={product} />
-            </SwiperSlide>
-          ))}
-        </Swiper>
+        <div onMouseEnter={pauseSlider} onMouseLeave={resumeSlider}>
+          <Swiper
+            onSwiper={(swiper) => {
+              swiperRef.current = swiper;
+            }}
+            modules={[Autoplay, A11y]}
+            loop={canLoop}
+            centeredSlides={canLoop}
+            speed={5500}
+            autoplay={
+              canLoop
+                ? {
+                    delay: 0,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: false,
+                    waitForTransition: true,
+                  }
+                : false
+            }
+            allowTouchMove
+            simulateTouch
+            grabCursor
+            watchOverflow
+            slidesPerView={1.65}
+            spaceBetween={12}
+            breakpoints={{
+              480: {
+                slidesPerView: 2.2,
+                spaceBetween: 15,
+              },
+              640: {
+                slidesPerView: 2.6,
+                spaceBetween: 18,
+              },
+              768: {
+                slidesPerView: 3.2,
+                spaceBetween: 20,
+              },
+              1024: {
+                slidesPerView: 3.6,
+                spaceBetween: 22,
+              },
+              1280: {
+                slidesPerView: 4.2,
+                spaceBetween: 24,
+              },
+            }}
+            className="continuous-product-slider py-3!"
+            aria-label="Research product collection"
+          >
+            {sortedProducts.map((product) => (
+              <SwiperSlide key={product.id ?? product.slug} className="h-auto!">
+                <ShowcaseCard product={product} />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
 
         {/* Left Edge Fade */}
+
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 z-20 hidden w-16 bg-linear-to-r from-background via-background/70 to-transparent md:block lg:w-24"
         />
 
         {/* Right Edge Fade */}
+
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 right-0 z-20 hidden w-16 bg-linear-to-l from-background via-background/70 to-transparent md:block lg:w-24"

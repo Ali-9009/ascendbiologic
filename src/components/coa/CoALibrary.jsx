@@ -2,15 +2,14 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
-  ArrowRight,
-  Check,
+  Search,
+  X,
+  ArrowUpRight,
   FileCheck2,
   FileSearch,
   FlaskConical,
-  ShieldCheck,
-  Search,
-  X,
 } from "lucide-react";
 
 import { products } from "@/data/products";
@@ -18,302 +17,222 @@ import { coaRecords } from "@/data/coa-records";
 import CustomSelect from "../CustomSelect";
 import PageHero from "../PageHero";
 
-function CoACard({ product }) {
-  const [variantIndex, setVariantIndex] = useState(product.defaultVariant ?? 0);
+const columns = [
+  "Research Product",
+  "Batch Number",
+  "Purity",
+  "Test Date",
+  "Laboratory",
+  "Documents",
+];
 
-  const variants = product.variants || [];
-  const variant = variants[variantIndex] || variants[0];
+/* =====================================
+   PRODUCT CATALOG
+===================================== */
 
-  const realRecord =
-    coaRecords[`${product.slug}:${variant?.id}`] ||
-    coaRecords[variant?.id] ||
-    null;
+const catalog = products
+  .filter((product) => product.active !== false)
+  .flatMap((product) =>
+    (product.variants?.length ? product.variants : [null]).map(
+      (variant, index) => {
+        const actual = coaRecords[`${product.slug}:${variant?.id}`];
 
-  const sampleNumber = (Number(product.id) || 1) * 17 + variantIndex * 13;
+        return {
+          key: `${product.slug}-${variant?.id ?? index}`,
+          product,
+          variant,
+          record: actual && !actual.demo ? actual : null,
+        };
+      }
+    )
+  );
 
-  const samplePurity = (98.5 + (sampleNumber % 140) / 100).toFixed(2);
+const categories = [
+  ...new Set(catalog.map(({ product }) => product.category).filter(Boolean)),
+];
 
-  const record = realRecord || {
-    demo: true,
-    purity: `${samplePurity}%`,
-    lot: `DEMO-${String(product.id).padStart(3, "0")}`,
-    testDate: "Sample · 2026",
-    laboratory: "Demo Laboratory",
-    methodology: "HPLC / Mass Spec",
-  };
+/* =====================================
+   CERTIFICATE ROW
+===================================== */
 
-  const isDemo = !realRecord || Boolean(record.demo);
-  const pdfUrl = record.pdfUrl;
-  const hasCertificate = !isDemo && Boolean(pdfUrl);
+function CertificateRow({ item }) {
+  const { product, variant, record } = item;
+
+  const purity =
+    record?.purity ??
+    record?.results?.find((result) =>
+      result.name?.toLowerCase().includes("purity")
+    )?.value;
+
+  const laboratory =
+    record?.laboratory ||
+    record?.lab ||
+    record?.results?.find((result) =>
+      result.name?.toLowerCase().includes("laboratory")
+    )?.value;
+
+  const purityValue = String(purity ?? "").trim();
+
+  const formattedPurity = /^\d+(\.\d+)?$/.test(purityValue)
+    ? `${purityValue}%`
+    : purityValue || null;
 
   const details = [
-    {
-      label: "Batch / Lot",
-      value: record.lot || "Not provided",
-      accent: true,
-    },
-    {
-      label: "Test Date",
-      value: record.testDate || "Not provided",
-    },
-    {
-      label: "Laboratory",
-      value: record.laboratory || "Not provided",
-    },
-    {
-      label: "Methodology",
-      value: record.methodology || "Not provided",
-    },
+    ["Batch Number", record?.lot],
+    ["Purity", formattedPurity],
+    ["Test Date", record?.testDate],
+    ["Laboratory", laboratory],
   ];
 
   return (
-    <article className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-primary/15 bg-white p-4 shadow-[0_4px_20px_rgba(8,13,16,0.035)] transition-all duration-500 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_15px_40px_rgba(45,183,176,0.12)] sm:p-5">
-      {/* Top Gradient Accent */}
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-5 top-0 h-[3px] rounded-full bg-linear-to-r from-primary-dark via-primary-light to-transparent"
-      />
+    <article className="group relative grid min-w-0 gap-4 rounded-[22px] border border-secondary/10 bg-white p-4 shadow-[0_4px_15px_rgba(8,13,16,0.035)] transition-all duration-300 hover:border-primary/40 hover:shadow-[0_8px_25px_rgba(45,183,176,0.1)] xl:grid-cols-[2fr_1fr_0.7fr_1fr_1.1fr_1.6fr] xl:items-center xl:rounded-2xl xl:px-5">
+      {/* Research Product */}
 
-      {/* =====================================
-          PRODUCT HEADER
-      ===================================== */}
-
-      <header className="flex min-w-0 items-center gap-3">
-        {/* Product Thumbnail */}
-
-        <figure className="relative size-[72px] shrink-0 overflow-hidden rounded-xl border border-primary/10 bg-linear-to-br from-white to-primary/5 sm:size-20">
+      <div className="flex min-w-0 items-center gap-3.5">
+        <Link
+          href={`/products/${product.slug}`}
+          aria-label={`View ${product.name}`}
+          className="relative size-[72px] shrink-0 overflow-hidden rounded-xl border border-primary/10 bg-accent-light"
+        >
           {product.image ? (
             <Image
               src={product.image}
               alt={product.name}
               fill
-              sizes="80px"
-              className="object-contain transition-transform duration-500 group-hover:scale-110"
+              sizes="72px"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
-            <div className="flex size-full items-center justify-center">
-              <FlaskConical size={28} className="text-primary/40" />
-            </div>
+            <span className="flex size-full items-center justify-center">
+              <FlaskConical
+                size={28}
+                strokeWidth={1.5}
+                className="text-primary/50"
+                aria-hidden="true"
+              />
+            </span>
           )}
-        </figure>
+        </Link>
 
-        {/* Product Information */}
-
-        <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-medium text-muted">
-            {product.category || "Research Peptides"}
-          </p>
-
-          <h2 className="font-heading mt-1 text-base leading-tight font-bold tracking-tight text-dark sm:text-lg">
-            {product.name}
-          </h2>
+        <div className="min-w-0">
+          <Link href={`/products/${product.slug}`}>
+            <h3 className="font-heading text-base leading-snug font-semibold tracking-tight text-secondary transition-colors duration-300 hover:text-primary-dark">
+              {product.name}
+            </h3>
+          </Link>
 
           {variant?.label && (
-            <p className="mt-1 text-[11px] text-muted">{variant.label}</p>
+            <span className="mt-2 inline-flex h-[26px] items-center rounded-full bg-secondary px-2.5 text-xs font-semibold text-white">
+              {variant.label}
+            </span>
           )}
-        </div>
-
-        {/* Certificate Status */}
-
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2 py-1 text-[9px] font-semibold whitespace-nowrap text-primary-dark">
-          <span className="relative flex size-1.5">
-            <span className="absolute size-full animate-ping rounded-full bg-primary opacity-50 motion-reduce:animate-none" />
-
-            <span className="relative size-full rounded-full bg-primary" />
-          </span>
-
-          {hasCertificate
-            ? "COA Available"
-            : isDemo
-              ? "Sample COA"
-              : "COA Pending"}
-        </span>
-      </header>
-
-      {/* =====================================
-          VARIANT SELECTOR
-      ===================================== */}
-
-      {variants.length > 1 && (
-        <div
-          role="group"
-          aria-label={`Select strength for ${product.name}`}
-          className="mt-4 flex flex-wrap gap-1.5"
-        >
-          {variants.map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={variantIndex === index}
-              onClick={() => setVariantIndex(index)}
-              className={`rounded-full border px-3 py-1 text-[10px] font-semibold transition-all duration-300 ${
-                variantIndex === index
-                  ? "border-primary/40 bg-primary/15 text-primary-dark"
-                  : "border-primary/10 bg-white text-muted hover:border-primary/30"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* =====================================
-          PURITY & PACKAGING PANELS
-      ===================================== */}
-
-      <div className="mt-4 grid grid-cols-2 gap-2.5">
-        {/* Purity */}
-
-        <div className="relative isolate overflow-hidden rounded-2xl border border-primary/30 bg-linear-to-br from-white to-primary/10 p-3">
-          <span
-            aria-hidden="true"
-            className="absolute -top-8 -right-8 -z-10 size-24 rounded-full border border-primary/15"
-          />
-
-          <div className="flex items-center justify-between gap-1">
-            <p className="text-[9px] font-bold tracking-wider text-primary-dark uppercase">
-              HPLC Purity
-            </p>
-
-            <Check
-              size={13}
-              strokeWidth={2}
-              className="shrink-0 text-primary"
-              aria-hidden="true"
-            />
-          </div>
-
-          <p className="font-heading mt-2 text-lg leading-none font-bold tracking-tight text-primary-dark">
-            {record.purity || "See Report"}
-          </p>
-
-          <p className="mt-1.5 text-[10px] text-muted">
-            {isDemo ? "Illustrative Value" : "Reported Purity"}
-          </p>
-        </div>
-
-        {/* Packaging */}
-
-        <div className="rounded-2xl border border-primary/10 bg-linear-to-br from-white to-surface p-3">
-          <div className="flex items-center justify-between gap-1">
-            <p className="text-[9px] font-bold tracking-wider text-muted uppercase">
-              Unit Packaging
-            </p>
-
-            <FlaskConical
-              size={13}
-              strokeWidth={1.7}
-              className="shrink-0 text-muted"
-            />
-          </div>
-
-          <p className="font-heading mt-2 text-lg leading-none font-bold tracking-tight text-dark">
-            Single Vial
-          </p>
-
-          <p className="mt-1.5 text-[10px] text-muted">
-            {variant?.label || "Research Compound"}
-          </p>
         </div>
       </div>
 
-      {/* =====================================
-          LABORATORY INFORMATION
-      ===================================== */}
+      {/* Certificate Details */}
 
-      <dl className="mt-3 grid grid-cols-2 overflow-hidden rounded-xl border border-primary/10 bg-white">
-        {details.map((detail, index) => (
-          <div
-            key={detail.label}
-            className={`min-w-0 px-3 py-3 ${
-              index % 2 === 0 ? "border-r border-primary/10" : ""
-            } ${index < 2 ? "border-b border-primary/10" : ""}`}
-          >
-            <dt className="text-[9px] font-bold tracking-wider text-muted uppercase">
-              {detail.label}
+      <dl className="grid grid-cols-2 gap-x-3 gap-y-4 rounded-xl border border-secondary/5 bg-surface p-3.5 xl:contents">
+        {details.map(([label, value]) => (
+          <div key={label} className="min-w-0">
+            <dt className="mb-1.5 text-[11px] font-medium text-muted xl:sr-only">
+              {label}
             </dt>
 
             <dd
-              className={`mt-1.5 text-[11px] leading-relaxed font-semibold wrap-break-word ${
-                detail.accent ? "text-primary-dark" : "text-dark"
+              className={`text-[13px] leading-relaxed font-semibold wrap-break-word ${
+                value
+                  ? label === "Purity"
+                    ? "text-primary-dark"
+                    : "text-secondary"
+                  : "font-normal text-muted"
               }`}
             >
-              {detail.value}
+              {value || "Not provided"}
             </dd>
           </div>
         ))}
       </dl>
 
-      {/* =====================================
-          CERTIFICATE STATUS NOTE
-      ===================================== */}
+      {/* Document Actions */}
 
-      <div className="mt-3 flex items-start gap-2 rounded-xl border border-primary/10 bg-primary/2 px-3 py-2.5">
-        <ShieldCheck
-          size={16}
-          strokeWidth={1.7}
-          className="mt-0.5 shrink-0 text-primary-dark"
-        />
+      <div className="flex min-w-0 items-center gap-2">
+        <Link
+          href={`/products/${product.slug}`}
+          className="group/link inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full border border-secondary/15 bg-white px-3 text-sm font-semibold whitespace-nowrap text-secondary transition-all duration-300 hover:border-secondary hover:bg-secondary hover:text-white"
+        >
+          Product
+          <ArrowUpRight
+            size={15}
+            aria-hidden="true"
+            className="transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+          />
+        </Link>
 
-        <p className="text-xs leading-relaxed font-medium text-dark/75">
-          {isDemo
-            ? "Sample laboratory data for demonstration only."
-            : hasCertificate
-              ? "Batch documentation available for review."
-              : "Batch documentation is not yet available."}
-        </p>
+        {record?.pdfUrl ? (
+          <a
+            href={record.pdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View COA for ${product.name} ${variant?.label ?? ""}`}
+            className="btn-primary h-10 flex-1 gap-1.5 px-3 text-sm sm:h-10 sm:px-3"
+          >
+            COA
+            <FileCheck2 size={16} aria-hidden="true" />
+          </a>
+        ) : (
+          <span className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full border border-secondary/10 bg-surface px-3 text-sm font-medium whitespace-nowrap text-muted">
+            No PDF
+          </span>
+        )}
       </div>
-
-      {/* =====================================
-          CERTIFICATE BUTTON
-      ===================================== */}
     </article>
   );
 }
 
-export default function CoALibrary() {
-  const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState("all");
+/* =====================================
+   MAIN COA LIBRARY
+===================================== */
+
+export default function CoALibrary({ initialQuery = "" }) {
+  const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState("all");
-  const catalog = useMemo(
-    () =>
-      products
-        .filter((product) => product.active !== false)
-        .flatMap((product) =>
-          (product.variants || []).map((variant) => ({
-            product,
-            variant,
-            record: coaRecords[`${product.slug}:${variant.id}`] || null,
-          }))
-        ),
-    []
-  );
-  const categories = useMemo(
-    () => [
-      ...new Set(
-        catalog.map(({ product }) => product.category).filter(Boolean)
-      ),
-    ],
-    [catalog]
-  );
-  const filtered = useMemo(
-    () =>
-      catalog.filter(({ product, variant, record }) => {
-        if (filter === "available" && (record?.demo || !record?.pdfUrl))
-          return false;
-        if (filter === "pending" && !record?.demo && record?.pdfUrl)
-          return false;
-        if (category !== "all" && product.category !== category) return false;
-        return `${product.name} ${product.slug} ${product.category || ""} ${variant.label} ${record?.lot || ""} ${record?.accession || ""}`
-          .toLowerCase()
-          .includes(query.trim().toLowerCase());
-      }),
-    [catalog, query, filter, category]
-  );
-  const availableCount = catalog.filter(({ record }) =>
-    Boolean(record?.pdfUrl && !record?.demo)
+
+  const filtered = useMemo(() => {
+    const search = query.trim().toLowerCase();
+
+    return catalog.filter(({ product, variant, record }) => {
+      const matchesCategory =
+        category === "all" || product.category === category;
+
+      const matchesQuery = [
+        product.name,
+        product.category,
+        variant?.label,
+        record?.lot,
+        record?.accession,
+        record?.laboratory,
+        record?.lab,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase()
+        .includes(search);
+
+      return matchesCategory && matchesQuery;
+    });
+  }, [query, category]);
+
+  const productCount = new Set(filtered.map(({ product }) => product.slug))
+    .size;
+
+  const documentCount = filtered.filter(({ record }) =>
+    Boolean(record?.pdfUrl)
   ).length;
+
+  const clearFilters = () => {
+    setQuery("");
+    setCategory("all");
+  };
 
   return (
     <main className="min-h-screen bg-white">
@@ -325,47 +244,56 @@ export default function CoALibrary() {
       />
 
       <section
-        aria-label="Certificate of Analysis library"
-        className="relative px-4 py-10 sm:px-6 sm:py-14 lg:px-10"
+        aria-labelledby="coa-library-heading"
+        className="relative isolate bg-primary/2 px-4 py-10 sm:px-6 lg:px-8"
       >
         <div className="mx-auto max-w-7xl">
-          <div className="flex min-w-0 flex-col gap-3 border-b border-[#EEE6EF] pb-6 sm:flex-row sm:items-center sm:gap-4">
+          {/* Search & Filter Panel */}
+
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            {/* Search Input */}
             <div className="relative w-full min-w-0 sm:flex-1 lg:max-w-[390px]">
               <Search
                 size={17}
-                className="text-primary/60 pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 sm:left-4"
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-primary/60 sm:left-4"
               />
+
               <label htmlFor="coa-search" className="sr-only">
-                Search products or batches
+                Search products or batch numbers
               </label>
+
               <input
                 id="coa-search"
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search compounds..."
-                className="focus:border-primary h-11 w-full min-w-0 rounded-2xl border border-[#E8DCEA] bg-white pr-9 pl-9 text-[12px] text-[#29232D] outline-none placeholder:text-[#A69BA9] sm:h-12 sm:pl-11 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+                placeholder="Search product or batch number..."
+                className="h-11 w-full min-w-0 rounded-2xl border border-[#DCE8ED] bg-white pr-10 pl-10 text-[12px] text-secondary transition-colors outline-none placeholder:text-[#91A3AB] focus:border-primary sm:h-12 sm:pl-11 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
               />
+
+              {/* Clear Search */}
               {query && (
                 <button
                   type="button"
-                  aria-label="Clear search"
                   onClick={() => setQuery("")}
-                  className="text-primary absolute top-1/2 right-2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full hover:bg-[#F6E5F7]"
+                  aria-label="Clear search"
+                  className="absolute top-1/2 right-2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-primary transition-colors hover:bg-accent"
                 >
                   <X size={14} />
                 </button>
               )}
             </div>
 
+            {/* Category Filter */}
             <CustomSelect
               id="coa-category"
               value={category}
               onChange={(event) => setCategory(event.target.value)}
-              placeholder="Filter category"
-              className="w-full sm:w-[190px] sm:shrink-0 lg:ml-auto"
+              placeholder="All Categories"
+              className="w-full text-[12px] sm:w-[240px] sm:text-sm"
               options={[
-                { value: "all", label: "All categories" },
+                { value: "all", label: "All Categories" },
                 ...categories.map((name) => ({
                   value: name,
                   label: name,
@@ -373,48 +301,104 @@ export default function CoALibrary() {
               ]}
             />
           </div>
-          {filtered.length ? (
-            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 xl:gap-6">
-              {Array.from(
-                new Map(
-                  filtered.map((item) => [item.product.slug, item.product])
-                ).values()
-              ).map((product) => (
-                <CoACard key={product.id} product={product} />
+
+          {/* Results Information */}
+
+          <div className="mt-7 mb-4 flex flex-wrap items-center justify-between gap-3">
+            <p aria-live="polite" className="text-sm text-muted">
+              Showing{" "}
+              <strong className="font-semibold text-secondary">
+                {filtered.length}
+              </strong>{" "}
+              product records
+            </p>
+
+            {(query || category !== "all") && (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="inline-flex items-center gap-1.5 rounded-full border border-secondary/10 bg-white px-3 py-1.5 text-xs font-semibold text-secondary transition-colors hover:bg-secondary hover:text-white"
+              >
+                <X size={13} />
+                Clear Filters
+              </button>
+            )}
+          </div>
+
+          {/* Desktop Table Header */}
+
+          <div className="relative isolate mb-3 hidden overflow-hidden rounded-2xl bg-secondary px-5 py-5 shadow-[0_6px_20px_rgba(8,13,16,0.12)] xl:grid xl:grid-cols-[2fr_1fr_0.7fr_1fr_1.1fr_1.6fr] xl:gap-4">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-primary/10 via-transparent to-primary/5"
+            />
+
+            {columns.map((column) => (
+              <span key={column} className="text-sm font-semibold text-white">
+                {column}
+              </span>
+            ))}
+          </div>
+
+          {/* All Product Records */}
+
+          {filtered.length > 0 ? (
+            <div className="grid gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-1 xl:gap-3">
+              {filtered.map((item) => (
+                <CertificateRow key={item.key} item={item} />
               ))}
             </div>
           ) : (
-            <div className="flex min-h-64 flex-col items-center justify-center text-center">
-              <FileSearch size={33} className="text-primary/30" />
-              <h2 className="font-heading text-primary mt-4 text-xl font-bold">
-                No matching records
-              </h2>
-              <p className="mt-2 text-sm text-[#817586]">
-                Try another compound, strength, or filter.
+            <div className="flex min-h-[320px] flex-col items-center justify-center rounded-[28px] border border-secondary/10 bg-white px-5 py-10 text-center shadow-[0_8px_30px_rgba(8,13,16,0.04)]">
+              <span className="flex size-20 items-center justify-center rounded-full border border-primary/10 bg-accent-light">
+                <FileSearch
+                  size={36}
+                  strokeWidth={1.5}
+                  className="text-primary-dark"
+                  aria-hidden="true"
+                />
+              </span>
+
+              <h3 className="font-heading mt-5 text-xl font-semibold tracking-tight text-secondary">
+                No Matching Records
+              </h3>
+
+              <p className="mt-2 text-sm text-muted">
+                Try a different product or batch number.
               </p>
+
               <button
                 type="button"
-                onClick={() => {
-                  setQuery("");
-                  setFilter("all");
-                  setCategory("all");
-                }}
-                className="btn-primary mt-5"
+                onClick={clearFilters}
+                className="btn-primary mt-6 h-11 px-6 sm:h-11 sm:px-6"
               >
                 Clear Filters
               </button>
             </div>
           )}
-          <p className="mt-10 flex items-start gap-2 rounded-2xl border border-primary/10 bg-primary/2 p-4 text-xs leading-relaxed text-muted sm:p-5">
-            <FileCheck2
-              size={18}
-              strokeWidth={1.7}
-              className="mt-0.5 shrink-0 text-primary-dark"
-            />
-            Sample laboratory values are for demonstration purposes only. Refer
-            to actual batch-specific certificates for analytical results. All
-            products are intended for research use only.
-          </p>
+
+          {/* Documentation Notice */}
+
+          <aside
+            aria-label="Certificate information"
+            className="relative mt-9 flex items-start gap-3 overflow-hidden rounded-2xl border border-white/10 bg-secondary p-5 shadow-[0_8px_25px_rgba(8,13,16,0.08)] sm:items-center sm:gap-4"
+          >
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary-light">
+              <FileCheck2 size={23} aria-hidden="true" />
+            </span>
+
+            <div>
+              <h3 className="font-heading text-sm font-semibold text-white">
+                Research Documentation
+              </h3>
+
+              <p className="mt-1.5 text-xs leading-relaxed text-white/70 sm:text-[13px]">
+                Certificates of Analysis are specific to their corresponding
+                products and batches. All compounds are intended for research
+                use only.
+              </p>
+            </div>
+          </aside>
         </div>
       </section>
     </main>

@@ -31,16 +31,16 @@ export default function ProductGrid() {
     <section
       id="shop"
       aria-labelledby="collection-heading"
-      className="bg-white px-4 py-12 sm:px-6 md:py-16 lg:px-8"
+      className="px-4 sm:px-6 py-12 lg:px-8"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}
-        <header data-aos="fade-up" className="mb-10 text-center sm:mb-14">
+        <header data-aos="fade-up" className="mb-8 text-center">
           <h2 id="collection-heading" className="section-heading">
-            Explore Collection
+            Best <span className="text-primary">Sellers.</span>
           </h2>
 
-          <p className="text-muted mx-auto mt-5 max-w-2xl font-sans text-base leading-7">
+          <p className="text-muted mx-auto mt-4 max-w-2xl font-sans text-base leading-7">
             Discover research peptides and blends in multiple strengths for
             laboratory applications.
           </p>

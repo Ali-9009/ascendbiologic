@@ -102,7 +102,7 @@ export default function QuickView({ product, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative max-h-[95dvh] w-full max-w-4xl overflow-y-auto rounded-[22px] bg-white p-2 shadow-2xl sm:p-4 lg:rounded-[26px]"
+        className="relative max-h-[95dvh] w-full max-w-5xl overflow-y-auto rounded-[22px] bg-white p-2 shadow-2xl sm:p-4 lg:rounded-[26px]"
       >
         <button
           type="button"
@@ -114,7 +114,7 @@ export default function QuickView({ product, onClose }) {
         </button>
 
         <div className="grid gap-3 md:grid-cols-[40%_minmax(0,1fr)]">
-          <div className="relative flex min-h-[260px] flex-col overflow-hidden rounded-[20px] border border-[#EEE7F0] bg-[#FBF9FC] sm:min-h-[340px] md:min-h-[440px]">
+          <div className="relative flex min-h-48 flex-col overflow-hidden rounded-[20px] border border-[#EEE7F0] bg-[#FBF9FC] sm:min-h-[340px] md:min-h-[440px]">
             <div className="relative flex flex-1 items-center justify-center p-5 sm:p-8">
               {product.image ? (
                 <Image
@@ -135,7 +135,7 @@ export default function QuickView({ product, onClose }) {
             </div>
 
             <div className="absolute bottom-4 left-4 z-10">
-              <span className="text-secondary inline-flex items-center gap-2 rounded-full border border-[#E8DEEA] bg-primary px-3 py-2 font-sans text-[10px] font-semibold tracking-wider uppercase">
+              <span className="text-white inline-flex items-center gap-2 rounded-full border border-[#E8DEEA] bg-primary px-3 py-2 font-sans text-[10px] font-semibold tracking-wider uppercase">
                 <FlaskConical size={14} />
                 Research Use Only
               </span>
@@ -170,11 +170,11 @@ export default function QuickView({ product, onClose }) {
                       disabled={item.inStock === false}
                       onClick={() => setSelectedVariant(index)}
                       aria-pressed={selected}
-                      className={`inline-flex items-center justify-center rounded-full border px-2 py-1 font-sans text-[12px] font-semibold whitespace-nowrap transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-40 ${
+                      className={`inline-flex h-[30px] shrink-0 items-center justify-center rounded-full border px-2.5 text-xs leading-none font-semibold whitespace-nowrap transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark sm:h-8 sm:px-3 sm:text-[13px] ${
                         selected
-                          ? "border-primary bg-primary text-white"
-                          : "text-primary hover:border-primary border-[#E8DFEA] bg-white hover:bg-[#E3F2FF]"
-                      }`}
+                          ? "border-secondary bg-secondary text-white shadow-sm"
+                          : "border-primary/20 bg-white text-dark hover:border-secondary/50 hover:bg-primary/5"
+                      } disabled:cursor-not-allowed disabled:opacity-40`}
                     >
                       {item.label}
                     </button>
@@ -183,22 +183,35 @@ export default function QuickView({ product, onClose }) {
               </div>
             </div>
 
-            <div className="my-4 h-px w-full bg-[#F0EAF1]" />
+            <div className="my-2 h-px w-full bg-[#F0EAF1]" />
 
             <div className="mb-4 flex items-center justify-between gap-3">
               <h3 className="font-sans text-xs font-semibold tracking-[0.12em] text-[#817586] uppercase">
                 Bundle & Save
               </h3>
-
-              <span className="bg-primary rounded-full px-3 py-1.5 font-sans text-[10px] font-bold text-white">
-                Up to 20% OFF
-              </span>
             </div>
 
-            <div className="grid grid-cols-3 gap-1.5 pt-4 sm:gap-2">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-7 pt-2 sm:gap-x-4 md:grid-cols-4">
               {PACK_OPTIONS.map((item, index) => {
                 const selected = selectedPack === item.quantity;
-                const bottleCount = Math.min(item.quantity, 3);
+                const bottleCount = Math.min(item.quantity, 6);
+
+                const bottlePositions = [
+                  { x: 0, y: 0, z: 6 },
+                  { x: -10, y: 2, z: 5 },
+                  { x: 10, y: 2, z: 5 },
+                  { x: -20, y: 4, z: 4 },
+                  { x: 20, y: 4, z: 4 },
+                  { x: 0, y: 6, z: 3 },
+                ];
+
+                const positions =
+                  bottleCount === 2
+                    ? [
+                        { x: -7, y: 0, z: 6 },
+                        { x: 7, y: 2, z: 5 },
+                      ]
+                    : bottlePositions.slice(0, bottleCount);
 
                 const discountedUnitPrice =
                   Math.round(
@@ -224,9 +237,9 @@ export default function QuickView({ product, onClose }) {
 
                     <span
                       className={`absolute -top-3 left-1/2 flex h-6 -translate-x-1/2 items-center justify-center rounded-full px-3 text-[10px] font-bold tracking-wide whitespace-nowrap ${
-                        index === 1
+                        index === 2
                           ? "bg-linear-to-r from-primary-dark to-primary text-white"
-                          : "border border-primary/20 bg-white text-primary-dark"
+                          : "border border-primary/20 bg-secondary text-white"
                       }`}
                     >
                       {item.discountPercent > 0
@@ -236,25 +249,24 @@ export default function QuickView({ product, onClose }) {
 
                     {/* Product Vials */}
 
-                    <span className="relative flex h-[60px] w-full items-center justify-center sm:h-[70px]">
-                      {Array.from({ length: bottleCount }).map((_, index) => (
+                    <span className="relative flex h-[60px] w-full items-center justify-center transition-transform duration-300 group-hover:-translate-y-1 sm:h-[70px]">
+                      {positions.map((position, index) => (
                         <span
                           key={index}
-                          className="absolute bottom-0 h-full w-[28px] sm:w-[36px]"
+                          className="absolute h-full w-[28px] sm:w-[36px]"
                           style={{
-                            left: `calc(50% + ${
-                              (index - (bottleCount - 1) / 2) * 15
-                            }px)`,
+                            left: `calc(50% + ${position.x}px)`,
+                            bottom: `${position.y}px`,
                             transform: "translateX(-50%)",
-                            zIndex: bottleCount - index,
+                            zIndex: position.z,
                           }}
                         >
                           <Image
                             src="/assets-a/pack.png"
                             alt=""
                             fill
-                            sizes="36px"
-                            className="object-contain drop-shadow-sm transition-transform duration-300 group-hover:-translate-y-1"
+                            sizes="(min-width: 640px) 36px, 28px"
+                            className="object-contain object-bottom drop-shadow-sm"
                           />
                         </span>
                       ))}
@@ -262,7 +274,7 @@ export default function QuickView({ product, onClose }) {
 
                     {/* Pack Quantity */}
 
-                    <span className="font-heading mt-3 text-sm leading-tight font-bold text-dark uppercase sm:text-base">
+                    <span className="font-heading mt-3 text-sm leading-tight font-semibold text-dark uppercase">
                       {item.label}
                     </span>
 
@@ -278,15 +290,6 @@ export default function QuickView({ product, onClose }) {
                       {item.discountPercent > 0
                         ? `${item.discountPercent}% OFF`
                         : "Regular Price"}
-                    </span>
-
-                    {/* Unit Price */}
-
-                    <span className="mt-2 text-xs font-medium text-muted">
-                      <strong className="font-semibold text-dark">
-                        {formatMoney(discountedUnitPrice)}
-                      </strong>{" "}
-                      each
                     </span>
                   </button>
                 );

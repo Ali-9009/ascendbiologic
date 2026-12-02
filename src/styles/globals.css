@@ -169,58 +169,74 @@
    ANNOUNCEMENT — WATERFALL PARTICLES
 ========================================== */
 
-.announcement-particle {
+/* ==========================================
+   PREMIUM ANNOUNCEMENT BAR
+========================================== */
+
+.announcement-premium {
   background: linear-gradient(
-    to bottom,
-    transparent,
-    var(--color-primary-light),
-    #b8fffc
+    110deg,
+    #e5f6f5 0%,
+    #f5fcfb 35%,
+    #ffffff 50%,
+    #f5fcfb 65%,
+    #e5f6f5 100%
   );
 
-  box-shadow: 0 0 6px rgb(69 200 197 / 40%);
-
-  animation-name: announcementWaterfall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-
-  will-change: transform, opacity;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 80%);
 }
 
-@keyframes announcementWaterfall {
+/* Animated Promotion Dot */
+
+.announcement-live-dot {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+
+  background: var(--color-primary-dark);
+}
+
+.announcement-live-dot::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1px solid var(--color-primary);
+
+  animation: announcementPulse 2s ease-out infinite;
+}
+
+@keyframes announcementPulse {
   0% {
-    transform: translate3d(0, -15px, 0) scaleY(0.7);
-    opacity: 0;
-  }
-
-  15% {
-    opacity: 0.8;
-  }
-
-  65% {
-    opacity: 0.6;
+    transform: scale(0.6);
+    opacity: 1;
   }
 
   100% {
-    transform: translate3d(4px, 75px, 0) scaleY(1.4);
+    transform: scale(1.8);
     opacity: 0;
   }
 }
 
-/* ==========================================
-   ANNOUNCEMENT — MOBILE MARQUEE
-========================================== */
+/* Discount Pills */
+
+.announcement-discount {
+  box-shadow:
+    inset 0 1px 2px rgb(255 255 255 / 90%),
+    0 2px 5px rgb(45 183 176 / 5%);
+}
+
+/* Continuous Mobile Marquee */
 
 .announcement-marquee {
-  animation: announcementMarquee 26s linear infinite;
+  animation: announcementScroll 30s linear infinite;
   will-change: transform;
 }
 
-.announcement-mobile:hover .announcement-marquee,
-.announcement-mobile:focus-within .announcement-marquee {
-  animation-play-state: paused;
-}
-
-@keyframes announcementMarquee {
+@keyframes announcementScroll {
   from {
     transform: translateX(0);
   }
@@ -230,6 +246,28 @@
   }
 }
 
+/* Pause on Hover */
+
+.announcement-mobile:hover .announcement-marquee {
+  animation-play-state: paused;
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-live-dot::before,
+  .announcement-marquee {
+    animation: none;
+  }
+
+  .announcement-mobile {
+    overflow-x: auto;
+  }
+
+  .announcement-marquee > [aria-hidden="true"] {
+    display: none;
+  }
+}
 /* ==========================================
    ANIMATED SNAKE BORDER
 ========================================== */
@@ -374,9 +412,32 @@
 /* primary btn */
 @layer components {
   .btn-primary {
-    @apply inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold whitespace-nowrap text-white sm:h-13 sm:px-9;
+    --mouse-x: 50%;
+    --mouse-y: 50%;
 
-    border: 1px solid #58ccc5;
+    @apply relative isolate inline-flex h-12 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full px-7 text-sm font-semibold whitespace-nowrap text-white sm:h-13 sm:px-9;
+
+    border: 0;
+    background: var(--color-secondary);
+
+    box-shadow:
+      0 4px 6px rgb(8 13 16 / 8%),
+      0 8px 20px rgb(8 13 16 / 18%),
+      0 15px 35px rgb(8 13 16 / 8%);
+
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s ease;
+  }
+
+  /* Cursor-Based Gradient Reveal */
+
+  .btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    pointer-events: none;
 
     background: linear-gradient(
       to bottom,
@@ -385,39 +446,40 @@
       #219f99 100%
     );
 
-    box-shadow:
-      inset 0 2px 3px rgb(255 255 255 / 45%),
-      0 4px 15px rgb(45 183 176 / 20%);
+    clip-path: circle(0% at var(--mouse-x) var(--mouse-y));
 
-    text-shadow: 0 1px 2px rgb(16 108 106 / 25%);
-
-    transition: all 0.3s ease-out;
+    transition: clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
+
+  /* Hover */
 
   .btn-primary:not(:disabled):hover {
-    transform: translateY(-2px);
-
-    background: linear-gradient(
-      to bottom,
-      #65d6cf 0%,
-      #39c1ba 50%,
-      #25aaa4 100%
-    );
+    transform: translateY(-3px);
 
     box-shadow:
-      inset 0 2px 3px rgb(255 255 255 / 55%),
-      0 0 25px rgb(45 183 176 / 40%),
-      0 0 50px rgb(45 183 176 / 12%);
+      0 5px 10px rgb(45 183 176 / 15%),
+      0 10px 25px rgb(45 183 176 / 35%),
+      0 20px 45px rgb(45 183 176 / 18%);
   }
 
-  .btn-primary:not(:disabled):active {
-    transform: scale(0.98);
+  .btn-primary:not(:disabled):hover::before {
+    clip-path: circle(150% at var(--mouse-x) var(--mouse-y));
   }
+
+  /* Active */
+
+  .btn-primary:not(:disabled):active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  /* Keyboard Focus */
 
   .btn-primary:focus-visible {
     outline: 2px solid var(--color-primary-dark);
-    outline-offset: 3px;
+    outline-offset: 4px;
   }
+
+  /* Disabled */
 
   .btn-primary:disabled {
     cursor: not-allowed;
@@ -427,7 +489,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn-primary {
+  .btn-primary,
+  .btn-primary::before {
     transition: none;
   }
 
@@ -1324,6 +1387,46 @@
   .research-certificate-card:hover,
   .research-certificate-card:hover .research-document-icon,
   .research-navigation-tab:hover svg {
+    transform: none;
+  }
+}
+
+/* pdp card */
+/* Continuous Product Slider */
+
+.continuous-product-slider .swiper-wrapper {
+  transition-timing-function: linear !important;
+}
+
+/* Premium Showcase Card */
+
+.showcase-product-card {
+  box-shadow: 0 4px 15px rgb(8 13 16 / 3%);
+
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .showcase-product-card:hover {
+    transform: translateY(-4px);
+
+    border-color: rgb(45 183 176 / 40%);
+
+    box-shadow:
+      0 12px 30px rgb(45 183 176 / 10%),
+      0 4px 10px rgb(8 13 16 / 4%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-product-card {
+    transition: none;
+  }
+
+  .showcase-product-card:hover {
     transform: none;
   }
 }

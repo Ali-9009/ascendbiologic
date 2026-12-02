@@ -90,20 +90,30 @@ function PaymentMethods() {
 
 export default function Footer() {
   return (
-    <footer className="relative isolate w-full overflow-hidden border-t border-primary/10 bg-linear-to-b from-white via-accent-light/60 to-accent text-dark">
+    <footer className="relative isolate w-full overflow-hidden border-t border-white/10 bg-secondary text-white">
       {/* Subtle Background Grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(45,183,176,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(45,183,176,0.045)_1px,transparent_1px)] bg-size-[48px_48px] mask-[linear-gradient(to_bottom,transparent,black)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(45,183,176,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(45,183,176,0.035)_1px,transparent_1px)] bg-size-[48px_48px] mask-[linear-gradient(to_bottom,transparent,black)]"
+      />
+
+      {/* Soft Ambient Highlights */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 -left-32 size-[400px] rounded-full bg-primary/5 blur-[120px]"
+      />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 bottom-0 size-[400px] rounded-full bg-primary/8 blur-[150px]"
       />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* =====================================
-            MAIN FOOTER
-        ===================================== */}
+        {/* Main Footer */}
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-8 pb-10 sm:pt-16 sm:pb-10 lg:grid-cols-[1.5fr_0.8fr_0.8fr_0.9fr] lg:gap-12 lg:pt-14">
           {/* Brand Column */}
+
           <div className="col-span-2 lg:col-span-1">
             <Link
               href="/"
@@ -115,31 +125,33 @@ export default function Footer() {
                 alt="Ascend Biologic"
                 width={200}
                 height={100}
-                className="h-auto w-36 sm:w-44"
+                className="h-auto w-36 brightness-0 invert sm:w-44"
               />
             </Link>
 
-            <p className="max-w-[330px] text-sm leading-[1.85] text-muted">
+            <p className="max-w-[330px] text-sm leading-[1.85] text-white">
               Advancing scientific exploration through a diverse collection of
               research peptides and laboratory compounds.
             </p>
           </div>
 
           {/* Navigation Columns */}
+
           {footerLinks.map((column) => (
             <nav
               key={column.title}
               aria-label={`${column.title} footer links`}
               className="min-w-0"
             >
-              <h3 className="font-heading text-base font-bold tracking-tight text-dark">
+              <h3 className="font-heading text-base font-bold tracking-tight text-white">
                 {column.title}
               </h3>
 
               {/* Heading Accent */}
+
               <span
                 aria-hidden="true"
-                className="mt-3 mb-5 block h-0.5 w-7 rounded-full bg-linear-to-r from-primary-dark to-primary/20"
+                className="mt-3 mb-5 block h-0.5 w-8 rounded-full bg-linear-to-r from-primary to-primary/10"
               />
 
               <ul className="space-y-3.5">
@@ -147,14 +159,14 @@ export default function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="group inline-flex items-center gap-1.5 text-sm text-muted transition-colors duration-300 hover:text-primary-dark"
+                      className="group inline-flex items-center gap-1.5 text-md text-white transition-colors duration-300 hover:text-primary-light"
                     >
                       {link.label ?? link.name}
 
                       <ArrowUpRight
                         aria-hidden="true"
                         size={12}
-                        className="-translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                        className="-translate-x-1 text-primary-light opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
                       />
                     </Link>
                   </li>
@@ -164,28 +176,33 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* =====================================
-            FDA DISCLAIMER
-        ===================================== */}
+        {/* FDA Disclaimer */}
 
         <section
           aria-labelledby="footer-fda-title"
-          className="rounded-2xl border border-primary/10 bg-white/65 p-4 sm:rounded-3xl sm:p-6"
+          className="relative isolate overflow-hidden rounded-2xl border border-white/10 bg-linear-to-br from-white/5 to-white/2 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] sm:rounded-3xl sm:p-6"
         >
-          <div className="flex items-center gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-primary/15 bg-accent text-primary-dark sm:size-10">
-              <ShieldAlert size={20} strokeWidth={1.7} />
+          {/* Subtle Highlight */}
+
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 -right-20 size-52 rounded-full bg-primary/5 blur-3xl"
+          />
+
+          <div className="relative flex items-center gap-3">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary-light shadow-sm sm:size-10">
+              <ShieldAlert size={20} strokeWidth={1.7} aria-hidden="true" />
             </span>
 
             <h3
               id="footer-fda-title"
-              className="font-heading text-base font-semibold text-dark sm:text-lg"
+              className="font-heading text-base font-semibold text-white sm:text-lg"
             >
               FDA Disclaimer
             </h3>
           </div>
 
-          <p className="mt-3 text-xs leading-[1.9] text-muted sm:text-[13px]">
+          <p className="relative mt-3 text-xs leading-[1.9] text-white/80 sm:text-[13px]">
             These products have not been evaluated or approved by the United
             States Food and Drug Administration, and no statement published on
             this site has been evaluated by it. They are not drugs, foods,
@@ -196,17 +213,15 @@ export default function Footer() {
           </p>
         </section>
 
-        {/* =====================================
-            PAYMENT METHODS
-        ===================================== */}
+        {/* Payment Methods */}
 
-        <div className="mt-7 flex flex-col gap-5 border-b border-primary/15 pb-7 sm:mt-9 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-7 flex flex-col gap-5 border-b border-white/10 pb-7 sm:mt-9 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="font-heading text-sm font-bold text-dark">
+            <h3 className="font-heading text-sm font-bold text-white">
               Payment Methods
             </h3>
 
-            <p className="mt-1.5 text-xs text-muted">
+            <p className="mt-1.5 text-xs text-white/80">
               Payment options available at checkout.
             </p>
           </div>
@@ -214,24 +229,23 @@ export default function Footer() {
           <PaymentMethods />
         </div>
 
-        {/* =====================================
-            COPYRIGHT
-        ===================================== */}
+        {/* Copyright */}
 
         <div className="flex flex-col items-center justify-between gap-3 py-6 text-center sm:flex-row sm:text-left">
-          <p className="text-xs text-muted">
+          <p className="text-xs text-white/80">
             © {new Date().getFullYear()} Ascend Biologic. All rights reserved.
           </p>
 
-          <p className="flex items-center gap-2 text-xs font-medium text-primary-dark">
-            <span className="size-1.5 rounded-full bg-primary" />
+          <p className="flex items-center gap-2 text-xs font-medium text-primary-light">
+            <span className="relative flex size-2 items-center justify-center">
+              <span className="absolute size-full animate-ping rounded-full bg-primary opacity-50 motion-reduce:animate-none" />
+              <span className="relative size-1.5 rounded-full bg-primary" />
+            </span>
             Advancing Scientific Research.
           </p>
         </div>
 
-        {/* =====================================
-            PREMIUM BRAND WATERMARK
-        ===================================== */}
+        {/* Premium Brand Watermark */}
 
         <div
           aria-hidden="true"
@@ -252,13 +266,20 @@ export default function Footer() {
               >
                 <stop
                   offset="0%"
-                  stopColor="var(--color-primary)"
-                  stopOpacity="0.18"
+                  stopColor="var(--color-primary-light)"
+                  stopOpacity="0.25"
                 />
+
+                <stop
+                  offset="55%"
+                  stopColor="var(--color-primary)"
+                  stopOpacity="0.12"
+                />
+
                 <stop
                   offset="100%"
                   stopColor="var(--color-primary)"
-                  stopOpacity="0.03"
+                  stopOpacity="0.015"
                 />
               </linearGradient>
             </defs>

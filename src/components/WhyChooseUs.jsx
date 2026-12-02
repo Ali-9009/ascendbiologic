@@ -5,16 +5,16 @@ import Script from "next/script";
 const features = [
   {
     number: "01",
-    title: "Research Network",
+    title: "Consistent Results",
     description:
-      "Diverse research peptides for scientific and laboratory applications.",
+      "The same testing and documentation for every batch, every single time.",
     icon: "/icons/network.json",
   },
   {
     number: "02",
-    title: "High-Purity Compounds",
+    title: "Premium Quality Standards",
     description:
-      "Research compounds focused on quality, consistency, and precision.",
+      "99%+ purity and uncompromising standards, with every batch 5x tested.",
     icon: "/icons/content.json",
   },
   {
@@ -26,10 +26,10 @@ const features = [
   },
   {
     number: "04",
-    title: "Reliable Order Handling",
+    title: "Verified USA Lab Reports",
     description:
-      "Carefully prepared and securely packaged orders with attention to detail.",
-    icon: "/icons/order.json",
+      "Transparent COAs, independently tested by accredited US labs.",
+    icon: "/icons/verified.json",
   },
   {
     number: "05",
@@ -40,7 +40,7 @@ const features = [
   },
   {
     number: "06",
-    title: "Fast & Secure Delivery",
+    title: "Fast Same-Day Shipping",
     description:
       "Protective packaging and dependable shipping for secure delivery.",
     icon: "/icons/truck.json",
@@ -48,46 +48,74 @@ const features = [
 ];
 
 function FeatureCard({ feature, index }) {
+  const handleMouseMove = (event) => {
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
+
+    card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+    card.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
+  };
   return (
-    <article
+    <div
       data-aos="fade-up"
       data-aos-delay={(index % 3) * 100}
-      className="group bg-white relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-primary/15 p-3.5 transition-[border-color,box-shadow,translate] duration-500 ease-out hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_15px_40px_-15px_rgba(45,183,176,0.2)] motion-reduce:hover:translate-y-0 sm:rounded-3xl sm:p-7 lg:p-8"
+      className="h-full min-w-0"
     >
-      {/* Running Border */}
-      <span
-        aria-hidden="true"
-        className="feature-snake-border pointer-events-none absolute inset-0 z-20 rounded-[inherit]"
-        style={{ "--card-index": index }}
-      />
+      <article
+        onPointerMove={handleMouseMove}
+        className="ascend-benefit-card group relative isolate flex h-full min-w-0 flex-col rounded-2xl p-px sm:rounded-[26px]"
+      >
+        {/* Animated Border */}
+        <span aria-hidden="true" className="ascend-benefit-border" />
 
-      {/* Animated Icon */}
-      <div className="relative flex items-start justify-between">
-        <div
-          aria-hidden="true"
-          className="flex size-11 items-center justify-center rounded-xl border border-white bg-linear-to-br from-white/90 to-white/30 shadow-sm transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:border-primary/20 group-hover:bg-white group-hover:shadow-md motion-reduce:transform-none sm:size-16 sm:rounded-2xl"
-        >
-          <lord-icon
-            src={feature.icon}
-            trigger="loop"
-            delay="2000"
-            colors="primary:#168b89,secondary:#2db7b0"
-            className="size-8 sm:size-[46px]"
-          />
+        {/* Card Surface */}
+        <div className="ascend-benefit-surface relative isolate flex h-full flex-1 flex-col overflow-hidden rounded-[15px] p-3.5 sm:rounded-[25px] sm:p-7 lg:p-8">
+          {/* Cursor Spotlight */}
+          <span aria-hidden="true" className="ascend-benefit-spotlight" />
+
+          {/* Moving Glass Reflection */}
+          <span aria-hidden="true" className="ascend-benefit-reflection" />
+
+          {/* Decorative Rings */}
+          <div aria-hidden="true" className="ascend-benefit-rings">
+            <span />
+            <span />
+            <span />
+          </div>
+
+          {/* Animated Lordicon */}
+          <div className="relative z-10 flex items-start justify-between">
+            <div aria-hidden="true" className="ascend-benefit-icon">
+              <lord-icon
+                src={feature.icon}
+                trigger="loop"
+                delay="2000"
+                colors="primary:#168b89,secondary:#2db7b0"
+                className="size-9 sm:size-[46px]"
+              />
+            </div>
+          </div>
+
+          {/* Content */}
+          <div className="relative z-10 mt-4 flex flex-1 flex-col sm:mt-7">
+            <h3 className="font-heading text-[15px] leading-[1.3] font-semibold tracking-tight text-dark transition-colors duration-300 group-hover:text-primary-dark sm:text-[20px]">
+              {feature.title}
+            </h3>
+
+            <p className="mt-2 max-w-sm text-[12px] leading-relaxed text-muted sm:mt-3 sm:text-[15px] sm:leading-[1.8]">
+              {feature.description}
+            </p>
+
+            {/* Animated Bottom Accent */}
+            <div className="mt-auto pt-4 sm:pt-6">
+              <div aria-hidden="true" className="ascend-benefit-line">
+                <span />
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-
-      {/* Content */}
-      <div className="relative mt-3 flex flex-1 flex-col sm:mt-4">
-        <h3 className="font-heading text-[15px] leading-[1.3] font-semibold tracking-tight text-dark transition-colors duration-500 group-hover:text-primary-dark sm:text-[23px]">
-          {feature.title}
-        </h3>
-
-        <p className="mt-2 max-w-sm text-[12px] leading-relaxed text-dark/65 transition-colors duration-500 group-hover:text-dark/80 sm:mt-3 sm:text-[15px] sm:leading-[1.8]">
-          {feature.description}
-        </p>
-      </div>
-    </article>
+      </article>
+    </div>
   );
 }
 
@@ -96,7 +124,7 @@ export default function WhyChooseUs() {
     <section
       id="why"
       aria-labelledby="why-title"
-      className="relative isolate overflow-hidden bg-primary/2 px-4 py-12 sm:px-6 md:py-16 lg:px-8"
+      className="relative isolate overflow-hidden px-4 sm:px-6 lg:px-8"
     >
       <Script
         src="https://cdn.lordicon.com/lordicon.js"
@@ -105,7 +133,7 @@ export default function WhyChooseUs() {
 
       <div className="relative mx-auto max-w-7xl">
         {/* Section Header */}
-        <header className="mx-auto mb-10 max-w-4xl text-center sm:mb-14">
+        <header className="mx-auto mb-8 max-w-4xl text-center">
           <h2 id="why-title" data-aos="fade-up" className="section-heading">
             Why Choose <span className="text-primary">Ascend Biologic?</span>
           </h2>
