@@ -191,14 +191,14 @@ function MobileSidebar({ open, onClose, pathname }) {
                   aria-current={active ? "page" : undefined}
                   className={`flex items-center justify-between rounded-xl px-4 py-3.5 font-sans text-sm font-semibold transition-colors ${
                     active
-                      ? "text-primary bg-[#E3F2FF]"
+                      ? "text-white bg-secondary"
                       : "hover:text-primary text-[#514653]"
                   }`}
                 >
                   {link.name}
                   <ChevronRight
                     size={17}
-                    className={active ? "text-primary" : "text-[#B6A7BA]"}
+                    className={active ? "text-white" : "text-[#B6A7BA]"}
                   />
                 </Link>
               );

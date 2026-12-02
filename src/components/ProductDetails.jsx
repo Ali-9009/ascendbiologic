@@ -339,7 +339,7 @@ function Assurance({ product }) {
           const content = (
             <div className="flex min-w-0 items-start gap-2.5">
               <span className="text-primary flex size-8 shrink-0 items-center justify-center rounded-lg border border-[#D0EAF0] bg-white sm:size-9">
-                <Icon size={17} strokeWidth={1.7} />
+                <Icon size={26} strokeWidth={1.7} />
               </span>
 
               <div className="min-w-0 flex-1">
@@ -400,9 +400,9 @@ function ProductAccordion({ title, children }) {
           {title}
         </span>
 
-        <span className="text-primary flex size-9 shrink-0 items-center justify-center rounded-full bg-[#E3F2FF]">
+        <span className="text-white flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary">
           <ChevronDown
-            size={18}
+            size={20}
             className="transition-transform duration-300 group-open:rotate-180"
           />
         </span>
@@ -857,7 +857,7 @@ export default function ProductDetails({ product }) {
               {variant?.label} · {totalBottles} bottles
             </p>
 
-            <p className="font-heading text-primary text-xl">
+            <p className="font-heading text-secondary text-xl">
               {hasPrice ? money(totalPrice) : "Unavailable"}
             </p>
           </div>

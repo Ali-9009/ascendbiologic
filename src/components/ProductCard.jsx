@@ -108,7 +108,7 @@ export default function ProductCard({ product, onQuickView }) {
         </button>
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col px-1 pt-4 pb-1 sm:px-1.5 sm:pt-5">
+      <div className="flex min-w-0 flex-1 flex-col px-1 pt-2 pb-1 sm:px-1.5 sm:pt-5">
         <Link
           href={`/products/${product.slug}`}
           className="block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-dark"

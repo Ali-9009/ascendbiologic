@@ -146,7 +146,7 @@ function VerificationLogo({ logoRef }) {
         {/* Website Logo */}
         <div className="relative h-[65%] w-[85%]">
           <Image
-            src="/assets-a/ascendbiologic.webp"
+            src="/assets-a/ascendbiologic.png"
             alt="Ascend Biologic"
             fill
             sizes="(max-width: 640px) 160px, 240px"

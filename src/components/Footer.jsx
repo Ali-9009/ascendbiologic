@@ -121,7 +121,7 @@ export default function Footer() {
               className="inline-flex items-center"
             >
               <Image
-                src="/assets-a/ascendbiologic.webp"
+                src="/assets-a/ascendbiologic.png"
                 alt="Ascend Biologic"
                 width={200}
                 height={100}

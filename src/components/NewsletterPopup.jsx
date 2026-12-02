@@ -210,7 +210,7 @@ I agree to receive research updates, restock alerts, and offers from Ascend Biol
 
               <div className="relative z-10 min-w-0 flex-1 md:w-full md:flex-none md:text-center">
                 <Image
-                  src="/assets-a/ascendbiologic.webp"
+                  src="/assets-a/ascendbiologic.png"
                   alt="Ascend Biologics"
                   width={200}
                   height={100}

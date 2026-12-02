@@ -66,7 +66,7 @@ export default function AboutUsPage() {
           />
 
           {/* Content */}
-          <div className="relative z-10 flex w-full flex-col items-start px-6 pt-10 pb-70 sm:px-10 sm:pt-12 sm:pb-[440px] md:px-12 md:pt-14 md:pb-110 lg:min-h-120 lg:justify-center lg:px-16 lg:py-14">
+          <div className="relative z-10 flex w-full flex-col items-start px-6 pt-10 pb-80 sm:px-10 sm:pt-12 sm:pb-[440px] md:px-12 md:pt-14 md:pb-110 lg:min-h-120 lg:justify-center lg:px-16 lg:py-14">
             <div className="w-full max-w-[520px]">
               {/* Heading */}
               <h1

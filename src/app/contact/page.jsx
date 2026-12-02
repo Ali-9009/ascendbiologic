@@ -151,65 +151,7 @@ ${form.message}`;
         aria-label="Contact Ascend Biologic"
         className="px-4 py-10 sm:px-6 sm:py-14 lg:px-10 lg:py-16"
       >
-        <div className="mx-auto grid max-w-7xl items-stretch gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8">
-          {/* =====================================
-              LEFT — CONTACT INFORMATION
-          ===================================== */}
-
-          <section
-            aria-labelledby="contact-info-heading"
-            className="hero-glass relative isolate overflow-hidden rounded-3xl border border-primary/15 p-5 sm:p-8 lg:p-9"
-          >
-            <div className="relative z-10">
-              {/* Heading */}
-
-              <h2
-                id="contact-info-heading"
-                className="font-heading text-[clamp(1.8rem,3vw,2.6rem)] leading-tight font-semibold tracking-[-0.045em] text-dark"
-              >
-                Support for
-                <span className="block text-primary">Your Research.</span>
-              </h2>
-
-              <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
-                Questions about our compounds or your order? Reach out to our
-                team.
-              </p>
-
-              {/* Contact Methods */}
-
-              <div className="mt-7 space-y-3">
-                {contactMethods.map((method) => (
-                  <ContactMethod key={method.title} method={method} />
-                ))}
-              </div>
-
-              {/* Business Hours */}
-
-              <div className="mt-6 flex items-start gap-3 border-t border-primary/15 pt-6">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-white/70 text-primary-dark">
-                  <Clock3 size={20} strokeWidth={1.7} />
-                </span>
-
-                <div>
-                  <h3 className="text-sm font-semibold text-dark">
-                    Business Hours
-                  </h3>
-
-                  <p className="mt-1.5 text-sm leading-6 text-muted">
-                    Monday – Friday
-                    <br />
-                    9:00 AM – 5:00 PM PST
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* =====================================
-              RIGHT — CONTACT FORM
-          ===================================== */}
-
+        <div className="mx-auto grid max-w-7xl items-stretch gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-8">
           <section
             aria-labelledby="contact-form-heading"
             className="min-w-0 rounded-3xl border border-primary/15 bg-white p-5 shadow-[0_8px_40px_rgba(8,13,16,0.035)] sm:p-8 lg:p-9"
@@ -353,6 +295,56 @@ ${form.message}`;
                 </p>
               </div>
             </form>
+          </section>
+
+          <section
+            aria-labelledby="contact-info-heading"
+            className="hero-glass relative isolate overflow-hidden rounded-3xl border border-primary/15 p-5 sm:p-8 lg:p-9"
+          >
+            <div className="relative z-10">
+              {/* Heading */}
+
+              <h2
+                id="contact-info-heading"
+                className="font-heading text-[clamp(1.8rem,3vw,2.6rem)] leading-tight font-semibold tracking-[-0.045em] text-dark"
+              >
+                Support for
+                <span className="block text-primary">Your Research.</span>
+              </h2>
+
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+                Questions about our compounds or your order? Reach out to our
+                team.
+              </p>
+
+              {/* Contact Methods */}
+
+              <div className="mt-7 space-y-3">
+                {contactMethods.map((method) => (
+                  <ContactMethod key={method.title} method={method} />
+                ))}
+              </div>
+
+              {/* Business Hours */}
+
+              <div className="mt-6 flex items-start gap-3 border-t border-primary/15 pt-6">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-white/70 text-primary-dark">
+                  <Clock3 size={20} strokeWidth={1.7} />
+                </span>
+
+                <div>
+                  <h3 className="text-sm font-semibold text-dark">
+                    Business Hours
+                  </h3>
+
+                  <p className="mt-1.5 text-sm leading-6 text-muted">
+                    Monday – Friday
+                    <br />
+                    9:00 AM – 5:00 PM PST
+                  </p>
+                </div>
+              </div>
+            </div>
           </section>
         </div>
       </section>

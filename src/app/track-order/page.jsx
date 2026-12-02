@@ -182,7 +182,7 @@ function TrackingPhone({ phase, order, currentStep, progress }) {
           <div className="flex items-center justify-between gap-3">
             <Link href="/" aria-label="Ascend Biologic homepage">
               <Image
-                src="/assets-a/ascendbiologic.webp"
+                src="/assets-a/ascendbiologic.png"
                 alt="Ascend Biologic"
                 width={130}
                 height={80}

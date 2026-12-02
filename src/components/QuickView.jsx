@@ -185,13 +185,13 @@ export default function QuickView({ product, onClose }) {
 
             <div className="my-2 h-px w-full bg-[#F0EAF1]" />
 
-            <div className="mb-4 flex items-center justify-between gap-3">
+            <div className="mb-2 flex items-center justify-between gap-3">
               <h3 className="font-sans text-xs font-semibold tracking-[0.12em] text-[#817586] uppercase">
                 Bundle & Save
               </h3>
             </div>
 
-            <div className="grid grid-cols-2 gap-x-3 gap-y-7 pt-2 sm:gap-x-4 md:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-3 pt-2 sm:gap-x-4 md:grid-cols-4">
               {PACK_OPTIONS.map((item, index) => {
                 const selected = selectedPack === item.quantity;
                 const bottleCount = Math.min(item.quantity, 6);
@@ -227,26 +227,12 @@ export default function QuickView({ product, onClose }) {
                     disabled={
                       variant?.inStock === false || item.quantity > stock
                     }
-                    className={`group relative flex min-w-0 flex-col items-center rounded-2xl border px-2 pt-5 pb-4 text-center transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-40 sm:px-3 ${
+                    className={`group relative flex min-w-0 flex-col items-center rounded-2xl border px-2 pt-3 pb-3 text-center transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-40 sm:px-3 ${
                       selected
                         ? "border-primary bg-primary/10 ring-1 ring-primary shadow-sm"
                         : "border-primary/15 bg-white enabled:hover:-translate-y-0.5 enabled:hover:border-primary/50 enabled:hover:bg-primary/2"
                     }`}
                   >
-                    {/* Savings Badge */}
-
-                    <span
-                      className={`absolute -top-3 left-1/2 flex h-6 -translate-x-1/2 items-center justify-center rounded-full px-3 text-[10px] font-bold tracking-wide whitespace-nowrap ${
-                        index === 2
-                          ? "bg-linear-to-r from-primary-dark to-primary text-white"
-                          : "border border-primary/20 bg-secondary text-white"
-                      }`}
-                    >
-                      {item.discountPercent > 0
-                        ? `SAVE ${item.discountPercent}%`
-                        : "STANDARD"}
-                    </span>
-
                     {/* Product Vials */}
 
                     <span className="relative flex h-[60px] w-full items-center justify-center transition-transform duration-300 group-hover:-translate-y-1 sm:h-[70px]">
