@@ -23,7 +23,7 @@
   --color-background: #ffffff;
   --color-surface: #f4f8f9;
   --color-text: #111c21;
-  --color-muted: #65747c;
+  --color-muted: #2e3a40;
   --color-silver: #a1abb3;
   --color-border: #dce5e8;
 
@@ -125,48 +125,174 @@
    HERO — FLOATING PRODUCTS
 ========================================== */
 
-.hero-vial-left {
-  animation: heroFloatLeft 5s ease-in-out infinite;
+/* Same stage as the Voltera hero: two tilted vials behind, one upright in
+   front. The stage fills the slot page.jsx gives it. */
+.hero-vial-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  isolation: isolate;
 }
 
-.hero-vial-center {
-  animation: heroFloatCenter 6s ease-in-out infinite;
+.hero-vial-cluster {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Moved by Hero.tsx's requestAnimationFrame loop, one write per frame. */
+  will-change: transform;
 }
 
-.hero-vial-right {
-  animation: heroFloatRight 5.5s ease-in-out infinite;
+.hero-vial {
+  position: absolute;
+  bottom: var(--vial-bottom);
+  left: var(--vial-left);
+  height: var(--vial-height);
+  aspect-ratio: 340 / 689;
+  transform: translateX(-50%) rotate(var(--vial-tilt));
 }
 
-@keyframes heroFloatLeft {
+.hero-vial--left,
+.hero-vial--right {
+  --vial-bottom: 15%;
+  --vial-height: 73%;
+}
+
+.hero-vial--left {
+  --vial-left: 27%;
+  --vial-tilt: -14deg;
+}
+
+.hero-vial--right {
+  --vial-left: 73%;
+  --vial-tilt: 14deg;
+}
+
+.hero-vial--front {
+  --vial-left: 50%;
+  --vial-bottom: 8%;
+  --vial-height: 87%;
+  --vial-tilt: 0deg;
+  z-index: 1;
+}
+
+.hero-vial-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 14px rgb(8 13 16 / 18%));
+  /* Own GPU layer: the drop shadow is drawn once, then only moved. */
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.hero-vial-arrival {
+  width: 100%;
+  height: 100%;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-vial-arrival {
+    animation: hero-arrive 1.7s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  }
+
+  .hero-vial--left {
+    --start-x: -156%;
+    --start-angle: -18deg;
+    --overshoot-x: 16%;
+    --overshoot-angle: 2deg;
+  }
+
+  .hero-vial--right {
+    --start-x: 156%;
+    --start-angle: 18deg;
+    --overshoot-x: -16%;
+    --overshoot-angle: -2deg;
+  }
+
+  .hero-vial--front {
+    --start-x: 172%;
+    --start-y: 29%;
+    --start-angle: 16deg;
+    --start-scale: 0.84;
+    --overshoot-x: -12%;
+    --overshoot-angle: -1.3deg;
+  }
+
+  .hero-vial--front .hero-vial-arrival {
+    animation-duration: 1.6s;
+  }
+
+  .hero-vial-image {
+    animation: hero-float-back 15.5s ease-in-out infinite;
+  }
+
+  .hero-vial--right .hero-vial-image {
+    animation-delay: -3s;
+  }
+
+  .hero-vial--front .hero-vial-image {
+    animation: hero-float-front 12.8s ease-in-out infinite;
+  }
+}
+
+/* Hold the first frame until the visitor can see the loaded vials. */
+html:not([data-researcher-verified]) .hero-vial-stage :is(.hero-vial-arrival, .hero-vial-image),
+.hero-vial-stage:not([data-ready]) :is(.hero-vial-arrival, .hero-vial-image) {
+  animation-play-state: paused;
+}
+
+@keyframes hero-arrive {
+  from {
+    opacity: 0.25;
+    transform: translate3d(var(--start-x), var(--start-y, 19%), 0)
+      rotate(var(--start-angle)) scale(var(--start-scale, 0.78));
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(var(--overshoot-x), -3.2%, 0)
+      rotate(var(--overshoot-angle)) scale(1.01);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-float-back {
   0%,
   100% {
-    transform: translateY(0) rotate(-13deg);
+    transform: translate3d(-3px, 4px, 0) rotate(-1.1deg) scale(0.995);
   }
-
-  50% {
-    transform: translateY(-17px) rotate(-10deg);
+  42% {
+    transform: translate3d(7px, -17px, 0) rotate(1.35deg) scale(1.01);
   }
-}
-
-@keyframes heroFloatCenter {
-  0%,
-  100% {
-    transform: translateY(-8px) rotate(0deg);
-  }
-
-  50% {
-    transform: translateY(-28px) rotate(1.5deg);
+  72% {
+    transform: translate3d(1px, -8px, 0) rotate(-0.35deg);
   }
 }
 
-@keyframes heroFloatRight {
+@keyframes hero-float-front {
   0%,
   100% {
-    transform: translateY(-4px) rotate(13deg);
+    transform: translate3d(4px, -3px, 0) rotate(0.65deg);
+  }
+  38% {
+    transform: translate3d(-7px, -13px, 0) rotate(-0.9deg);
+  }
+  76% {
+    transform: translate3d(2px, -19px, 0) rotate(0.3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-vial-image {
+    animation: none;
   }
 
-  50% {
-    transform: translateY(-21px) rotate(10deg);
+  .hero-vial-cluster {
+    transform: none !important;
   }
 }
 
@@ -361,9 +487,6 @@
 
   .announcement-particle,
   .announcement-marquee,
-  .hero-vial-left,
-  .hero-vial-center,
-  .hero-vial-right,
   .feature-snake-border,
   .verification-orbit,
   .verification-orbit-reverse,
@@ -385,20 +508,6 @@
   .announcement-mobile {
     overflow-x: auto;
     scrollbar-width: thin;
-  }
-
-  /* Static Product Positions */
-
-  .hero-vial-left {
-    transform: rotate(-13deg);
-  }
-
-  .hero-vial-center {
-    transform: none;
-  }
-
-  .hero-vial-right {
-    transform: rotate(13deg);
   }
 
   /* Disable AOS Animations */
@@ -877,18 +986,30 @@
    CURSOR-FOLLOWING SPOTLIGHT
 ========================================== */
 
+/* A fixed 560px glow moved with transform, so following the pointer only
+   re-composites the layer instead of repainting the whole card. */
 .ascend-benefit-spotlight {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   z-index: -1;
+  width: 560px;
+  height: 560px;
   pointer-events: none;
 
   background: radial-gradient(
-    280px circle at var(--mouse-x) var(--mouse-y),
+    circle closest-side,
     rgb(45 183 176 / 15%),
     rgb(45 183 176 / 4%) 45%,
     transparent 75%
   );
+
+  transform: translate3d(
+    calc(var(--mouse-x, 50%) - 280px),
+    calc(var(--mouse-y, 50%) - 280px),
+    0
+  );
+  will-change: transform, opacity;
 
   opacity: 0;
   transition: opacity 0.5s ease;
@@ -1080,9 +1201,11 @@
   }
 }
 
+/* Moves with transform (GPU) instead of `left`, which re-ran layout every
+   frame. 455% of the strip's own width = the old -100% → 150% card sweep. */
 @keyframes ascendBenefitShine {
   0% {
-    left: -100%;
+    transform: translateX(0) rotate(25deg);
     opacity: 0;
   }
 
@@ -1091,7 +1214,7 @@
   }
 
   100% {
-    left: 150%;
+    transform: translateX(455%) rotate(25deg);
     opacity: 0;
   }
 }
@@ -1110,10 +1233,6 @@
   .ascend-benefit-icon svg {
     width: 25px;
     height: 25px;
-  }
-
-  .ascend-benefit-card {
-    min-height: 220px;
   }
 
   .ascend-benefit-rings {
@@ -1408,17 +1527,18 @@
 
 @media (max-width: 639px) {
   .hero-testing-pill {
-    gap: 12px;
-    padding: 10px 14px;
+    gap: 8px;
+    min-height: 44px;
+    padding: 4px 10px;
     border-radius: 15px;
   }
 
   .hero-testing-count {
-    padding-right: 14px;
+    padding-right: 8px;
   }
 
   .hero-testing-count > span {
-    font-size: 36px;
+    font-size: 26px;
   }
 
   .hero-testing-pill > span:last-child > span:first-child {
@@ -1460,10 +1580,6 @@
 .announcement-snowflake:nth-child(3n) {
   background: white;
   box-shadow: 0 0 5px rgb(255 255 255 / 80%);
-}
-
-.announcement-snowflake:nth-child(4n) {
-  filter: blur(1px);
 }
 
 @keyframes announcementSnowfall {
@@ -1520,10 +1636,6 @@
   box-shadow: 0 0 6px rgb(45 183 176 / 20%);
 }
 
-.verification-snowflake:nth-child(4n) {
-  filter: blur(1px);
-}
-
 @keyframes verificationSnowfall {
   0% {
     transform: translate3d(0, -20px, 0);
@@ -1548,50 +1660,11 @@
   }
 }
 
-/* Floating Vial */
-
-.verification-vial {
-  animation: verificationVialFloat 5s ease-in-out infinite;
-}
-
-@keyframes verificationVialFloat {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-2deg);
-  }
-
-  50% {
-    transform: translateY(-12px) rotate(2deg);
-  }
-}
-
-/* Floating Verification Badge */
-
-.verification-floating-badge {
-  animation: verificationBadgeFloat 4s ease-in-out infinite;
-}
-
-@keyframes verificationBadgeFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(7px);
-  }
-}
-
 /* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
   .verification-snowflake {
     display: none;
-  }
-
-  .verification-vial,
-  .verification-floating-badge {
-    animation: none;
   }
 }
 
@@ -1688,6 +1761,43 @@
   }
 
   .laboratory-track > [aria-hidden="true"] {
+    display: none;
+  }
+}
+/* ==========================================
+   PAUSE LOOPS WHILE OFF SCREEN
+   (set by components/PauseOffscreenAnimations.tsx)
+========================================== */
+
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Hero trust points: soft vertical dividers that fade out at both ends */
+.hero-trust-point {
+  position: relative;
+}
+
+.hero-trust-point + .hero-trust-point::before {
+  content: "";
+  position: absolute;
+  top: 18%;
+  bottom: 18%;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(16 108 106 / 22%),
+    transparent
+  );
+}
+
+/* Short phones: the vials need the room more than the trust row does. */
+@media (max-width: 1023.98px) and (max-height: 760px) {
+  .hero-trust-points {
     display: none;
   }
 }
