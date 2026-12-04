@@ -200,7 +200,7 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
             onClick={handleAddToCart}
             disabled={!canAdd || adding}
             aria-label={`Add ${product.name} to cart`}
-            className="btn-primary mt-2.5 h-10 w-full px-3 text-[13px] sm:mt-3 sm:h-13 sm:px-9 sm:text-sm"
+            className="btn-primary mt-2.5 h-10 w-full px-3 shadow-none! text-[13px] sm:mt-3 sm:h-13 sm:px-9 sm:text-sm"
           >
             {adding ? (
               <span className="flex items-center gap-2">
