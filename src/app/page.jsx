@@ -22,25 +22,29 @@ export default function HomePage() {
       >
         {/* Background Images */}
         <div className="absolute inset-0 -z-20 overflow-hidden">
-          {/* Mobile + Tablet */}
-          <Image
-            src="/assets-a/hero-mobile.png"
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 1023px) 100vw, 1px"
-            className="object-cover object-bottom lg:hidden"
-          />
+          <div className="absolute inset-0 -z-20 overflow-hidden">
+            {/* Mobile + Tablet */}
+            <Image
+              src="/assets-a/hero-mobile.png"
+              alt=""
+              fill
+              priority
+              quality={100}
+              sizes="100vw"
+              className="object-cover object-bottom lg:hidden"
+            />
 
-          {/* Desktop — Slightly Zoomed */}
-          <Image
-            src="/assets-a/hero.png"
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 1024px) 100vw, 1px"
-            className="hidden origin-right scale-[1.06] object-cover object-right lg:block"
-          />
+            {/* Desktop */}
+            <Image
+              src="/assets-a/hero.png"
+              alt=""
+              fill
+              priority
+              quality={100}
+              sizes="100vw"
+              className="hidden object-cover object-center lg:block"
+            />
+          </div>
         </div>
 
         {/* Desktop White Overlay */}

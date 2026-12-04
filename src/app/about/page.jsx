@@ -76,7 +76,7 @@ export default function AboutUsPage() {
               >
                 About
                 <br />
-                <span className="text-primary-dark">AscendBiologics.</span>
+                <span className="text-primary">AscendBiologics.</span>
               </h1>
 
               {/* Description */}

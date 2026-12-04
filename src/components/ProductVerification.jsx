@@ -92,7 +92,7 @@ export default function ProductVerification() {
             </div>
 
             {/* Floating Verification Badge */}
-            <div className="verification-floating-badge absolute right-0 bottom-[15%] z-20 flex items-center gap-2 rounded-2xl border border-primary/20 bg-white/95 p-2.5 shadow-[0_8px_25px_rgba(8,13,16,0.1)] backdrop-blur-md">
+            <div className="verification-floating-badge absolute right-0 bottom-[5%] z-20 flex items-center gap-2 rounded-2xl border border-primary/20 bg-white/95 p-2.5 shadow-[0_8px_25px_rgba(8,13,16,0.1)] backdrop-blur-md">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary-light">
                 <ShieldCheck size={20} strokeWidth={1.7} />
               </span>

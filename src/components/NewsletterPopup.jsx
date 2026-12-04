@@ -178,7 +178,6 @@ I agree to receive research updates, restock alerts, and offers from Ascend Biol
             className="relative my-auto grid max-h-[calc(100dvh-24px)] w-full max-w-[900px] overflow-y-auto rounded-[24px] border border-white/80 bg-white shadow-2xl sm:max-h-[calc(100dvh-40px)] md:grid-cols-[0.85fr_1.15fr] md:rounded-[30px]"
           >
             {/* Close Button */}
-
             <button
               ref={closeButtonRef}
               type="button"
@@ -190,12 +189,11 @@ I agree to receive research updates, restock alerts, and offers from Ascend Biol
             </button>
 
             {/* =====================================
-                LEFT — VISUAL SHOWCASE
-            ===================================== */}
+      LEFT — VISUAL SHOWCASE
+  ===================================== */}
 
             <div className="hero-glass relative isolate flex min-w-0 items-center overflow-hidden px-5 py-4 md:min-h-[450px] md:flex-col md:justify-between md:px-7 md:py-8">
               {/* Decorative Circles */}
-
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-24 -bottom-24 -z-10 size-80 rounded-full border border-primary/15"
@@ -207,7 +205,6 @@ I agree to receive research updates, restock alerts, and offers from Ascend Biol
               />
 
               {/* Brand */}
-
               <div className="relative z-10 min-w-0 flex-1 md:w-full md:flex-none md:text-center">
                 <Image
                   src="/assets-a/ascendbiologic.png"
@@ -226,17 +223,14 @@ I agree to receive research updates, restock alerts, and offers from Ascend Biol
               </div>
 
               {/* Product Showcase */}
-
               <figure
                 aria-hidden="true"
-                className="relative h-[145px] w-[145px] shrink-0 md:my-5 md:h-[200px] md:w-full"
+                className="relative h-[145px] w-[145px] shrink-0 -translate-x-12 md:my-5 md:h-[200px] md:w-full md:translate-x-0"
               >
                 {/* Circular Background */}
-
                 <div className="absolute top-1/2 left-1/2 aspect-square w-[85%] max-w-[190px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white bg-white/30" />
 
                 {/* Rotating Orbit */}
-
                 <div className="absolute top-1/2 left-1/2 aspect-square w-full max-w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-primary/30 motion-safe:animate-[spin_25s_linear_infinite]">
                   <span className="absolute top-0 left-1/2 size-2 rounded-full bg-primary" />
                 </div>
@@ -269,7 +263,6 @@ I agree to receive research updates, restock alerts, and offers from Ascend Biol
               </figure>
 
               {/* Newsletter Benefits — Desktop */}
-
               <ul className="relative z-10 hidden w-full grid-cols-3 gap-2 md:grid">
                 {benefits.map((benefit) => {
                   const Icon = benefit.icon;
@@ -293,19 +286,17 @@ I agree to receive research updates, restock alerts, and offers from Ascend Biol
             </div>
 
             {/* =====================================
-                RIGHT — NEWSLETTER FORM
-            ===================================== */}
+      RIGHT — NEWSLETTER FORM
+  ===================================== */}
 
             <div className="relative flex min-w-0 flex-col justify-center px-5 py-5 sm:px-7 md:px-9 md:py-8 lg:px-11">
               {/* Section Label */}
-
               <span className="mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-primary/15 bg-primary/2 px-3 py-1.5 text-[10px] font-bold tracking-wider text-primary-dark uppercase">
                 <span className="size-1.5 rounded-full bg-primary" />
                 Research Updates
               </span>
 
               {/* Heading */}
-
               <h2
                 id="newsletter-heading"
                 className="font-heading text-[26px] leading-[1.08] font-bold tracking-[-0.045em] text-dark sm:text-[32px] md:text-[36px]"
@@ -323,7 +314,6 @@ I agree to receive research updates, restock alerts, and offers from Ascend Biol
               </p>
 
               {/* Mobile Benefits */}
-
               <ul className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 md:hidden">
                 {benefits.map((benefit) => {
                   const Icon = benefit.icon;
@@ -341,7 +331,6 @@ I agree to receive research updates, restock alerts, and offers from Ascend Biol
               </ul>
 
               {/* Subscription Form */}
-
               <form onSubmit={handleSubscribe} className="mt-5 md:mt-7">
                 <label
                   htmlFor="newsletter-email"
@@ -351,7 +340,6 @@ I agree to receive research updates, restock alerts, and offers from Ascend Biol
                 </label>
 
                 {/* Email Input */}
-
                 <div className="relative">
                   <Mail
                     size={18}
@@ -372,7 +360,6 @@ I agree to receive research updates, restock alerts, and offers from Ascend Biol
                 </div>
 
                 {/* Consent */}
-
                 <div className="mt-4 flex items-start gap-2.5">
                   <input
                     id="newsletter-consent"
@@ -401,8 +388,7 @@ I agree to receive research updates, restock alerts, and offers from Ascend Biol
                   </label>
                 </div>
 
-                {/* Signature Button */}
-
+                {/* Subscribe Button */}
                 <button
                   type="submit"
                   disabled={!agreed || !email.trim()}
@@ -412,7 +398,6 @@ I agree to receive research updates, restock alerts, and offers from Ascend Biol
                 </button>
 
                 {/* Subscription Notice */}
-
                 {notice && (
                   <div
                     role="status"
