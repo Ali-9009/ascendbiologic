@@ -50,7 +50,8 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/assets-a/og-image.png",
+        url: "/og-image.jpg",
+        type: "image/jpeg",
         width: 1200,
         height: 630,
         alt: "Ascend Biologic — Premium Research Peptides",
@@ -63,7 +64,7 @@ export const metadata: Metadata = {
     title: "Ascend Biologic | Premium Research Peptides",
     description:
       "Precision that advances research. Discover our research peptide collection.",
-    images: ["/assets-a/og-image.png"],
+    images: ["/og-image.jpg"],
   },
 };
 
