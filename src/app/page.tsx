@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -24,29 +23,21 @@ export default function HomePage() {
       >
         {/* Background Images */}
         <div className="absolute inset-0 -z-20 overflow-hidden">
-          <div className="absolute inset-0 -z-20 overflow-hidden">
-            {/* Mobile + Tablet */}
-            <Image
-              src="/assets-a/hero-mobile.png"
-              alt=""
-              fill
-              priority
-              quality={100}
-              sizes="100vw"
-              className="object-cover object-bottom lg:hidden"
+          {/* One <picture>: each device downloads only its own ~8KB WebP
+              (the old pair of 1.4MB PNGs were both preloaded everywhere). */}
+          <picture className="absolute inset-0 -z-20">
+            <source
+              media="(min-width: 1024px)"
+              srcSet="/assets-a/hero.webp"
             />
-
-            {/* Desktop */}
-            <Image
-              src="/assets-a/hero.png"
+            <img
+              src="/assets-a/hero-mobile.webp"
               alt=""
-              fill
-              priority
-              quality={100}
-              sizes="100vw"
-              className="hidden object-cover object-center lg:block"
+              fetchPriority="high"
+              decoding="async"
+              className="size-full object-cover object-bottom lg:object-center"
             />
-          </div>
+          </picture>
         </div>
 
         {/* Desktop White Overlay */}
@@ -143,7 +134,7 @@ export default function HomePage() {
             </header>
 
             {/* Animated Product Composition */}
-            <div className="relative mx-auto mt-3 min-h-0 w-full max-w-[360px] flex-1 max-sm:max-h-[min(16rem,68vw)] sm:mt-6 sm:max-w-[480px] lg:absolute lg:top-1/2 lg:right-0 lg:mt-0 lg:h-[85%] lg:max-h-[540px] lg:w-[49%] lg:max-w-[600px] lg:-translate-y-1/2">
+            <div className="relative mx-auto mt-3 min-h-0 w-full max-w-[400px] flex-1 sm:mt-6 sm:max-w-[480px] lg:absolute lg:top-1/2 lg:right-0 lg:mt-0 lg:h-[85%] lg:max-h-[540px] lg:w-[49%] lg:max-w-[600px] lg:-translate-y-1/2">
               <Hero />
             </div>
           </div>

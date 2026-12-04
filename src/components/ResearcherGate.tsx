@@ -69,7 +69,11 @@ export default function ResearcherGate() {
     window.dispatchEvent(new Event("researcher-gate:accepted"));
   };
 
-  if (phase === "accepted" || phase === "checking") return null;
+  // Rendered on the server too (phase "checking"), so the gate is in the
+  // first HTML and paints before anything else. Returning visitors never see
+  // it: the inline script in layout.tsx marks <html> before first paint and
+  // the .researcher-gate CSS rule hides it.
+  if (phase === "accepted") return null;
 
   return (
     <div
@@ -77,7 +81,7 @@ export default function ResearcherGate() {
       aria-modal="true"
       aria-labelledby="verification-title"
       aria-describedby="verification-description"
-      className="fixed inset-0 z-[99999] overflow-y-auto bg-white lg:overflow-hidden"
+      className="researcher-gate fixed inset-0 z-[99999] overflow-y-auto bg-white lg:overflow-hidden"
     >
       <div className="grid min-h-dvh grid-cols-1 lg:h-dvh lg:grid-cols-2">
         {/* =====================================
@@ -89,10 +93,10 @@ export default function ResearcherGate() {
           className="relative hidden min-h-0 overflow-hidden bg-primary/10 lg:block lg:h-full"
         >
           <Image
-            src="/assets-a/gate-banner.png"
+            src="/assets-a/gate-banner.webp"
             alt="Ascend Biologics research products"
             fill
-            priority
+            fetchPriority="high"
             sizes="50vw"
             className="object-cover object-center"
           />

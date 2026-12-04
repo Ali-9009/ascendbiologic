@@ -89,7 +89,24 @@ export default function RootLayout({
   children: ReactNode;
 }) {
   return (
-    <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`}>
+    <html
+      lang="en"
+      className={`${headingFont.variable} ${bodyFont.variable}`}
+      // The inline script below adds data-researcher-verified before React
+      // hydrates; that difference is expected.
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Runs before first paint: visitors who already passed the age gate
+            get <html data-researcher-verified>, which hides the server-rendered
+            gate instantly. Everyone else sees the gate as the very first
+            thing on screen. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("ascend-researcher-verified-v1")==="accepted")document.documentElement.setAttribute("data-researcher-verified","true")}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="antialiased">
         <CartShell>
           <ResearcherGate />
