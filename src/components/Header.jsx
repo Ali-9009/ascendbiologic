@@ -36,6 +36,16 @@ function AnnouncementBar() {
     { quantity: "Buy 10+", discount: "20% OFF" },
   ];
 
+  const snowflakes = Array.from({ length: 45 }, (_, index) => ({
+    id: index,
+    left: `${(index * 17.3) % 100}%`,
+    size: 2 + (index % 4),
+    duration: `${3 + (index % 5) * 0.8}s`,
+    delay: `-${index * 0.37}s`,
+    drift: `${index % 2 === 0 ? 15 : -15}px`,
+    opacity: 0.25 + (index % 4) * 0.12,
+  }));
+
   function AnnouncementContent({ duplicate = false }) {
     return (
       <div
@@ -79,6 +89,27 @@ function AnnouncementBar() {
       aria-label="Volume discount promotion"
       className="announcement-premium relative isolate w-full overflow-hidden border-b border-primary/20 py-2"
     >
+      {/* Animated Snowfall Background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden motion-reduce:hidden"
+      >
+        {snowflakes.map((flake) => (
+          <span
+            key={flake.id}
+            className="announcement-snowflake"
+            style={{
+              left: flake.left,
+              width: flake.size,
+              height: flake.size,
+              animationDuration: flake.duration,
+              animationDelay: flake.delay,
+              "--snow-drift": flake.drift,
+              "--snow-opacity": flake.opacity,
+            }}
+          />
+        ))}
+      </div>
       {/* Desktop — Static */}
 
       <div className="relative z-10 mx-auto hidden max-w-7xl items-center justify-center xl:flex">

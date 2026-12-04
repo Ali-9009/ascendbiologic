@@ -201,7 +201,7 @@ export default function HowItWork() {
                     src={step.icon}
                     trigger="loop"
                     delay="2500"
-                    colors="primary:#168b89,secondary:#2db7b0"
+                    colors="primary:#080d10,secondary:#080d10"
                     aria-hidden="true"
                     className="size-8 lg:size-9 motion-reduce:hidden"
                   />
@@ -217,7 +217,7 @@ export default function HowItWork() {
 
               {/* Normal Step Card */}
 
-              <article className="journey-card group relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-[24px] border border-primary/10 bg-linear-to-br from-white via-white to-accent-light/60 p-5 shadow-[0_4px_8px_rgba(0,0,0,0.02),0_12px_30px_-8px_rgba(0,0,0,0.08),inset_0_2px_3px_rgba(255,255,255,1)] transition-shadow duration-500 ease-out hover:shadow-[0_8px_16px_rgba(45,183,176,0.06),0_20px_40px_-10px_rgba(45,183,176,0.2)] sm:rounded-[28px] sm:p-6 lg:w-full lg:min-h-[170px]">
+              <article className="journey-card group relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-primary/10 bg-linear-to-br from-white via-white to-accent-light/60 p-5 shadow-[0_4px_8px_rgba(0,0,0,0.02),0_12px_30px_-8px_rgba(0,0,0,0.08),inset_0_2px_3px_rgba(255,255,255,1)] transition-shadow duration-500 ease-out hover:shadow-[0_8px_16px_rgba(45,183,176,0.06),0_20px_40px_-10px_rgba(45,183,176,0.2)] sm:rounded-[28px] sm:p-6 lg:w-full ">
                 {/* Soft Ambient Highlight */}
                 <span
                   aria-hidden="true"
@@ -242,11 +242,6 @@ export default function HowItWork() {
                 <p className="relative mt-3 text-sm leading-[1.7] text-muted">
                   {step.description}
                 </p>
-
-                {/* Animated Bottom Accent */}
-                <div aria-hidden="true" className="mt-auto pt-5">
-                  <span className="block h-[3px] w-8 rounded-full bg-linear-to-r from-primary-dark to-primary-light transition-all duration-500 ease-out group-hover:w-full motion-reduce:transition-none" />
-                </div>
               </article>
             </li>
           ))}

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import CardSlider from "@/components/CardSlider";
 import CTASection from "@/components/CTASection";
@@ -10,107 +10,12 @@ import HowItWork from "@/components/HowItWork";
 import ProductGrid from "@/components/ProductGrid";
 import USShippingCoverage from "@/components/shipping/USShippingCoverage";
 import WhyChooseUs from "@/components/WhyChooseUs";
+import ProductVerification from "@/components/ProductVerification";
+import LaboratoryTransparency from "@/components/LaboratoryTransparency";
 
 export default function HomePage() {
   return (
     <main>
-      {/* <section
-        aria-labelledby="hero-heading"
-        className="relative h-[calc(100svh-110px)] w-full overflow-hidden bg-[#EAF7FA] sm:h-[calc(100svh-115px)] lg:h-[calc(100svh-110px)]"
-      >
-        <div className="absolute inset-0">
-          <Image
-            src="/assets-a/hero-mobile.png"
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 1023px) 100vw, 1px"
-            className="object-cover object-bottom lg:hidden"
-          />
-
-          <Image
-            src="/assets-a/hero.png"
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 1024px) 100vw, 1px"
-            className="hidden object-cover object-center lg:block"
-          />
-        </div>
-
-        <div className="relative z-10 mx-auto h-full w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-full w-full flex-col items-center justify-start pt-12 text-center sm:pt-10 md:pt-12 lg:items-start lg:justify-center lg:py-0 lg:text-left">
-            <header className="relative z-30 mx-auto w-full max-w-[680px] text-center lg:mx-0 lg:text-left">
-              <div className="hero-reveal-badge">
-                <Link href="/coa" className="hero-testing-pill group">
-                  <span className="hero-testing-shine" aria-hidden="true" />
-
-                  <span className="hero-testing-count">
-                    <span className="font-heading text-xl leading-none font-bold tracking-tighter sm:text-2xl">
-                      5X
-                    </span>
-                  </span>
-
-                  <span className="flex flex-col items-start gap-1.5 pr-4 pl-1">
-                    <span className="font-heading text-xs leading-none font-bold tracking-tight text-dark sm:text-sm">
-                      Testing
-                    </span>
-
-                    <span className="text-[10px] font-medium text-primary-dark sm:text-[11px]">
-                      For all batches
-                    </span>
-                  </span>
-                </Link>
-              </div>
-
-              <h1
-                id="hero-heading"
-                className="font-heading mt-5 text-[clamp(2.25rem,5.2vw,5rem)] leading-[1.04] font-bold tracking-[-0.055em] text-dark sm:mt-6"
-              >
-                <span className="block overflow-hidden pb-[0.08em]">
-                  <span className="hero-heading-line block">
-                    Beyond Precision.
-                  </span>
-                </span>
-
-                <span className="block overflow-hidden pb-[0.08em]">
-                  <span className="hero-heading-line block text-primary">
-                    Built for Discovery.
-                  </span>
-                </span>
-              </h1>
-
-              <p className="hero-reveal-description mx-auto mt-4 max-w-[490px] text-sm leading-[1.8] text-dark/70 sm:text-base lg:mx-0 lg:mt-6 lg:text-lg">
-                Explore research peptides with a focus on quality, transparency,
-                and the pursuit of scientific discovery.
-              </p>
-
-              <div className="mt-6 flex flex-nowrap items-center justify-center gap-2.5 sm:gap-4 lg:mt-8 lg:justify-start">
-                <div className="hero-reveal-button">
-                  <Link href="/shop" className="btn-primary">
-                    Explore Peptides
-                  </Link>
-                </div>
-
-                <div className="hero-reveal-button">
-                  <Link
-                    href="/coa"
-                    className="group inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full border border-primary-dark/30 bg-white/50 px-4 text-sm font-semibold whitespace-nowrap text-dark backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-primary-dark hover:bg-white sm:h-13 sm:gap-3 sm:px-6"
-                  >
-                    View COAs
-                    <ArrowUpRight
-                      size={17}
-                      strokeWidth={1.8}
-                      className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
-                  </Link>
-                </div>
-              </div>
-            </header>
-          </div>
-        </div>
-      </section> */}
-
       <section
         aria-labelledby="hero-heading"
         className="relative isolate h-[calc(100svh-110px)] w-full overflow-hidden bg-accent-light sm:h-[calc(100svh-115px)] lg:h-[calc(100svh-110px)]"
@@ -153,7 +58,7 @@ export default function HomePage() {
         {/* Hero Content */}
         <div className="relative z-10 mx-auto h-full w-full max-w-7xl px-4 sm:px-6 lg:px-0">
           <div className="flex h-full w-full flex-col items-center justify-start pt-12 text-center sm:pt-10 md:pt-12 lg:items-start lg:justify-center lg:py-0 lg:text-left">
-            <header className="relative z-30 mx-auto w-full max-w-[580px] text-center lg:mx-0 lg:text-left">
+            <header className="relative z-30 mx-auto w-full max-w-[580px] shrink-0 text-center lg:mx-0 lg:text-left">
               {/* Premium Testing Pill */}
               <div className="hero-reveal-badge">
                 <Link href="/coa" className="hero-testing-pill group">
@@ -225,6 +130,11 @@ export default function HomePage() {
                 </div>
               </div>
             </header>
+
+            {/* Animated Product Composition */}
+            <div className="relative mx-auto mt-1 min-h-0 w-full max-w-[360px] flex-1 sm:mt-3 sm:max-w-[480px] lg:absolute lg:top-1/2 lg:right-0 lg:mt-0 lg:h-[85%] lg:max-h-[540px] lg:w-[49%] lg:max-w-[600px] lg:-translate-y-1/2">
+              <Hero />
+            </div>
           </div>
         </div>
       </section>
@@ -234,94 +144,76 @@ export default function HomePage() {
       <WhyChooseUs />
 
       <section
-        aria-labelledby="research-use-heading"
-        className="relative overflow-hidden px-4 py-12 sm:px-6 md:py-16 lg:px-8"
+        aria-labelledby="research-banner-heading"
+        className="px-4 py-12 sm:px-6 md:py-16 lg:px-8"
       >
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-10">
-          {/* Content */}
-          <div data-aos="fade-right">
-            <h2 id="research-use-heading" className="section-heading">
-              Research Use <span className="text-primary">Only.</span>
-            </h2>
+        <div className="relative isolate mx-auto w-full max-w-7xl overflow-hidden rounded-3xl border border-primary/10 bg-surface shadow-[0_8px_35px_rgba(8,13,16,0.05)]">
+          {/* Desktop Banner */}
+          <Image
+            src="/assets-a/home-banner.png"
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 1280px, 100vw"
+            className="hidden object-cover object-center lg:block"
+          />
 
-            <div className="mt-6 space-y-4 text-sm leading-[1.85] text-muted sm:text-base">
-              <p>
-                Every serious peptide supplier clearly communicates the{" "}
-                <strong className="font-semibold text-dark">
-                  Research Use Only (RUO)
-                </strong>{" "}
-                designation to ensure responsible handling and compliance within
-                the scientific community.
-              </p>
+          {/* Mobile Banner */}
+          <Image
+            src="/assets-a/home-banner-mobile.png"
+            alt=""
+            fill
+            sizes="(max-width: 1023px) 100vw, 1px"
+            className="object-cover object-bottom lg:hidden"
+          />
 
-              <p>
-                All products offered by{" "}
-                <strong className="font-semibold text-primary-dark">
-                  Ascend Biologics
-                </strong>{" "}
-                are intended strictly for{" "}
-                <strong className="font-semibold text-dark">
-                  laboratory research purposes.
-                </strong>{" "}
-                These materials are not for human consumption and are not
-                intended for diagnostic, therapeutic, or medical use.
-              </p>
-
-              <p>
-                By purchasing from our website, customers confirm that they are{" "}
-                <strong className="font-semibold text-dark">
-                  qualified researchers, laboratories, or research institutions
-                </strong>{" "}
-                and fully understand the research-use-only designation
-                associated with these products.
-              </p>
-            </div>
-
-            <Link href="/shop" className="btn-primary mt-3">
-              View Research Products
-            </Link>
-          </div>
-
-          {/* Research Image */}
+          {/* Desktop White Overlay — Left Side */}
           <div
-            data-aos="fade-left"
-            className="relative mx-auto w-full max-w-[540px]"
-          >
-            <div className="relative aspect-[1.12/1] overflow-hidden rounded-[26px] border border-primary/10 bg-accent-light shadow-[0_20px_55px_-20px_rgba(45,183,176,0.25)] sm:rounded-[34px]">
-              <Image
-                src="/assets-a/reseach-use-1.png"
-                alt="Ascend Biologics laboratory research"
-                fill
-                sizes="(max-width: 1023px) 90vw, 540px"
-                className="object-cover"
-              />
-            </div>
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 hidden bg-linear-to-r from-white/95 from-0% via-white/50 via-35% to-transparent to-65% lg:block"
+          />
 
-            {/* Research Use Badge */}
-            <div className="research-badge absolute -top-3 -left-3 z-10 flex size-[100px] flex-col items-center justify-center rounded-full border-[4px] border-white bg-linear-to-br from-[#a1f2ed] via-[#65dcd5] to-primary text-center text-dark shadow-[0_8px_25px_rgba(45,183,176,0.25)] sm:size-[130px]">
-              {/* Rotating Outer Ring */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-2 rounded-full border-2 border-dashed border-primary/60 motion-safe:animate-[spin_18s_linear_infinite]"
-              />
+          {/* Mobile White Overlay — Top Side */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-linear-to-b from-white/80 via-white/20 to-transparent lg:hidden"
+          />
 
-              {/* Inner Glass Ring */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-1.5 rounded-full border border-white/60"
-              />
-
-              <ShieldCheck
-                strokeWidth={1.5}
-                className="size-7 text-primary-dark sm:size-9"
-                aria-hidden="true"
-              />
-
-              <span className="mt-1.5 text-[10px] leading-tight font-bold tracking-wider uppercase sm:text-xs">
-                Research
+          {/* Content */}
+          <div className="relative z-10 flex w-full flex-col items-start px-6 pt-10 pb-80 sm:px-10 sm:pt-12 sm:pb-[440px] md:px-12 md:pt-14 md:pb-110 lg:min-h-120 lg:justify-center lg:px-16 lg:py-14">
+            <div className="w-full max-w-[520px]">
+              {/* Heading */}
+              <h2
+                id="research-banner-heading"
+                data-aos="fade-up"
+                className="section-heading"
+              >
+                Elevate Your
                 <br />
-                Use Only
-              </span>
+                <span className="text-primary">Research.</span>
+              </h2>
+
+              {/* Description */}
+              <p
+                data-aos="fade-up"
+                data-aos-delay="100"
+                className="mt-4 max-w-[420px] text-sm leading-[1.85] text-secondary/75 sm:text-base"
+              >
+                Discover research peptides designed for scientific exploration,
+                with a focus on precision, quality, and transparent laboratory
+                documentation.
+              </p>
+
+              {/* CTA */}
+              <div data-aos="fade-up" data-aos-delay="200" className="mt-6">
+                <Link href="/shop" className="btn-primary group">
+                  Explore Collection
+                  <ArrowUpRight
+                    size={17}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+                  />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -331,7 +223,11 @@ export default function HomePage() {
 
       <HowItWork />
 
+      <ProductVerification />
+
       <USShippingCoverage />
+
+      <LaboratoryTransparency />
 
       <Faqs />
 

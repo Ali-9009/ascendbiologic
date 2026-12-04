@@ -5,44 +5,44 @@ import Script from "next/script";
 const features = [
   {
     number: "01",
-    title: "Consistent Results",
+    title: "99% Verified Purity",
     description:
-      "The same testing and documentation for every batch, every single time.",
-    icon: "/icons/network.json",
-  },
-  {
-    number: "02",
-    title: "Premium Quality Standards",
-    description:
-      "99%+ purity and uncompromising standards, with every batch 5x tested.",
+      "High-purity research peptides backed by analytical testing and strict quality standards.",
     icon: "/icons/content.json",
   },
   {
-    number: "03",
-    title: "Research Support",
+    number: "02",
+    title: "5X Batch Testing",
     description:
-      "Dedicated assistance with product inquiries and order support.",
+      "Every batch undergoes five rounds of testing for quality, purity, and consistency.",
+    icon: "/icons/network.json",
+  },
+  {
+    number: "03",
+    title: "24/7 Research Support",
+    description:
+      "Dedicated support around the clock for product inquiries and order assistance.",
     icon: "/icons/support.json",
   },
   {
     number: "04",
-    title: "Verified USA Lab Reports",
+    title: "USA Lab Tested",
     description:
-      "Transparent COAs, independently tested by accredited US labs.",
+      "Independently tested by US laboratories with transparent batch-specific COAs.",
     icon: "/icons/verified.json",
   },
   {
     number: "05",
-    title: "Nationwide Shipping",
+    title: "Secure Nationwide Delivery",
     description:
-      "Efficient processing and reliable delivery across the United States.",
+      "Protective packaging and reliable delivery across the United States.",
     icon: "/icons/world.json",
   },
   {
     number: "06",
     title: "Fast Same-Day Shipping",
     description:
-      "Protective packaging and dependable shipping for secure delivery.",
+      "Eligible orders dispatched the same day for faster, dependable delivery.",
     icon: "/icons/truck.json",
   },
 ];

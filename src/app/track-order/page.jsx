@@ -622,58 +622,6 @@ export default function OrderTracker() {
                 </p>
               </form>
             </div>
-
-            {/* Demo Information */}
-
-            <div className="relative mt-5 overflow-hidden rounded-2xl border border-primary/15 bg-linear-to-br from-white to-primary/5 p-4 sm:p-5">
-              {/* Header */}
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="font-heading text-sm font-semibold text-dark">
-                  Try Demo Tracking
-                </h3>
-
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[9px] font-bold tracking-wider text-primary-dark uppercase">
-                  <span className="size-1.5 rounded-full bg-primary motion-safe:animate-pulse" />
-                  Demo Mode
-                </span>
-              </div>
-
-              {/* Demo Credentials */}
-              <dl className="mt-4 grid grid-cols-[0.8fr_1.2fr] divide-x divide-primary/15 rounded-xl border border-primary/10 bg-white/70">
-                <div className="min-w-0 p-3">
-                  <dt className="text-[10px] font-medium text-muted">
-                    Order Number
-                  </dt>
-
-                  <dd className="mt-1 text-xs font-semibold text-dark">
-                    ORD-1042
-                  </dd>
-                </div>
-
-                <div className="min-w-0 p-3">
-                  <dt className="text-[10px] font-medium text-muted">
-                    Billing Email
-                  </dt>
-
-                  <dd className="mt-1 text-xs font-semibold break-all text-dark">
-                    demo@yourshop.com
-                  </dd>
-                </div>
-              </dl>
-
-              {/* Auto-fill Button */}
-              <button
-                type="button"
-                disabled={phase === "loading"}
-                onClick={() => {
-                  setOrderNumber("ORD-1042");
-                  setEmail("demo@yourshop.com");
-                }}
-                className="btn-primary mt-3 h-9 w-full px-4 text-xs sm:h-10 sm:px-4"
-              >
-                Auto-fill Demo Details
-              </button>
-            </div>
           </div>
 
           {/* =====================================

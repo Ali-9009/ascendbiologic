@@ -96,7 +96,7 @@ export default function USShippingCoverage() {
   return (
     <section
       aria-labelledby="shipping-coverage-title"
-      className="w-full px-4 sm:px-6 lg:px-8"
+      className="w-full px-4 sm:px-6 lg:px-8 py-12"
     >
       <div className="mx-auto max-w-7xl">
         {/* SECTION HEADER */}

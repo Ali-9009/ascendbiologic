@@ -2,15 +2,13 @@
 
 import { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, ShieldCheck } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Hero() {
-  const heroRef = useRef(null);
+export default function HeroProducts() {
+  const containerRef = useRef(null);
 
   useLayoutEffect(() => {
     const mm = gsap.matchMedia();
@@ -18,191 +16,170 @@ export default function Hero() {
     mm.add(
       "(prefers-reduced-motion: no-preference)",
       () => {
-        const timeline = gsap.timeline({
+        const select = gsap.utils.selector(containerRef);
+
+        const floating = gsap.timeline({
+          paused: true,
           defaults: {
-            ease: "power3.out",
-            duration: 1,
+            ease: "sine.inOut",
+            repeat: -1,
+            yoyo: true,
           },
+        });
+
+        // Independent Floating Animations
+        floating
+          .to(
+            select(".hero-vial-main-inner"),
+            {
+              y: -12,
+              duration: 3.2,
+            },
+            0
+          )
+          .to(
+            select(".hero-vial-left-inner"),
+            {
+              y: -9,
+              rotation: -10,
+              duration: 2.8,
+            },
+            0.15
+          )
+          .to(
+            select(".hero-vial-right-inner"),
+            {
+              y: -15,
+              rotation: 10,
+              duration: 3.5,
+            },
+            0.3
+          );
+
+        // Entrance Animation
+        const entrance = gsap.timeline({
           scrollTrigger: {
-            trigger: heroRef.current,
+            trigger:
+              containerRef.current.closest("section") || containerRef.current,
             start: "top 85%",
             once: true,
           },
+          defaults: {
+            ease: "power3.out",
+          },
+          onComplete: () => floating.play(),
         });
 
-        // Research Badge
-        timeline.from(".hero-reveal-badge", {
-          autoAlpha: 0,
-          y: 25,
-          scale: 0.95,
-          duration: 0.7,
-        });
-
-        // Heading Lines
-        timeline.from(
-          ".hero-heading-line",
-          {
-            yPercent: 110,
-            autoAlpha: 0,
-            stagger: 0.14,
-            duration: 1.15,
-            ease: "power4.out",
-          },
-          "-=0.4"
-        );
-
-        // Description
-        timeline.from(
-          ".hero-reveal-description",
-          {
-            autoAlpha: 0,
-            y: 30,
-            duration: 0.8,
-          },
-          "-=0.75"
-        );
-
-        // CTA Buttons
-        timeline.from(
-          ".hero-reveal-button",
-          {
-            autoAlpha: 0,
-            y: 22,
-            stagger: 0.12,
-            duration: 0.8,
-          },
-          "-=0.55"
-        );
-
-        // Center Product
-        timeline.from(
-          ".hero-product-center",
-          {
-            autoAlpha: 0,
-            y: 100,
-            scale: 0.8,
-            duration: 1.4,
-            ease: "power3.out",
-          },
-          0.3
-        );
-
-        // Left Product
-        timeline.from(
-          ".hero-product-left",
-          {
-            autoAlpha: 0,
-            x: 100,
-            y: 65,
-            rotation: 12,
-            scale: 0.85,
-            duration: 1.3,
-            ease: "power3.out",
-          },
-          0.6
-        );
-
-        // Right Product
-        timeline.from(
-          ".hero-product-right",
-          {
-            autoAlpha: 0,
-            x: -100,
-            y: 65,
-            rotation: -12,
-            scale: 0.85,
-            duration: 1.3,
-            ease: "power3.out",
-          },
-          0.75
-        );
-
-        // Research Highlights
-        timeline.from(
-          ".hero-reveal-highlight",
-          {
-            autoAlpha: 0,
-            y: 20,
-            stagger: 0.12,
-            duration: 0.7,
-          },
-          "-=0.65"
-        );
+        entrance
+          .fromTo(
+            select(".hero-vial-main"),
+            {
+              y: 45,
+              scale: 0.92,
+              autoAlpha: 0,
+            },
+            {
+              y: 0,
+              scale: 1,
+              autoAlpha: 1,
+              duration: 1.15,
+            },
+            0
+          )
+          .fromTo(
+            select(".hero-vial-left"),
+            {
+              x: 35,
+              y: 30,
+              scale: 0.92,
+              autoAlpha: 0,
+            },
+            {
+              x: 0,
+              y: 0,
+              scale: 1,
+              autoAlpha: 1,
+              duration: 1.25,
+            },
+            0.15
+          )
+          .fromTo(
+            select(".hero-vial-right"),
+            {
+              x: -35,
+              y: 30,
+              scale: 0.92,
+              autoAlpha: 0,
+            },
+            {
+              x: 0,
+              y: 0,
+              scale: 1,
+              autoAlpha: 1,
+              duration: 1.25,
+            },
+            0.25
+          );
       },
-      heroRef.current
+      containerRef
     );
 
     return () => mm.revert();
   }, []);
 
   return (
-    <section
-      ref={heroRef}
-      aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-[calc(100svh-120px)] overflow-hidden bg-white lg:min-h-[calc(100svh-128px)]"
+    <figure
+      ref={containerRef}
+      aria-hidden="true"
+      className="pointer-events-none relative mx-auto h-full min-h-0 w-full max-w-[600px] select-none"
     >
-      {/* Ambient Mesh Background */}
-      <div
-        aria-hidden="true"
-        className="hero-ambient-bg pointer-events-none absolute inset-0 -z-10"
-      />
-
-      {/* Existing Hero Content */}
-      <div className="relative z-10 mx-auto grid w-full max-w-350 flex-1 grid-cols-1 items-center gap-5 px-5 pt-10 pb-0 sm:px-8 sm:pt-12 lg:grid-cols-[1fr_1.05fr] lg:gap-6 lg:px-10 lg:py-8 xl:px-12">
-        {/* LEFT — HERO CONTENT */}
-       
-
-        {/* RIGHT — PRODUCT SHOWCASE */}
-
-        <figure className="relative mx-auto w-full min-w-0 max-w-[640px] self-end lg:max-w-none lg:self-center">
-          <div className="relative h-[clamp(280px,85vw,400px)] w-full sm:h-[440px] lg:h-[clamp(380px,65svh,650px)]">
-            {/* Left Product */}
-
-            <div className="hero-product-left absolute bottom-[7%] left-[1%] z-10 h-[85%] w-[46%] sm:left-[2%] lg:left-0">
-              <div className="hero-vial-left relative size-full">
-                <Image
-                  src="/prod-pngs/tb-trans.png"
-                  alt="TB-500 research peptide vial"
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 46vw, (max-width: 1023px) 290px, 23vw"
-                  className="object-contain object-bottom drop-shadow-[0_18px_20px_rgba(0,0,0,0.15)]"
-                />
-              </div>
-            </div>
-
-            {/* Right Product */}
-
-            <div className="hero-product-right absolute right-[1%] bottom-[7%] z-10 h-[85%] w-[46%] sm:right-[2%] lg:right-0">
-              <div className="hero-vial-right relative size-full">
-                <Image
-                  src="/prod-pngs/tir-trans.png"
-                  alt="Tirzepatide research peptide vial"
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 46vw, (max-width: 1023px) 290px, 23vw"
-                  className="object-contain object-bottom drop-shadow-[0_18px_20px_rgba(0,0,0,0.15)]"
-                />
-              </div>
-            </div>
-
-            {/* Center Product */}
-
-            <div className="hero-product-center absolute bottom-[2%] left-[23%] z-20 h-[96%] w-[54%]">
-              <div className="hero-vial-center relative size-full">
-                <Image
-                  src="/prod-pngs/tes-trans.png"
-                  alt="Tesamorelin research peptide vial"
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 54vw, (max-width: 1023px) 340px, 27vw"
-                  className="object-contain object-bottom drop-shadow-[0_22px_25px_rgba(0,0,0,0.18)]"
-                />
-              </div>
-            </div>
-          </div>
-        </figure>
+      {/* Left Product */}
+      <div className="hero-vial-left absolute bottom-[15%] left-[3%] z-10 h-[77%] w-[37%]">
+        <div
+          className="hero-vial-left-inner relative size-full origin-center"
+          style={{ transform: "rotate(-12deg)" }}
+        >
+          <Image
+            src="/prod-pngs/tb-trans.png"
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 640px) 32vw, (max-width: 1023px) 28vw, 225px"
+            className="object-contain object-bottom drop-shadow-[0_10px_15px_rgba(8,13,16,0.10)]"
+          />
+        </div>
       </div>
-    </section>
+
+      {/* Right Product */}
+      <div className="hero-vial-right absolute right-[3%] bottom-[15%] z-10 h-[77%] w-[37%]">
+        <div
+          className="hero-vial-right-inner relative size-full origin-center"
+          style={{ transform: "rotate(12deg)" }}
+        >
+          <Image
+            src="/prod-pngs/tes-trans.png"
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 640px) 32vw, (max-width: 1023px) 28vw, 225px"
+            className="object-contain object-bottom drop-shadow-[0_10px_15px_rgba(8,13,16,0.10)]"
+          />
+        </div>
+      </div>
+
+      {/* Main Center Product */}
+      <div className="hero-vial-main absolute bottom-[3%] left-[30%] z-20 h-[94%] w-[40%]">
+        <div className="hero-vial-main-inner relative size-full">
+          <Image
+            src="/prod-pngs/sem-trans.png"
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 640px) 36vw, (max-width: 1023px) 30vw, 240px"
+            className="object-contain object-bottom drop-shadow-[0_15px_20px_rgba(8,13,16,0.14)]"
+          />
+        </div>
+      </div>
+    </figure>
   );
 }

@@ -267,6 +267,10 @@ function EarningsCalculator() {
 function PartnerHero() {
   return (
     <header className="hero-glass relative isolate overflow-hidden px-5 py-12 sm:px-8  lg:px-10">
+      <div
+        aria-hidden="true"
+        className="hero-ambient-bg pointer-events-none absolute inset-0 -z-10"
+      />
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         {/* Hero Content */}
 
