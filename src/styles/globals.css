@@ -193,7 +193,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-vial-arrival {
+  /* Hidden (not frozen mid-flight) until Hero.tsx sets data-play once. */
+  .hero-vial-stage:not([data-play]) .hero-vial-arrival {
+    opacity: 0;
+  }
+
+  .hero-vial-stage[data-play] .hero-vial-arrival {
     animation: hero-arrive 1.7s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
   }
 
@@ -220,27 +225,21 @@
     --overshoot-angle: -1.3deg;
   }
 
-  .hero-vial--front .hero-vial-arrival {
+  .hero-vial-stage[data-play] .hero-vial--front .hero-vial-arrival {
     animation-duration: 1.6s;
   }
 
-  .hero-vial-image {
+  .hero-vial-stage[data-play] .hero-vial-image {
     animation: hero-float-back 15.5s ease-in-out infinite;
   }
 
-  .hero-vial--right .hero-vial-image {
+  .hero-vial-stage[data-play] .hero-vial--right .hero-vial-image {
     animation-delay: -3s;
   }
 
-  .hero-vial--front .hero-vial-image {
+  .hero-vial-stage[data-play] .hero-vial--front .hero-vial-image {
     animation: hero-float-front 12.8s ease-in-out infinite;
   }
-}
-
-/* Hold the first frame until the visitor can see the loaded vials. */
-html:not([data-researcher-verified]) .hero-vial-stage :is(.hero-vial-arrival, .hero-vial-image),
-.hero-vial-stage:not([data-ready]) :is(.hero-vial-arrival, .hero-vial-image) {
-  animation-play-state: paused;
 }
 
 @keyframes hero-arrive {

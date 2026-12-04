@@ -57,29 +57,66 @@ export default function HeroProducts() {
     const stage = stageRef.current;
     if (!stage) return;
 
+    // The fly-in starts exactly once: after the researcher gate is accepted,
+    // the vial images are decoded, and the stage is on screen in a visible
+    // tab. `data-play` is never removed again, so the entrance is never
+    // paused or restarted half-way (which is what made it stutter).
     let active = true;
     let visible = false;
     let imagesReady = false;
+
+    const gatePassed = () =>
+      document.documentElement.hasAttribute("data-researcher-verified");
+
     const update = () => {
-      stage.toggleAttribute("data-ready", active && visible && imagesReady && !document.hidden);
+      if (!active || stage.hasAttribute("data-play")) return;
+      if (visible && imagesReady && gatePassed() && !document.hidden) {
+        stage.setAttribute("data-play", "");
+        cleanup();
+      }
     };
-    const observer = new IntersectionObserver(([entry]) => {
+
+    const intersection = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       update();
     });
-    observer.observe(stage);
-    document.addEventListener("visibilitychange", update);
-    Promise.allSettled(Array.from(stage.querySelectorAll("img"), img => img.decode())).then(() => {
-      if (!active) return;
-      imagesReady = true;
-      update();
+    const gateObserver = new MutationObserver(update);
+
+    function cleanup() {
+      intersection.disconnect();
+      gateObserver.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    }
+
+    intersection.observe(stage);
+    gateObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-researcher-verified"],
     });
+    document.addEventListener("visibilitychange", update);
+
+    // Wait for the vial images to load (or fail) so they don't pop in
+    // mid-flight. Load events always settle, unlike img.decode().
+    const pending = Array.from(stage.querySelectorAll("img")).filter(
+      (img) => !img.complete,
+    );
+    let remaining = pending.length;
+    const imageSettled = () => {
+      remaining -= 1;
+      if (remaining <= 0) {
+        imagesReady = true;
+        update();
+      }
+    };
+    pending.forEach((img) => {
+      img.addEventListener("load", imageSettled, { once: true });
+      img.addEventListener("error", imageSettled, { once: true });
+    });
+    if (remaining === 0) imagesReady = true;
 
     return () => {
       active = false;
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", update);
-      stage.removeAttribute("data-ready");
+      cleanup();
     };
   }, []);
 
